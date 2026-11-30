@@ -39,3 +39,7 @@ form.f{display:grid;gap:12px}form.f input,form.f select,form.f textarea{padding:
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--d);color:#fff;padding:12px 24px;border-radius:30px;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1}
 .empty{text-align:center;padding:50px;color:#778}
 footer{padding:26px;text-align:center;color:#778;font-size:.85rem}
+.pi{display:grid;place-items:center}.p .img svg{width:64px;height:64px}
+.detail .big svg{width:150px;height:150px}.cat span svg{width:44px;height:44px;color:var(--o)}
+.perk span{display:grid;place-items:center;color:var(--o)}.hero .e svg{width:120px;height:120px;color:#fff;opacity:.9}
+.links svg{vertical-align:-4px;margin-right:4px}
