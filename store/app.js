@@ -1,0 +1,100 @@
+/* MegaMart demo store. "Database" = data/products.json (+ products added in the admin page, kept in localStorage).
+   Cart and orders are kept in this browser's localStorage. No real server or payments. */
+const LS = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem('mm_'+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('mm_'+k,JSON.stringify(v))};
+const $ = (s,r=document)=>r.querySelector(s);
+const money = n => '$'+Number(n).toFixed(2);
+const qs = new URLSearchParams(location.search);
+let DB = {categories:[],products:[]};
+async function loadDB(){
+  const r = await fetch('data/products.json'); const j = await r.json();
+  const extra = LS.get('extra',[]); const removed = LS.get('removed',[]);
+  DB.categories = j.categories;
+  DB.products = j.products.filter(p=>!removed.includes(p.id)).concat(extra);
+}
+const cart = {
+  items:()=>LS.get('cart',[]),
+  add(id,q=1){const c=this.items();const x=c.find(i=>i.id==id);x?x.qty+=q:c.push({id:+id,qty:q});LS.set('cart',c);header();toast('Added to cart')},
+  set(id,q){let c=this.items().map(i=>i.id==id?{...i,qty:q}:i).filter(i=>i.qty>0);LS.set('cart',c);},
+  clear(){LS.set('cart',[])},
+  count(){return this.items().reduce((a,i)=>a+i.qty,0)},
+  lines(){return this.items().map(i=>({...i,p:DB.products.find(p=>p.id==i.id)})).filter(l=>l.p)},
+  total(){return this.lines().reduce((a,l)=>a+l.p.price*l.qty,0)}
+};
+function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+function header(){
+  const cur=qs.get('cat')||'';
+  $('#hdr').innerHTML=`<div class="note">Demo project: MegaMart is a fictional store made for a design portfolio. No real orders or payments.</div>
+  <header class="top"><a class="logo" href="index.html">Mega<b>Mart</b></a>
+  <form class="search" action="shop.html"><input name="q" placeholder="Search products" value="${(qs.get('q')||'').replace(/"/g,'')}"><button>Search</button></form>
+  <div class="links"><a href="orders.html">My orders</a><a href="admin.html">Admin</a><a href="cart.html">🛒 Cart<span class="badge">${cart.count()}</span></a></div></header>
+  <nav class="cats"><a href="shop.html">All</a>${DB.categories.map(c=>`<a class="${cur==c.id?'on':''}" href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}<a href="shop.html?deals=1">Deals</a></nav>`;
+  $('#ftr').innerHTML='<footer>© MegaMart (demo) · Products, prices and reviews are samples · Designed and built by Mohamed Essam</footer>';
+}
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+const disc=p=>p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0;
+function card(p){const d=disc(p);return `<div class="p">${d?`<span class="tag">-${d}%</span>`:''}<a class="img" href="product.html?id=${p.id}">${p.emoji}</a><div class="b"><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><div class="stars">${stars(p.rating)} <small>(${p.reviews})</small></div><div class="pr">${money(p.price)}${d?`<s>${money(p.oldPrice)}</s>`:''}</div><button class="btn" onclick="cart.add(${p.id})">Add to cart</button></div></div>`}
+const pages={
+home(){
+  const m=$('#main');
+  m.innerHTML=`<div class="hero"><div><h1>Mega Sale<br>up to 50% off</h1><p>${DB.products.length} products across ${DB.categories.length} categories. Add to cart and check out in the demo.</p><a class="btn" href="shop.html?deals=1">Shop deals</a></div><div class="e">🛍️</div></div>
+  <div class="wrap"><h2>Shop by category</h2><div class="cg">${DB.categories.map(c=>`<a class="cat" href="shop.html?cat=${c.id}"><span>${c.icon}</span>${c.name}</a>`).join('')}</div>
+  <h2>Top deals</h2><div class="pg">${[...DB.products].sort((a,b)=>disc(b)-disc(a)).slice(0,8).map(card).join('')}</div>
+  <div class="perks"><div class="perk"><span>🚚</span><h3>Fast delivery</h3></div><div class="perk"><span>↩️</span><h3>Easy returns</h3></div><div class="perk"><span>🔒</span><h3>Secure checkout</h3></div><div class="perk"><span>💬</span><h3>24/7 support</h3></div></div></div>`;
+},
+shop(){
+  const q=(qs.get('q')||'').toLowerCase(),cat=qs.get('cat'),deals=qs.get('deals');
+  const draw=()=>{
+    let l=DB.products.filter(p=>(!cat||p.category==cat)&&(!q||(p.name+p.description).toLowerCase().includes(q))&&(!deals||disc(p)>=30));
+    const s=$('#sort').value;
+    if(s=='pl')l.sort((a,b)=>a.price-b.price);if(s=='ph')l.sort((a,b)=>b.price-a.price);if(s=='r')l.sort((a,b)=>b.rating-a.rating);
+    $('#grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty">No products found.</div>';$('#cnt').textContent=l.length+' products';
+  };
+  const c=DB.categories.find(x=>x.id==cat);
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">${deals?'Deals':c?c.name:q?'Results for "'+q.replace(/</g,'')+'"':'All products'}</h1><div class="bar"><span id="cnt"></span><select id="sort"><option value="">Featured</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="r">Top rated</option></select></div><div class="pg" id="grid"></div></div>`;
+  $('#sort').onchange=draw;draw();
+},
+product(){
+  const p=DB.products.find(x=>x.id==qs.get('id'));
+  if(!p){$('#main').innerHTML='<div class="empty">Product not found. <a href="shop.html">Back to shop</a></div>';return}
+  const d=disc(p),cn=DB.categories.find(c=>c.id==p.category);
+  document.title=p.name+' | MegaMart (demo)';
+  $('#main').innerHTML=`<div class="wrap"><p style="margin-bottom:14px"><a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${cn?cn.name:p.category}</a> › ${p.name}</p>
+  <div class="detail"><div class="big">${p.emoji}</div><div><h1 class="t">${p.name}</h1><div class="stars">${stars(p.rating)} <small>${p.rating} (${p.reviews} sample reviews)</small></div>
+  <div class="pr" style="font-size:2rem;margin:12px 0">${money(p.price)}${d?`<s>${money(p.oldPrice)}</s> <span class="tag" style="position:static">-${d}%</span>`:''}</div><p style="margin-bottom:14px">${p.description}</p><p style="margin-bottom:18px;color:#278a4a">In stock: ${p.stock} units</p>
+  <div class="qty"><button onclick="q(-1)">−</button><b id="qv">1</b><button onclick="q(1)">+</button></div><div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" onclick="cart.add(${p.id},+$('#qv').textContent)">Add to cart</button><a class="btn alt" href="cart.html">View cart</a></div></div></div>
+  <h2 style="margin-top:36px">You may also like</h2><div class="pg">${DB.products.filter(x=>x.category==p.category&&x.id!=p.id).slice(0,4).map(card).join('')}</div></div>`;
+  window.q=n=>{const v=$('#qv');v.textContent=Math.max(1,Math.min(p.stock,+v.textContent+n))};
+},
+cart(){
+  const draw=()=>{const L=cart.lines();
+    $('#main').innerHTML=`<div class="wrap"><h1 class="t">Your cart</h1>`+(L.length?`<div class="two"><table><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>${L.map(l=>`<tr><td>${l.p.emoji} <a href="product.html?id=${l.p.id}">${l.p.name}</a></td><td>${money(l.p.price)}</td><td><span class="qty"><button onclick="ch(${l.id},-1)">−</button>${l.qty}<button onclick="ch(${l.id},1)">+</button></span></td><td>${money(l.p.price*l.qty)}</td><td><button class="rm" onclick="ch(${l.id},-99)">Remove</button></td></tr>`).join('')}</table>
+    <div class="box"><h3 style="margin-bottom:10px">Summary</h3><div class="tot"><span>Subtotal</span><span>${money(cart.total())}</span></div><div class="tot"><span>Shipping</span><span>${cart.total()>=50?'Free':money(5)}</span></div><div class="tot g"><span>Total</span><span>${money(cart.total()+(cart.total()>=50?0:5))}</span></div><a class="btn" style="display:block;margin-top:14px" href="checkout.html">Checkout</a></div></div>`:'<div class="empty">Your cart is empty. <a href="shop.html">Start shopping</a></div>')+'</div>';header()};
+  window.ch=(id,n)=>{const i=cart.items().find(x=>x.id==id);cart.set(id,i.qty+n);draw()};draw();
+},
+checkout(){
+  const L=cart.lines();if(!L.length){location.href='cart.html';return}
+  const ship=cart.total()>=50?0:5,tot=cart.total()+ship;
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Cash on delivery</option><option>Card (demo, no real payment)</option></select><button class="btn">Place order</button><small style="color:#778">Demo only. Do not enter real card data. Orders are saved in this browser only.</small></form>
+  <div class="box"><h3 style="margin-bottom:10px">Order summary</h3>${L.map(l=>`<div class="tot"><span>${l.p.emoji} ${l.p.name} × ${l.qty}</span><span>${money(l.p.price*l.qty)}</span></div>`).join('')}<div class="tot"><span>Shipping</span><span>${ship?money(ship):'Free'}</span></div><div class="tot g"><span>Total</span><span>${money(tot)}</span></div></div></div></div>`;
+  $('#f').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const o=LS.get('orders',[]);
+    const id='MM-'+String(1000+o.length+1);o.unshift({id,date:new Date().toISOString(),customer:f,items:L.map(l=>({id:l.id,name:l.p.name,price:l.p.price,qty:l.qty})),shipping:ship,total:tot,status:'Processing'});
+    LS.set('orders',o);cart.clear();location.href='orders.html?placed='+id};
+},
+orders(){
+  const o=LS.get('orders',[]),pl=qs.get('placed');
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">My orders</h1>${pl?`<div class="box" style="margin-bottom:20px;border-left:6px solid #278a4a">✅ Thank you! Order <b>${pl}</b> was placed (demo).</div>`:''}`+(o.length?o.map(x=>`<div class="box" style="margin-bottom:16px"><div class="tot"><b>${x.id}</b><span>${new Date(x.date).toLocaleString()} · ${x.status}</span></div>${x.items.map(i=>`<div class="tot"><span>${i.name} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}<div class="tot g"><span>Total (${x.customer.pay})</span><span>${money(x.total)}</span></div><small>Ship to: ${x.customer.name.replace(/</g,'')}, ${x.customer.address.replace(/</g,'')}, ${x.customer.city.replace(/</g,'')}</small></div>`).join(''):'<div class="empty">No orders yet. <a href="shop.html">Shop now</a></div>')+'</div>';
+},
+admin(){
+  const draw=()=>{const o=LS.get('orders',[]);
+    $('#main').innerHTML=`<div class="wrap"><h1 class="t">Admin dashboard (demo)</h1><p style="margin-bottom:18px;color:#667">Manage the demo database. Changes are saved in this browser only.</p>
+    <div class="cg"><div class="box"><b style="font-size:1.8rem">${DB.products.length}</b><br>Products</div><div class="box"><b style="font-size:1.8rem">${DB.categories.length}</b><br>Categories</div><div class="box"><b style="font-size:1.8rem">${o.length}</b><br>Orders</div><div class="box"><b style="font-size:1.8rem">${money(o.reduce((a,x)=>a+x.total,0))}</b><br>Revenue</div></div>
+    <div class="two"><div><h2>Products</h2><table><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th></th></tr>${DB.products.map(p=>`<tr><td>${p.id}</td><td>${p.emoji} ${p.name}</td><td>${p.category}</td><td>${money(p.price)}</td><td><button class="rm" onclick="del(${p.id})">Delete</button></td></tr>`).join('')}</table></div>
+    <form class="box f" id="af"><h3>Add product</h3><input name="name" placeholder="Name" required><select name="category">${DB.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><input name="emoji" placeholder="Emoji icon" value="📦"><input name="price" type="number" step="0.01" placeholder="Price" required><input name="oldPrice" type="number" step="0.01" placeholder="Old price (optional)"><textarea name="description" placeholder="Description" rows="3"></textarea><button class="btn">Add product</button><button type="button" class="btn alt" id="rs">Reset demo data</button></form></div>
+    <h2 style="margin-top:30px">Orders</h2>${o.length?`<table><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th></tr>${o.map(x=>`<tr><td>${x.id}</td><td>${x.customer.name.replace(/</g,'')}</td><td>${money(x.total)}</td><td>${x.status}</td></tr>`).join('')}</table>`:'<div class="empty">No orders yet.</div>'}</div>`;
+    $('#af').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const ex=LS.get('extra',[]);const id=Math.max(100,...DB.products.map(p=>p.id))+1;
+      ex.push({id,category:f.category,name:f.name,emoji:f.emoji||'📦',price:+f.price,oldPrice:+f.oldPrice||+f.price,rating:4,reviews:0,description:f.description,stock:10});LS.set('extra',ex);loadDB().then(()=>{draw();header()})};
+    $('#rs').onclick=()=>{['extra','removed','orders','cart'].forEach(k=>localStorage.removeItem('mm_'+k));loadDB().then(()=>{draw();header()})};
+    window.del=id=>{const ex=LS.get('extra',[]);if(ex.some(p=>p.id==id))LS.set('extra',ex.filter(p=>p.id!=id));else LS.set('removed',[...LS.get('removed',[]),id]);loadDB().then(()=>{draw();header()})};
+  };draw();
+}};
+loadDB().then(()=>{header();pages[document.body.dataset.page]()});
