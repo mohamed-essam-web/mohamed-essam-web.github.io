@@ -1,0 +1,300 @@
+{
+ "categories": [
+  {
+   "id": "electronics",
+   "name": "Electronics",
+   "icon": "📱"
+  },
+  {
+   "id": "fashion",
+   "name": "Fashion",
+   "icon": "👕"
+  },
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🛋️"
+  },
+  {
+   "id": "beauty",
+   "name": "Beauty",
+   "icon": "💄"
+  },
+  {
+   "id": "sports",
+   "name": "Sports",
+   "icon": "⚽"
+  },
+  {
+   "id": "toys",
+   "name": "Toys",
+   "icon": "🧸"
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "category": "electronics",
+   "name": "Wireless Headphones",
+   "emoji": "🎧",
+   "price": 59,
+   "oldPrice": 99,
+   "rating": 4.5,
+   "reviews": 128,
+   "description": "Over-ear Bluetooth headphones with 30-hour battery and deep bass.",
+   "stock": 20
+  },
+  {
+   "id": 2,
+   "category": "electronics",
+   "name": "Smart Watch",
+   "emoji": "⌚",
+   "price": 75,
+   "oldPrice": 100,
+   "rating": 4.8,
+   "reviews": 342,
+   "description": "Heart-rate, sleep tracking and 7-day battery.",
+   "stock": 23
+  },
+  {
+   "id": 3,
+   "category": "electronics",
+   "name": "Portable Speaker",
+   "emoji": "🔊",
+   "price": 39,
+   "oldPrice": 55,
+   "rating": 4.4,
+   "reviews": 91,
+   "description": "Waterproof speaker with 12 hours of playtime.",
+   "stock": 26
+  },
+  {
+   "id": 4,
+   "category": "electronics",
+   "name": "Phone Charger 30W",
+   "emoji": "🔌",
+   "price": 15,
+   "oldPrice": 25,
+   "rating": 4.6,
+   "reviews": 540,
+   "description": "Fast USB-C charger for phones and tablets.",
+   "stock": 29
+  },
+  {
+   "id": 5,
+   "category": "fashion",
+   "name": "Classic Denim Jacket",
+   "emoji": "🧥",
+   "price": 55,
+   "oldPrice": 80,
+   "rating": 4.3,
+   "reviews": 76,
+   "description": "Timeless fit in soft washed denim.",
+   "stock": 32
+  },
+  {
+   "id": 6,
+   "category": "fashion",
+   "name": "Running Shoes",
+   "emoji": "👟",
+   "price": 45,
+   "oldPrice": 90,
+   "rating": 4.4,
+   "reviews": 89,
+   "description": "Light cushioned shoes for daily runs.",
+   "stock": 35
+  },
+  {
+   "id": 7,
+   "category": "fashion",
+   "name": "Travel Backpack",
+   "emoji": "🎒",
+   "price": 35,
+   "oldPrice": 50,
+   "rating": 4.5,
+   "reviews": 210,
+   "description": "25L backpack with laptop sleeve and hidden pocket.",
+   "stock": 38
+  },
+  {
+   "id": 8,
+   "category": "fashion",
+   "name": "Sunglasses",
+   "emoji": "🕶️",
+   "price": 19,
+   "oldPrice": 30,
+   "rating": 4.2,
+   "reviews": 64,
+   "description": "UV400 lenses, lightweight frame.",
+   "stock": 41
+  },
+  {
+   "id": 9,
+   "category": "home",
+   "name": "Coffee Maker",
+   "emoji": "☕",
+   "price": 64,
+   "oldPrice": 80,
+   "rating": 4.7,
+   "reviews": 176,
+   "description": "Programmable 12-cup coffee maker.",
+   "stock": 44
+  },
+  {
+   "id": 10,
+   "category": "home",
+   "name": "Smart LED Lamp",
+   "emoji": "💡",
+   "price": 26,
+   "oldPrice": 40,
+   "rating": 4.3,
+   "reviews": 63,
+   "description": "Dimmable lamp with warm and cool light.",
+   "stock": 47
+  },
+  {
+   "id": 11,
+   "category": "home",
+   "name": "Cozy Throw Blanket",
+   "emoji": "🛏️",
+   "price": 22,
+   "oldPrice": 35,
+   "rating": 4.6,
+   "reviews": 148,
+   "description": "Soft fleece blanket, 130x170 cm.",
+   "stock": 50
+  },
+  {
+   "id": 12,
+   "category": "home",
+   "name": "Ceramic Plant Pot",
+   "emoji": "🪴",
+   "price": 12,
+   "oldPrice": 18,
+   "rating": 4.5,
+   "reviews": 87,
+   "description": "Minimal pot with drainage tray.",
+   "stock": 53
+  },
+  {
+   "id": 13,
+   "category": "beauty",
+   "name": "Vitamin C Serum",
+   "emoji": "🧴",
+   "price": 18,
+   "oldPrice": 30,
+   "rating": 4.4,
+   "reviews": 203,
+   "description": "Brightening serum for daily use.",
+   "stock": 56
+  },
+  {
+   "id": 14,
+   "category": "beauty",
+   "name": "Hair Dryer Pro",
+   "emoji": "💨",
+   "price": 42,
+   "oldPrice": 70,
+   "rating": 4.5,
+   "reviews": 119,
+   "description": "Ionic dryer with 3 heat settings.",
+   "stock": 59
+  },
+  {
+   "id": 15,
+   "category": "beauty",
+   "name": "Perfume Eau de Sample",
+   "emoji": "🌸",
+   "price": 49,
+   "oldPrice": 75,
+   "rating": 4.3,
+   "reviews": 58,
+   "description": "Fresh floral scent, 50 ml.",
+   "stock": 62
+  },
+  {
+   "id": 16,
+   "category": "sports",
+   "name": "Yoga Mat",
+   "emoji": "🧘",
+   "price": 20,
+   "oldPrice": 32,
+   "rating": 4.6,
+   "reviews": 260,
+   "description": "6mm non-slip mat with carry strap.",
+   "stock": 65
+  },
+  {
+   "id": 17,
+   "category": "sports",
+   "name": "Football",
+   "emoji": "⚽",
+   "price": 17,
+   "oldPrice": 25,
+   "rating": 4.4,
+   "reviews": 98,
+   "description": "Size 5 match ball.",
+   "stock": 68
+  },
+  {
+   "id": 18,
+   "category": "sports",
+   "name": "Dumbbell Set",
+   "emoji": "🏋️",
+   "price": 65,
+   "oldPrice": 95,
+   "rating": 4.7,
+   "reviews": 134,
+   "description": "Adjustable set, 2 x 10 kg.",
+   "stock": 71
+  },
+  {
+   "id": 19,
+   "category": "toys",
+   "name": "Building Blocks 500pc",
+   "emoji": "🧱",
+   "price": 29,
+   "oldPrice": 45,
+   "rating": 4.8,
+   "reviews": 310,
+   "description": "Creative block set for ages 6+.",
+   "stock": 74
+  },
+  {
+   "id": 20,
+   "category": "toys",
+   "name": "Plush Teddy Bear",
+   "emoji": "🧸",
+   "price": 14,
+   "oldPrice": 20,
+   "rating": 4.7,
+   "reviews": 172,
+   "description": "Super soft 40 cm teddy.",
+   "stock": 77
+  },
+  {
+   "id": 21,
+   "category": "toys",
+   "name": "Remote Control Car",
+   "emoji": "🏎️",
+   "price": 33,
+   "oldPrice": 50,
+   "rating": 4.3,
+   "reviews": 81,
+   "description": "Rechargeable 2.4GHz RC car.",
+   "stock": 80
+  },
+  {
+   "id": 22,
+   "category": "toys",
+   "name": "Puzzle 1000pc",
+   "emoji": "🧩",
+   "price": 13,
+   "oldPrice": 20,
+   "rating": 4.5,
+   "reviews": 67,
+   "description": "Scenic landscape puzzle.",
+   "stock": 83
+  }
+ ]
+}
