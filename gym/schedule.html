@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-api-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class timetable | IRONCLAD Athletic Club (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><i></i> IRONCLAD</a>
+    <ul>
+      <li><a href="index.html#classes">Classes</a></li>
+      <li><a href="index.html#coaches">Coaches</a></li>
+      <li><a href="index.html#plans">Membership</a></li>
+      <li><a href="index.html#visit">Visit</a></li>
+    </ul>
+    <a class="btn small nav-cta" href="index.html#trial">Free trial</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Timetable</div>
+    <h1 style="font-size:clamp(2.4rem,6vw,4.4rem)">This week at the club</h1>
+    <p style="max-width:60ch;margin-top:14px">Book up to seven days ahead. Your spot is held until five minutes before the class starts; cancel more than two hours ahead and nothing is charged.</p>
+    <div class="mode" style="margin-top:18px" id="mode"><i></i><span id="modeText">Checking API…</span></div>
+  </div>
+</div>
+
+<section style="padding-top:34px">
+  <div class="wrap">
+    <div class="days" id="days"></div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-type="all">All classes</button>
+      <button class="chip" data-type="strength">Strength</button>
+      <button class="chip" data-type="conditioning">Conditioning</button>
+      <button class="chip" data-type="mobility">Mobility</button>
+      <button class="chip" data-type="cardio">Cardio</button>
+      <button class="chip" data-type="group">Functional</button>
+      <button class="chip" data-type="climbing">Climbing</button>
+    </div>
+    <div id="list"></div>
+    <p class="hint" id="empty" hidden style="color:var(--mut);font-size:.9rem;padding:20px 0">No classes of that type on this day. Try another day or filter.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cc" style="display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <div><h4 style="margin-bottom:6px">How booking works here</h4><p style="font-size:.88rem">Pick a session, confirm your name, and you get a booking reference. Capacity is enforced by the API — if a class is full you are offered the waitlist.</p></div>
+      <a class="btn ghost" href="index.html#plans">See membership plans</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="bookDialog">
+  <h3 id="dlgTitle">Reserve a spot</h3>
+  <p id="dlgMeta"></p>
+  <form id="dlgForm" method="dialog">
+    <div class="field"><label for="dlgName">Full name</label><input id="dlgName" required placeholder="Youssef Samir"></div>
+    <div class="field"><label for="dlgEmail">Email</label><input id="dlgEmail" type="email" required placeholder="you@example.com"></div>
+    <div class="acts"><button type="button" class="btn ghost" id="dlgCancel">Cancel</button><button type="submit" class="btn" id="dlgConfirm">Confirm</button></div>
+  </form>
+</dialog>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fine" style="border:0;padding-top:0"><span>Portfolio concept by Mohamed Essam. Class times, coaches and capacity are fictional samples.</span><span><a href="../">Back to portfolio</a></span></div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
