@@ -1,294 +1,316 @@
 {
- "categories": [
-  {
-   "id": "electronics",
-   "name": "Electronics"
-  },
-  {
-   "id": "fashion",
-   "name": "Fashion"
-  },
-  {
-   "id": "home",
-   "name": "Home"
-  },
-  {
-   "id": "beauty",
-   "name": "Beauty"
-  },
-  {
-   "id": "sports",
-   "name": "Sports"
-  },
-  {
-   "id": "toys",
-   "name": "Toys"
-  }
- ],
- "products": [
-  {
-   "id": 1,
-   "category": "electronics",
-   "name": "Wireless Headphones",
-   "price": 59,
-   "oldPrice": 99,
-   "rating": 4.5,
-   "reviews": 128,
-   "description": "Over-ear Bluetooth headphones with 30-hour battery and deep bass.",
-   "stock": 20,
-   "hue": 47
-  },
-  {
-   "id": 2,
-   "category": "electronics",
-   "name": "Smart Watch",
-   "price": 75,
-   "oldPrice": 100,
-   "rating": 4.8,
-   "reviews": 342,
-   "description": "Heart-rate, sleep tracking and 7-day battery.",
-   "stock": 23,
-   "hue": 94
-  },
-  {
-   "id": 3,
-   "category": "electronics",
-   "name": "Portable Speaker",
-   "price": 39,
-   "oldPrice": 55,
-   "rating": 4.4,
-   "reviews": 91,
-   "description": "Waterproof speaker with 12 hours of playtime.",
-   "stock": 26,
-   "hue": 141
-  },
-  {
-   "id": 4,
-   "category": "electronics",
-   "name": "Phone Charger 30W",
-   "price": 15,
-   "oldPrice": 25,
-   "rating": 4.6,
-   "reviews": 540,
-   "description": "Fast USB-C charger for phones and tablets.",
-   "stock": 29,
-   "hue": 188
-  },
-  {
-   "id": 5,
-   "category": "fashion",
-   "name": "Classic Denim Jacket",
-   "price": 55,
-   "oldPrice": 80,
-   "rating": 4.3,
-   "reviews": 76,
-   "description": "Timeless fit in soft washed denim.",
-   "stock": 32,
-   "hue": 235
-  },
-  {
-   "id": 6,
-   "category": "fashion",
-   "name": "Running Shoes",
-   "price": 45,
-   "oldPrice": 90,
-   "rating": 4.4,
-   "reviews": 89,
-   "description": "Light cushioned shoes for daily runs.",
-   "stock": 35,
-   "hue": 282
-  },
-  {
-   "id": 7,
-   "category": "fashion",
-   "name": "Travel Backpack",
-   "price": 35,
-   "oldPrice": 50,
-   "rating": 4.5,
-   "reviews": 210,
-   "description": "25L backpack with laptop sleeve and hidden pocket.",
-   "stock": 38,
-   "hue": 329
-  },
-  {
-   "id": 8,
-   "category": "fashion",
-   "name": "Sunglasses",
-   "price": 19,
-   "oldPrice": 30,
-   "rating": 4.2,
-   "reviews": 64,
-   "description": "UV400 lenses, lightweight frame.",
-   "stock": 41,
-   "hue": 16
-  },
-  {
-   "id": 9,
-   "category": "home",
-   "name": "Coffee Maker",
-   "price": 64,
-   "oldPrice": 80,
-   "rating": 4.7,
-   "reviews": 176,
-   "description": "Programmable 12-cup coffee maker.",
-   "stock": 44,
-   "hue": 63
-  },
-  {
-   "id": 10,
-   "category": "home",
-   "name": "Smart LED Lamp",
-   "price": 26,
-   "oldPrice": 40,
-   "rating": 4.3,
-   "reviews": 63,
-   "description": "Dimmable lamp with warm and cool light.",
-   "stock": 47,
-   "hue": 110
-  },
-  {
-   "id": 11,
-   "category": "home",
-   "name": "Cozy Throw Blanket",
-   "price": 22,
-   "oldPrice": 35,
-   "rating": 4.6,
-   "reviews": 148,
-   "description": "Soft fleece blanket, 130x170 cm.",
-   "stock": 50,
-   "hue": 157
-  },
-  {
-   "id": 12,
-   "category": "home",
-   "name": "Ceramic Plant Pot",
-   "price": 12,
-   "oldPrice": 18,
-   "rating": 4.5,
-   "reviews": 87,
-   "description": "Minimal pot with drainage tray.",
-   "stock": 53,
-   "hue": 204
-  },
-  {
-   "id": 13,
-   "category": "beauty",
-   "name": "Vitamin C Serum",
-   "price": 18,
-   "oldPrice": 30,
-   "rating": 4.4,
-   "reviews": 203,
-   "description": "Brightening serum for daily use.",
-   "stock": 56,
-   "hue": 251
-  },
-  {
-   "id": 14,
-   "category": "beauty",
-   "name": "Hair Dryer Pro",
-   "price": 42,
-   "oldPrice": 70,
-   "rating": 4.5,
-   "reviews": 119,
-   "description": "Ionic dryer with 3 heat settings.",
-   "stock": 59,
-   "hue": 298
-  },
-  {
-   "id": 15,
-   "category": "beauty",
-   "name": "Perfume Eau de Sample",
-   "price": 49,
-   "oldPrice": 75,
-   "rating": 4.3,
-   "reviews": 58,
-   "description": "Fresh floral scent, 50 ml.",
-   "stock": 62,
-   "hue": 345
-  },
-  {
-   "id": 16,
-   "category": "sports",
-   "name": "Yoga Mat",
-   "price": 20,
-   "oldPrice": 32,
-   "rating": 4.6,
-   "reviews": 260,
-   "description": "6mm non-slip mat with carry strap.",
-   "stock": 65,
-   "hue": 32
-  },
-  {
-   "id": 17,
-   "category": "sports",
-   "name": "Football",
-   "price": 17,
-   "oldPrice": 25,
-   "rating": 4.4,
-   "reviews": 98,
-   "description": "Size 5 match ball.",
-   "stock": 68,
-   "hue": 79
-  },
-  {
-   "id": 18,
-   "category": "sports",
-   "name": "Dumbbell Set",
-   "price": 65,
-   "oldPrice": 95,
-   "rating": 4.7,
-   "reviews": 134,
-   "description": "Adjustable set, 2 x 10 kg.",
-   "stock": 71,
-   "hue": 126
-  },
-  {
-   "id": 19,
-   "category": "toys",
-   "name": "Building Blocks 500pc",
-   "price": 29,
-   "oldPrice": 45,
-   "rating": 4.8,
-   "reviews": 310,
-   "description": "Creative block set for ages 6+.",
-   "stock": 74,
-   "hue": 173
-  },
-  {
-   "id": 20,
-   "category": "toys",
-   "name": "Plush Teddy Bear",
-   "price": 14,
-   "oldPrice": 20,
-   "rating": 4.7,
-   "reviews": 172,
-   "description": "Super soft 40 cm teddy.",
-   "stock": 77,
-   "hue": 220
-  },
-  {
-   "id": 21,
-   "category": "toys",
-   "name": "Remote Control Car",
-   "price": 33,
-   "oldPrice": 50,
-   "rating": 4.3,
-   "reviews": 81,
-   "description": "Rechargeable 2.4GHz RC car.",
-   "stock": 80,
-   "hue": 267
-  },
-  {
-   "id": 22,
-   "category": "toys",
-   "name": "Puzzle 1000pc",
-   "price": 13,
-   "oldPrice": 20,
-   "rating": 4.5,
-   "reviews": 67,
-   "description": "Scenic landscape puzzle.",
-   "stock": 83,
-   "hue": 314
-  }
- ]
+  "categories": [
+    {
+      "id": "electronics",
+      "name": "Electronics"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion"
+    },
+    {
+      "id": "home",
+      "name": "Home"
+    },
+    {
+      "id": "beauty",
+      "name": "Beauty"
+    },
+    {
+      "id": "sports",
+      "name": "Sports"
+    },
+    {
+      "id": "toys",
+      "name": "Toys"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "category": "electronics",
+      "name": "Wireless Headphones",
+      "price": 59,
+      "oldPrice": 99,
+      "rating": 4.5,
+      "reviews": 128,
+      "description": "Over-ear Bluetooth headphones with 30-hour battery and deep bass.",
+      "stock": 20,
+      "hue": 47,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 2,
+      "category": "electronics",
+      "name": "Smart Watch",
+      "price": 75,
+      "oldPrice": 100,
+      "rating": 4.8,
+      "reviews": 342,
+      "description": "Heart-rate, sleep tracking and 7-day battery.",
+      "stock": 23,
+      "hue": 94,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 3,
+      "category": "electronics",
+      "name": "Portable Speaker",
+      "price": 39,
+      "oldPrice": 55,
+      "rating": 4.4,
+      "reviews": 91,
+      "description": "Waterproof speaker with 12 hours of playtime.",
+      "stock": 26,
+      "hue": 141,
+      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 4,
+      "category": "electronics",
+      "name": "Phone Charger 30W",
+      "price": 15,
+      "oldPrice": 25,
+      "rating": 4.6,
+      "reviews": 540,
+      "description": "Fast USB-C charger for phones and tablets.",
+      "stock": 29,
+      "hue": 188,
+      "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 5,
+      "category": "fashion",
+      "name": "Classic Denim Jacket",
+      "price": 55,
+      "oldPrice": 80,
+      "rating": 4.3,
+      "reviews": 76,
+      "description": "Timeless fit in soft washed denim.",
+      "stock": 32,
+      "hue": 235,
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 6,
+      "category": "fashion",
+      "name": "Running Shoes",
+      "price": 45,
+      "oldPrice": 90,
+      "rating": 4.4,
+      "reviews": 89,
+      "description": "Light cushioned shoes for daily runs.",
+      "stock": 35,
+      "hue": 282,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 7,
+      "category": "fashion",
+      "name": "Travel Backpack",
+      "price": 35,
+      "oldPrice": 50,
+      "rating": 4.5,
+      "reviews": 210,
+      "description": "25L backpack with laptop sleeve and hidden pocket.",
+      "stock": 38,
+      "hue": 329,
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 8,
+      "category": "fashion",
+      "name": "Sunglasses",
+      "price": 19,
+      "oldPrice": 30,
+      "rating": 4.2,
+      "reviews": 64,
+      "description": "UV400 lenses, lightweight frame.",
+      "stock": 41,
+      "hue": 16,
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 9,
+      "category": "home",
+      "name": "Coffee Maker",
+      "price": 64,
+      "oldPrice": 80,
+      "rating": 4.7,
+      "reviews": 176,
+      "description": "Programmable 12-cup coffee maker.",
+      "stock": 44,
+      "hue": 63,
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 10,
+      "category": "home",
+      "name": "Smart LED Lamp",
+      "price": 26,
+      "oldPrice": 40,
+      "rating": 4.3,
+      "reviews": 63,
+      "description": "Dimmable lamp with warm and cool light.",
+      "stock": 47,
+      "hue": 110,
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 11,
+      "category": "home",
+      "name": "Cozy Throw Blanket",
+      "price": 22,
+      "oldPrice": 35,
+      "rating": 4.6,
+      "reviews": 148,
+      "description": "Soft fleece blanket, 130x170 cm.",
+      "stock": 50,
+      "hue": 157,
+      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 12,
+      "category": "home",
+      "name": "Ceramic Plant Pot",
+      "price": 12,
+      "oldPrice": 18,
+      "rating": 4.5,
+      "reviews": 87,
+      "description": "Minimal pot with drainage tray.",
+      "stock": 53,
+      "hue": 204,
+      "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 13,
+      "category": "beauty",
+      "name": "Vitamin C Serum",
+      "price": 18,
+      "oldPrice": 30,
+      "rating": 4.4,
+      "reviews": 203,
+      "description": "Brightening serum for daily use.",
+      "stock": 56,
+      "hue": 251,
+      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 14,
+      "category": "beauty",
+      "name": "Hair Dryer Pro",
+      "price": 42,
+      "oldPrice": 70,
+      "rating": 4.5,
+      "reviews": 119,
+      "description": "Ionic dryer with 3 heat settings.",
+      "stock": 59,
+      "hue": 298,
+      "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 15,
+      "category": "beauty",
+      "name": "Perfume Eau de Sample",
+      "price": 49,
+      "oldPrice": 75,
+      "rating": 4.3,
+      "reviews": 58,
+      "description": "Fresh floral scent, 50 ml.",
+      "stock": 62,
+      "hue": 345,
+      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 16,
+      "category": "sports",
+      "name": "Yoga Mat",
+      "price": 20,
+      "oldPrice": 32,
+      "rating": 4.6,
+      "reviews": 260,
+      "description": "6mm non-slip mat with carry strap.",
+      "stock": 65,
+      "hue": 32,
+      "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 17,
+      "category": "sports",
+      "name": "Football",
+      "price": 17,
+      "oldPrice": 25,
+      "rating": 4.4,
+      "reviews": 98,
+      "description": "Size 5 match ball.",
+      "stock": 68,
+      "hue": 79,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 18,
+      "category": "sports",
+      "name": "Dumbbell Set",
+      "price": 65,
+      "oldPrice": 95,
+      "rating": 4.7,
+      "reviews": 134,
+      "description": "Adjustable set, 2 x 10 kg.",
+      "stock": 71,
+      "hue": 126,
+      "image": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 19,
+      "category": "toys",
+      "name": "Building Blocks 500pc",
+      "price": 29,
+      "oldPrice": 45,
+      "rating": 4.8,
+      "reviews": 310,
+      "description": "Creative block set for ages 6+.",
+      "stock": 74,
+      "hue": 173,
+      "image": "https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 20,
+      "category": "toys",
+      "name": "Plush Teddy Bear",
+      "price": 14,
+      "oldPrice": 20,
+      "rating": 4.7,
+      "reviews": 172,
+      "description": "Super soft 40 cm teddy.",
+      "stock": 77,
+      "hue": 220,
+      "image": "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 21,
+      "category": "toys",
+      "name": "Remote Control Car",
+      "price": 33,
+      "oldPrice": 50,
+      "rating": 4.3,
+      "reviews": 81,
+      "description": "Rechargeable 2.4GHz RC car.",
+      "stock": 80,
+      "hue": 267,
+      "image": "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=900&q=78"
+    },
+    {
+      "id": 22,
+      "category": "toys",
+      "name": "Puzzle 1000pc",
+      "price": 13,
+      "oldPrice": 20,
+      "rating": 4.5,
+      "reviews": 67,
+      "description": "Scenic landscape puzzle.",
+      "stock": 83,
+      "hue": 314,
+      "image": "https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=900&q=78"
+    }
+  ]
 }
