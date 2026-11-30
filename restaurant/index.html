@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember & Olive | Demo Restaurant Landing Page</title>
+<style>
+:root{--bg:#1a1410;--card:#241b15;--gold:#e0a95a;--cream:#f5ead8;--mut:#b9a68c}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--cream);line-height:1.6}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(26,20,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid #3a2d22}
+.logo{font-size:1.5rem;letter-spacing:2px;color:var(--gold)}
+nav ul{display:flex;gap:26px;list-style:none;font-family:system-ui,sans-serif;font-size:.9rem}
+nav ul a:hover{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#1a1410;padding:13px 28px;border-radius:30px;font-family:system-ui,sans-serif;font-weight:700;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.hero{min-height:88vh;display:flex;align-items:center;padding:60px 6%;background:radial-gradient(circle at 75% 40%,#5a2e12 0,transparent 55%),linear-gradient(135deg,#1a1410,#2b1b10)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;margin-bottom:20px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{max-width:520px;color:var(--mut);font-size:1.15rem;margin-bottom:30px}
+.hero .big{font-size:9rem;margin-left:auto;display:none}
+@media(min-width:900px){.hero .big{display:block}}
+section{padding:80px 6%}
+h2{font-size:2.2rem;margin-bottom:10px;color:var(--gold)}
+.sub{color:var(--mut);margin-bottom:40px;font-family:system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid #3a2d22;border-radius:16px;padding:26px;transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card .em{font-size:2.6rem}.card h3{margin:10px 0 6px}.card p{color:var(--mut);font-family:system-ui,sans-serif;font-size:.95rem}
+.price{color:var(--gold);font-weight:700;margin-top:10px;font-family:system-ui,sans-serif}
+.about{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;background:#20170f}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:24px}
+.stats b{display:block;font-size:2rem;color:var(--gold)}.stats span{font-family:system-ui,sans-serif;color:var(--mut);font-size:.85rem}
+.hours{list-style:none;font-family:system-ui,sans-serif}.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3a2d22}
+form{display:grid;gap:14px;max-width:520px}
+input,select{padding:14px;border-radius:10px;border:1px solid #3a2d22;background:var(--card);color:var(--cream);font-size:1rem}
+footer{padding:30px 6%;text-align:center;color:var(--mut);font-family:system-ui,sans-serif;font-size:.85rem;border-top:1px solid #3a2d22}
+.note{background:#3a2d22;text-align:center;padding:8px;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--mut)}
+@media(max-width:700px){nav ul{display:none}}
+</style></head><body>
+<div class="note">Demo project: Ember &amp; Olive is a fictional restaurant made for a design portfolio.</div>
+<nav><a class="logo" href="#">EMBER &amp; OLIVE</a><ul><li><a href="#menu">Menu</a></li><li><a href="#about">Story</a></li><li><a href="#visit">Visit</a></li><li><a href="#book">Reserve</a></li></ul><a class="btn" href="#book">Book a table</a></nav>
+<header class="hero"><div><h1>Fire, olive oil &amp; <span>good company.</span></h1><p>Mediterranean dishes cooked over open flame, served in a warm room made for long dinners.</p><a class="btn" href="#book">Reserve your table</a></div><div class="big">🔥🫒</div></header>
+<section id="menu"><h2>Signature dishes</h2><p class="sub">Sample menu</p><div class="grid">
+<div class="card"><div class="em">🥩</div><h3>Charcoal Lamb Chops</h3><p>Rosemary, garlic, smoked eggplant puree.</p><div class="price">$24</div></div>
+<div class="card"><div class="em">🐟</div><h3>Grilled Sea Bass</h3><p>Lemon, capers, herb olive oil, roasted fennel.</p><div class="price">$22</div></div>
+<div class="card"><div class="em">🍕</div><h3>Wood-Fired Flatbread</h3><p>Burrata, tomato, basil, chili honey.</p><div class="price">$14</div></div>
+<div class="card"><div class="em">🥗</div><h3>Olive Grove Salad</h3><p>Heirloom tomato, feta, olives, za'atar.</p><div class="price">$11</div></div></div></section>
+<section id="about" class="about"><div><h2>Our story</h2><p style="color:var(--mut)">We built Ember &amp; Olive around one idea: simple food, great ingredients, real fire. Every dish is cooked to order and every table gets time to breathe.</p><div class="stats"><div><b>12</b><span>seasonal dishes</span></div><div><b>100%</b><span>cooked on fire</span></div><div><b>4.9</b><span>sample rating</span></div></div></div><div class="card" style="text-align:center;font-size:6rem">🍷</div></section>
+<section id="visit"><h2>Visit us</h2><p class="sub">Sample address and hours</p><div class="grid"><div class="card"><h3>Opening hours</h3><ul class="hours"><li><span>Mon - Thu</span><span>12:00 - 23:00</span></li><li><span>Fri - Sat</span><span>12:00 - 01:00</span></li><li><span>Sunday</span><span>13:00 - 22:00</span></li></ul></div><div class="card"><h3>Find us</h3><p>123 Sample Street, Demo City<br>hello@example.com<br>+00 000 000 0000</p></div></div></section>
+<section id="book"><h2>Reserve a table</h2><p class="sub">Demo form, it does not send data.</p>
+<form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you! (demo)'"><input placeholder="Your name" required><input type="date" required><select><option>2 guests</option><option>4 guests</option><option>6 guests</option></select><button class="btn" type="submit">Confirm booking</button></form></section>
+<footer>© Ember &amp; Olive (demo) · Designed and built by Mohamed Essam</footer>
+</body></html>
