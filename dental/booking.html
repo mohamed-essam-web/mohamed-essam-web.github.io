@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-api-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book an appointment | Northline Dental Studio (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="dot">◐</span> Northline Dental</a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#team">Dentists</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a class="btn small nav-cta" href="index.html">Back to site</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="book-shell">
+  <div class="wrap" style="max-width:940px">
+    <div class="eyebrow">Online booking</div>
+    <h1 style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Book your appointment</h1>
+    <p style="margin-top:12px;max-width:60ch">Pick a treatment, choose a dentist and a time, then leave your details. Reception confirms by phone within one working hour.</p>
+    <div style="margin-top:16px"><span class="mode" id="mode"><i></i> <span id="modeText">Checking API…</span></span></div>
+
+    <div class="steps" id="steps">
+      <div class="step-chip active" data-step="1"><b>1</b> Treatment</div>
+      <div class="step-chip" data-step="2"><b>2</b> Dentist &amp; time</div>
+      <div class="step-chip" data-step="3"><b>3</b> Your details</div>
+    </div>
+
+    <section class="panel" id="panel1">
+      <h2 style="font-size:1.35rem">What do you need?</h2>
+      <p style="margin-top:8px;font-size:.94rem">If you are not sure, choose a check-up — the dentist will build the plan with you.</p>
+      <div class="choice-grid" id="svcChoices" style="margin-top:20px"></div>
+      <div class="actions"><span></span><button class="btn" id="toStep2" disabled>Continue</button></div>
+    </section>
+
+    <section class="panel" id="panel2" hidden>
+      <h2 style="font-size:1.35rem">Who would you like to see?</h2>
+      <div class="choice-grid" id="docChoices" style="margin-top:18px"></div>
+      <h3 style="margin-top:28px;font-size:1.05rem">Pick a day</h3>
+      <div class="days" id="days"></div>
+      <h3 style="font-size:1.05rem">Available times <span style="font-weight:400;font-size:.85rem;color:var(--muted)" id="slotHint"></span></h3>
+      <div class="slots" id="slots" style="margin-top:12px"></div>
+      <p class="hint" id="slotNote">Times shown are live availability for this demo.</p>
+      <div class="actions"><button class="btn ghost" id="back1">Back</button><button class="btn" id="toStep3" disabled>Continue</button></div>
+    </section>
+
+    <section class="panel" id="panel3" hidden>
+      <h2 style="font-size:1.35rem">Your details</h2>
+      <form id="bookForm" novalidate>
+        <div class="two">
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required placeholder="Mariam Ahmed"></div>
+          <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="010 0000 0000"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="patient">Have you visited before?</label>
+            <select id="patient" name="patient"><option value="new">First visit</option><option value="returning">Returning patient</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="notes">Anything we should know? (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Sensitive tooth on the left, nervous about drills…"></textarea></div>
+        <div class="summary" id="summary"></div>
+        <p class="hint">By confirming you agree to the demo terms: free cancellation up to 12 hours before the visit.</p>
+        <div class="actions"><button class="btn ghost" type="button" id="back2">Back</button><button class="btn" type="submit" id="confirmBtn">Confirm booking</button></div>
+      </form>
+    </section>
+
+    <section class="panel" id="panel4" hidden>
+      <div class="ok">
+        <div class="tick">✓</div>
+        <h2 style="font-size:1.5rem">You're booked</h2>
+        <p style="margin-top:10px">We have your slot reserved. Reception will call to confirm within one working hour.</p>
+        <div class="ref" id="refCode">ND-0000</div>
+        <div class="summary" id="successSummary" style="text-align:left;max-width:520px;margin:20px auto 0"></div>
+        <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn ghost" id="again">Book another</button>
+          <a class="btn" href="index.html">Back to site</a>
+        </div>
+        <p class="hint" id="successNote"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fine" style="padding-top:0;border:0"><span>Portfolio concept by Mohamed Essam. Clinic, dentists, prices and availability are fictional samples.</span><span><a href="../">Back to portfolio</a></span></div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
