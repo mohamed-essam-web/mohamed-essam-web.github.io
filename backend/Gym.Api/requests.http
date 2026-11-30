@@ -1,0 +1,64 @@
+### IRONCLAD Gym API — sample requests
+@host = http://localhost:5081
+
+### Health
+GET {{host}}/api/health
+
+### Class types
+GET {{host}}/api/classes
+
+### Coaches
+GET {{host}}/api/trainers
+
+### Membership plans
+GET {{host}}/api/plans
+
+### Next seven days of sessions with live capacity
+GET {{host}}/api/schedule
+
+### Only conditioning classes
+GET {{host}}/api/schedule?category=conditioning
+
+### Register a member
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "fullName": "Youssef Samir", "email": "youssef@example.com", "phone": "01055556666", "password": "Passw0rd!" }
+
+### Log in
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "youssef@example.com", "password": "Passw0rd!" }
+
+### Book a session (paste a real id from /api/schedule)
+POST {{host}}/api/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "sessionId": 1 }
+
+### My bookings
+GET {{host}}/api/bookings/me
+Authorization: Bearer {{token}}
+
+### Subscribe to a plan
+POST {{host}}/api/memberships
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "planSlug": "full", "cycle": "Monthly" }
+
+### My membership
+GET {{host}}/api/memberships/me
+Authorization: Bearer {{token}}
+
+### Free trial request (public)
+POST {{host}}/api/trials
+Content-Type: application/json
+
+{ "firstName": "Sara", "lastName": "Ali", "email": "sara@example.com", "phone": "01011110000", "goal": "get stronger" }
+
+### Staff summary
+GET {{host}}/api/dashboard/summary
+Authorization: Bearer {{staffToken}}
