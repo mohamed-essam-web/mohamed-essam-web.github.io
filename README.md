@@ -1,13 +1,18 @@
 # Landing Page Portfolio
 
-Three demo landing pages by **Mohamed Essam** (frontend web developer).
+Demo websites by **Mohamed Essam**, frontend web developer.
 
-| Page | Field | Folder |
-|---|---|---|
-| SolidRock Construction | Construction company | `construction/` |
-| MegaMart | Online store | `store/` |
-| Ember & Olive | Restaurant | `restaurant/` |
+**Live site: https://mohamed-essam-web.github.io/**
 
-- Plain HTML and CSS, no frameworks, no external assets.
+| Demo | Field | Live | Folder |
+|---|---|---|---|
+| SolidRock Construction | Construction company (landing page) | [Open](https://mohamed-essam-web.github.io/construction/) | `construction/` |
+| MegaMart | Online store (multi-page: home, shop, product, cart, checkout, orders, admin) | [Open](https://mohamed-essam-web.github.io/store/) | `store/` |
+| Ember & Olive | Restaurant (landing page) | [Open](https://mohamed-essam-web.github.io/restaurant/) | `restaurant/` |
+
+## Notes
+
+- Plain HTML, CSS and JavaScript. No frameworks, no build step.
 - Responsive for mobile and desktop.
-- All businesses, prices, stats and contact details are fictional samples made for this portfolio. Forms are demos and send nothing.
+- All businesses, products, prices, reviews and contact details are fictional samples. Forms send nothing.
+- **Store data:** products and categories live in `store/data/products.json`. The cart, orders and admin changes are saved in the visitor's browser (localStorage). There is no real server, database or payment, so orders are not shared between devices.
