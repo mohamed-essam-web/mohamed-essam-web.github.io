@@ -1,6 +1,6 @@
-# Portfolio demos — Mohamed Essam
+# Portfolio demos - Mohamed Essam
 
-Five demo business websites plus two ASP.NET Core APIs, published with GitHub Pages.
+Full Stack .NET Developer. Five demo business websites plus two ASP.NET Core 8 APIs (C#, EF Core, SQL Server), published with GitHub Pages, with one combined API deployed live.
 
 | Path | What it is |
 | --- | --- |
@@ -12,10 +12,13 @@ Five demo business websites plus two ASP.NET Core APIs, published with GitHub Pa
 | `/gym/` | Gym site with a weekly class timetable, coaches and membership plans |
 | `/backend/DentalClinic.Api` | ASP.NET Core 8 Web API for the dental site (EF Core, SQL Server, JWT) |
 | `/backend/Gym.Api` | ASP.NET Core 8 Web API for the gym site (EF Core, SQL Server, JWT) |
+| `/backend/PortfolioApis.Host` | Both APIs in one .NET 8 app (gym routes under `/gym`) - the project that is deployed |
+
+Live API: <https://portfolio-apis.runasp.net/> - dental under `/api`, gym under `/gym/api`. All sample brands are fictional.
 
 ## How the demos run on Pages
 
-GitHub Pages only serves static files, so each booking flow falls back to an in-browser mock of the same API contract. The mock keeps bookings in `localStorage`, which is enough to demonstrate the flow.
+GitHub Pages only serves static files, so each booking flow falls back to an in-browser mock of the same API contract if the API cannot be reached. The dental and gym pages ship pointed at the live API, and the mock keeps bookings in `localStorage` as the fallback.
 
 To point a page at a real API, add the base URL to the `<html>` tag:
 
