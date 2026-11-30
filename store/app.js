@@ -24,7 +24,7 @@ const money = n => '$'+Number(n).toFixed(2);
 const qs = new URLSearchParams(location.search);
 let DB = {categories:[],products:[]};
 async function loadDB(){
-  const r = await fetch('data/products.json'); const j = await r.json();
+  const r = await fetch('data/products.json?v=4'); const j = await r.json();
   const extra = LS.get('extra',[]); const removed = LS.get('removed',[]);
   DB.categories = j.categories;
   DB.products = j.products.filter(p=>!removed.includes(p.id)).concat(extra);
