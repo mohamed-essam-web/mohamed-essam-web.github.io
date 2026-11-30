@@ -1,0 +1,51 @@
+### Northline Dental API — sample requests (VS Code REST Client / JetBrains HTTP client)
+@host = http://localhost:5080
+
+### Health
+GET {{host}}/api/health
+
+### Treatments
+GET {{host}}/api/services
+
+### Dentists
+GET {{host}}/api/dentists
+
+### Free slots for dentist 1 (pick a date the dentist works)
+GET {{host}}/api/dentists/1/availability?date=2026-12-02
+
+### Book an appointment (public)
+POST {{host}}/api/appointments
+Content-Type: application/json
+
+{
+  "serviceId": 1,
+  "dentistId": 1,
+  "date": "2026-12-02",
+  "time": "10:00",
+  "patientName": "Mariam Ahmed",
+  "phone": "01011112222",
+  "email": "mariam@example.com",
+  "notes": "Sensitive tooth on the left",
+  "isNewPatient": true
+}
+
+### Staff login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "reception@northline.example", "password": "Admin#12345" }
+
+### Today's list (paste the token above)
+GET {{host}}/api/appointments
+Authorization: Bearer {{token}}
+
+### Confirm an appointment
+PATCH {{host}}/api/appointments/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "Confirmed" }
+
+### Front-desk summary
+GET {{host}}/api/dashboard/summary
+Authorization: Bearer {{token}}
