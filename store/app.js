@@ -18,7 +18,7 @@ chat:'<path d="M8 12h48v32H28L14 56V44H8z"/>',
 bag:'<path d="M12 20h40l4 36H8z"/><path d="M22 28v-8a10 10 0 0 1 20 0v8"/>',
 box:'<path d="M32 6l24 12v28L32 58 8 46V18z"/><path d="M8 18l24 12 24-12M32 30v28"/>'};
 const ico=(k,sz)=>SV(ICONS[k]||ICONS.box,sz);
-const pico=(p,sz=64)=>`<span class="pi" style="color:hsl(${p.hue??(p.id*47)%360},55%,38%)">${ico(p.category,sz)}</span>`;
+const pico=(p,sz=64)=>p.image?`<img class="product-photo" src="${p.image}" alt="${p.name.replace(/"/g,'')}" loading="lazy">`:`<span class="pi" style="color:hsl(${p.hue??(p.id*47)%360},55%,38%)">${ico(p.category,sz)}</span>`;
 const $ = (s,r=document)=>r.querySelector(s);
 const money = n => '$'+Number(n).toFixed(2);
 const qs = new URLSearchParams(location.search);
@@ -41,12 +41,12 @@ const cart = {
 function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
 function header(){
   const cur=qs.get('cat')||'';
-  $('#hdr').innerHTML=`<div class="note">Demo project: MegaMart is a fictional store made for a design portfolio. No real orders or payments.</div>
+  $('#hdr').innerHTML=`
   <header class="top"><a class="logo" href="index.html">Mega<b>Mart</b></a>
   <form class="search" action="shop.html"><input name="q" placeholder="Search products" value="${(qs.get('q')||'').replace(/"/g,'')}"><button>Search</button></form>
   <div class="links"><a href="orders.html">My orders</a><a href="admin.html">Admin</a><a href="cart.html">${ico('cart',20)} Cart<span class="badge">${cart.count()}</span></a></div></header>
   <nav class="cats"><a href="shop.html">All</a>${DB.categories.map(c=>`<a class="${cur==c.id?'on':''}" href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}<a href="shop.html?deals=1">Deals</a></nav>`;
-  $('#ftr').innerHTML='<footer>© MegaMart (demo) · Products, prices and reviews are samples · Designed and built by Mohamed Essam</footer>';
+  $('#ftr').innerHTML='<footer>© MegaMart (demo) · Catalog, prices and reviews are fictional samples · Demo data stays in this browser · No real orders or payments · Designed by Mohamed Essam</footer>';
 }
 const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const disc=p=>p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0;
@@ -54,10 +54,10 @@ function card(p){const d=disc(p);return `<div class="p">${d?`<span class="tag">-
 const pages={
 home(){
   const m=$('#main');
-  m.innerHTML=`<div class="hero"><div><h1>Mega Sale<br>up to 50% off</h1><p>${DB.products.length} products across ${DB.categories.length} categories. Add to cart and check out in the demo.</p><a class="btn" href="shop.html?deals=1">Shop deals</a></div><div class="e">${ico('bag',120)}</div></div>
+  m.innerHTML=`<div class="hero"><div><div class="eyebrow">A considered edit for everyday living</div><h1>Good finds.<br>Better days.</h1><p>Explore thoughtful picks for home, style and daily life, curated to make the ordinary feel a little brighter.</p><a class="btn" href="shop.html">Explore the collection</a></div><div class="hero-image" role="img" aria-label="Modern home interior"></div></div>
   <div class="wrap"><h2>Shop by category</h2><div class="cg">${DB.categories.map(c=>`<a class="cat" href="shop.html?cat=${c.id}"><span>${ico(c.id,44)}</span>${c.name}</a>`).join('')}</div>
   <h2>Top deals</h2><div class="pg">${[...DB.products].sort((a,b)=>disc(b)-disc(a)).slice(0,8).map(card).join('')}</div>
-  <div class="perks"><div class="perk"><span>${ico('truck',34)}</span><h3>Fast delivery</h3></div><div class="perk"><span>${ico('ret',34)}</span><h3>Easy returns</h3></div><div class="perk"><span>${ico('lock',34)}</span><h3>Secure checkout</h3></div><div class="perk"><span>${ico('chat',34)}</span><h3>24/7 support</h3></div></div></div>`;
+  <div class="perks"><div class="perk"><span>${ico('truck',34)}</span><h3>Delivery preview</h3><small>Example store flow</small></div><div class="perk"><span>${ico('ret',34)}</span><h3>Easy returns</h3><small>Policy concept</small></div><div class="perk"><span>${ico('lock',34)}</span><h3>Demo checkout</h3><small>No payment is processed</small></div><div class="perk"><span>${ico('chat',34)}</span><h3>Here to help</h3><small>Sample support</small></div></div></div>`;
 },
 shop(){
   const q=(qs.get('q')||'').toLowerCase(),cat=qs.get('cat'),deals=qs.get('deals');
@@ -92,7 +92,7 @@ cart(){
 checkout(){
   const L=cart.lines();if(!L.length){location.href='cart.html';return}
   const ship=cart.total()>=50?0:5,tot=cart.total()+ship;
-  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Cash on delivery</option><option>Card (demo, no real payment)</option></select><button class="btn">Place order</button><small style="color:#778">Demo only. Do not enter real card data. Orders are saved in this browser only.</small></form>
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Demo order (no payment)</option></select><button class="btn">Place order</button><small style="color:#778">Display-only demo. No payment is processed and orders stay in this browser only. Do not enter real personal information.</small></form>
   <div class="box"><h3 style="margin-bottom:10px">Order summary</h3>${L.map(l=>`<div class="tot"><span>${l.p.name} × ${l.qty}</span><span>${money(l.p.price*l.qty)}</span></div>`).join('')}<div class="tot"><span>Shipping</span><span>${ship?money(ship):'Free'}</span></div><div class="tot g"><span>Total</span><span>${money(tot)}</span></div></div></div></div>`;
   $('#f').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const o=LS.get('orders',[]);
     const id='MM-'+String(1000+o.length+1);o.unshift({id,date:new Date().toISOString(),customer:f,items:L.map(l=>({id:l.id,name:l.p.name,price:l.p.price,qty:l.qty})),shipping:ship,total:tot,status:'Processing'});
