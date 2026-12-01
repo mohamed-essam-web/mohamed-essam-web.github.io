@@ -199,7 +199,7 @@ public class AuthController : ControllerBase
         return Ok(new AuthResponse(token, expires, patient.FullName, patient.Role));
     }
 
-    /// <summary>Log in with email and password. Demo staff: reception@northline.example / Admin#12345.</summary>
+    /// <summary>Log in with email and password. Seed staff: reception@northline.example / Admin#12345.</summary>
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginRequest req, CancellationToken ct)
     {

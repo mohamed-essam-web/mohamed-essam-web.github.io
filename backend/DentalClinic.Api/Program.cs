@@ -45,7 +45,7 @@ builder.Services.AddAuthorization(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Northline Dental API", Version = "v1", Description = "Appointments, dentists and availability for the dental demo site." });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Northline Dental API", Version = "v1", Description = "Appointments, dentists and availability for the dental site." });
     var scheme = new OpenApiSecurityScheme
     {
         Name = "Authorization",

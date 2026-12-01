@@ -22,10 +22,10 @@ INSERT INTO dbo.ClassTypes (Slug, Name, Category, Description, DurationMinutes, 
 ('climb',     'Bouldering',      'climbing',     'Indoor wall, routes reset weekly.',                    90, 20),
 ('womens',    'Women''s Strength','strength',    'Coached barbell session with a female coach.',         60, 10);
 
-/* Demo staff login: frontdesk@ironclad.example / Admin#12345 — generate the hash with
+/* Seed staff login: frontdesk@ironclad.example / Admin#12345 — generate the hash with
    POST /api/auth/register and copy PasswordHash from dbo.Members if you change it. */
 INSERT INTO dbo.Members (FullName, Email, Phone, PasswordHash, Role) VALUES
-('Front desk (demo staff)', 'frontdesk@ironclad.example', '01000000000', '100000.REPLACE_WITH_HASH', 'staff');
+('Front desk (seed staff)', 'frontdesk@ironclad.example', '01000000000', '100000.REPLACE_WITH_HASH', 'staff');
 
 /* Sessions for the next 14 days from the weekly template used by SeedData.cs. */
 DECLARE @d INT = 0, @day DATE, @dow INT;

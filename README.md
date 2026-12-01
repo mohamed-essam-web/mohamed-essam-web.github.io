@@ -14,7 +14,7 @@ Full Stack .NET Developer. Five personal project business websites plus two ASP.
 | `/backend/Gym.Api` | ASP.NET Core 8 Web API for the gym site (EF Core, SQL Server, JWT) |
 | `/backend/PortfolioApis.Host` | Both APIs in one .NET 8 app (gym routes under `/gym`) - the project that is deployed |
 
-Live API: <https://portfolio-apis.runasp.net/> - dental under `/api`, gym under `/gym/api`. All sample brands are fictional.
+Live API: <https://portfolio-apis.runasp.net/> - dental under `/api`, gym under `/gym/api`. All brand names shown are fictional.
 
 ## How the projects run on Pages
 
@@ -40,4 +40,4 @@ Both APIs run against an in-memory database by default so they start with no set
 
 ## Note
 
-All companies, people, prices, reviews and availability are fictional samples built for portfolio purposes.
+All companies, people, prices, reviews and availability are fictional, built for portfolio purposes.

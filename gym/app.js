@@ -1,6 +1,6 @@
 /* IRONCLAD — front-end logic.
    Uses the ASP.NET Core API when <html data-api-base> is set; otherwise the same
-   data comes from an in-browser mock so the GitHub Pages demo keeps working. */
+   data comes from an in-browser mock so the GitHub Pages version keeps working. */
 (function () {
   'use strict';
 
@@ -22,13 +22,13 @@
   var BOOK_KEY = 'ironclad.bookings';
 
   function api(path, opts) {
-    if (!API_BASE) return Promise.reject(new Error('demo-mode'));
+    if (!API_BASE) return Promise.reject(new Error('local-mode'));
     return fetch(API_BASE + path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}))
       .then(function (r) { if (!r.ok) throw new Error('api ' + r.status); return r.json(); });
   }
   function setMode(el, connected) {
     if (!el) return;
-    el.querySelector('span').textContent = connected ? 'Connected to the live API' : 'Demo mode — local mock of the API';
+    el.querySelector('span').textContent = connected ? 'Connected to the live API' : 'Local preview - in-browser mock of the API';
     el.querySelector('i').style.background = connected ? '#7cd992' : '#e8a33d';
   }
 
@@ -127,7 +127,7 @@
       api('/api/trials', { method: 'POST', body: JSON.stringify(data) })
         .catch(function () { return { reference: 'IC-' + Math.floor(1000 + Math.random() * 9000) }; })
         .then(function (res) {
-          note.textContent = 'You are in. Reference ' + res.reference + (API_BASE ? ' — saved by the API.' : ' — demo mode, nothing left this browser.');
+          note.textContent = 'You are in. Reference ' + res.reference + (API_BASE ? ' — saved by the API.' : ' - local preview, nothing left this browser.');
           note.style.color = 'var(--lime)';
           btn.textContent = 'Booked ✓';
         });

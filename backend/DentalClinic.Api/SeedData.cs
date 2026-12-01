@@ -30,7 +30,7 @@ public static class SeedData
         {
             db.Patients.Add(new Patient
             {
-                FullName = "Reception (demo staff)",
+                FullName = "Reception (seed staff)",
                 Phone = "01000000000",
                 Email = "reception@northline.example",
                 PasswordHash = PasswordHasher.Hash("Admin#12345"),

@@ -52,7 +52,7 @@ public static class SeedData
         {
             db.Members.Add(new Member
             {
-                FullName = "Front desk (demo staff)",
+                FullName = "Front desk (seed staff)",
                 Email = "frontdesk@ironclad.example",
                 Phone = "01000000000",
                 PasswordHash = PasswordHasher.Hash("Admin#12345"),

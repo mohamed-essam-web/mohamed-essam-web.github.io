@@ -41,7 +41,7 @@ public class AuthController : ControllerBase
         return Ok(new AuthResponse(token, expires, member.FullName, member.Role));
     }
 
-    /// <summary>Log in. Demo staff: frontdesk@ironclad.example / Admin#12345.</summary>
+    /// <summary>Log in. Seed staff: frontdesk@ironclad.example / Admin#12345.</summary>
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginRequest req, CancellationToken ct)
     {

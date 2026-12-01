@@ -15,11 +15,11 @@ INSERT INTO dbo.Dentists (FullName, Speciality, Bio, PhotoUrl, WorkingDays, Star
 ('Dr. Nour Hassan',  'Cosmetic dentistry',        'Veneers, whitening and smile design.',    'https://images.unsplash.com/photo-1736289173074-df6009da27c9?auto=format&fit=crop&w=700&q=78', '1,2,3,4,6', 10, 20),
 ('Dr. Yara Mansour', 'Paediatric dentistry',      'Turns first visits into a game.',         'https://images.unsplash.com/photo-1770134223774-13b735e29201?auto=format&fit=crop&w=700&q=78', '0,2,4,6', 9, 17);
 
-/* Demo staff login: reception@northline.example / Admin#12345 (PBKDF2 hash below).
+/* Seed staff login: reception@northline.example / Admin#12345 (PBKDF2 hash below).
    Generate a fresh hash with POST /api/auth/register and copy the value from the database
    if you change the password. */
 INSERT INTO dbo.Patients (FullName, Phone, Email, PasswordHash, Role) VALUES
-('Reception (demo staff)', '01000000000', 'reception@northline.example',
+('Reception (seed staff)', '01000000000', 'reception@northline.example',
  '100000.M5Yg3oP0m0h1Q0v0n0h1Qw==.REPLACE_WITH_HASH_FROM_API', 'staff');
 
 INSERT INTO dbo.Patients (FullName, Phone, Email, Role) VALUES

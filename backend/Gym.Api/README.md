@@ -1,6 +1,6 @@
 # IRONCLAD Gym API (ASP.NET Core 8)
 
-REST API behind the [`/gym`](../../gym) demo site: class timetable, capacity and waitlists, membership plans and subscriptions, trial requests, JWT auth.
+REST API behind the [`/gym`](../../gym) site: class timetable, capacity and waitlists, membership plans and subscriptions, trial requests, JWT auth.
 
 ## What is in here
 
@@ -52,7 +52,7 @@ Then set `"UseInMemory": false` and point `ConnectionStrings:Default` at your se
 | POST | `/api/auth/register` / `login` | – | Member accounts, returns a JWT |
 | GET | `/api/dashboard/summary` | staff | Classes today, fill rate, active members, MRR, trial requests |
 
-Demo staff login: **frontdesk@ironclad.example / Admin#12345**.
+Seed staff login: **frontdesk@ironclad.example / Admin#12345**.
 
 ## Rules worth knowing
 

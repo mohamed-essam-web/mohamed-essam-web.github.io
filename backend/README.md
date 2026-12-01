@@ -18,11 +18,11 @@ cd Gym.Api && dotnet run              # http://localhost:5081/swagger
 
 Both run on EF Core's in-memory provider by default, seeded on startup, so there is nothing to install. Set `"UseInMemory": false` and run `database/schema.sql` + `database/seed.sql` on SQL Server for the real thing.
 
-Demo logins (staff role): `reception@northline.example` / `Admin#12345` and `frontdesk@ironclad.example` / `Admin#12345`.
+Seed logins (staff role): `reception@northline.example` / `Admin#12345` and `frontdesk@ironclad.example` / `Admin#12345`.
 
 ## Why the sites still work on GitHub Pages
 
-Pages serves static files only. Each site's `app.js` calls the API when `<html data-api-base="…">` is set, and otherwise falls back to an in-browser mock with the same contract, so the published demo is fully clickable. The status pill on the booking page shows which mode is active.
+Pages serves static files only. Each site's `app.js` calls the API when `<html data-api-base="…">` is set, and otherwise falls back to an in-browser mock with the same contract, so the published site is fully clickable. The status pill on the booking page shows which mode is active.
 
 ## What is real here and what is not
 

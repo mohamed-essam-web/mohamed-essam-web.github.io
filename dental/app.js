@@ -1,6 +1,6 @@
 /* Northline Dental — front-end logic.
    Talks to the ASP.NET Core API when <html data-api-base="https://..."> is set,
-   and falls back to an identical in-browser mock so the GitHub Pages demo works. */
+   and falls back to an identical in-browser mock so the GitHub Pages version works. */
 (function () {
   'use strict';
 
@@ -44,7 +44,7 @@
   };
 
   function api(path, opts) {
-    if (!API_BASE) return Promise.reject(new Error('demo-mode'));
+    if (!API_BASE) return Promise.reject(new Error('local-mode'));
     return fetch(API_BASE + path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}))
       .then(function (r) { if (!r.ok) throw new Error('api ' + r.status); return r.json(); });
   }
@@ -53,7 +53,7 @@
 
   function setMode(connected) {
     var t = document.getElementById('modeText');
-    t.textContent = connected ? 'Connected to the live API' : 'Demo mode — local mock of the API';
+    t.textContent = connected ? 'Connected to the live API' : 'Local preview - in-browser mock of the API';
     document.querySelector('#mode i').style.background = connected ? '#2fae7d' : '#e8a33d';
   }
 
@@ -245,7 +245,7 @@
         document.getElementById('successSummary').innerHTML = summaryHtml();
         document.getElementById('successNote').textContent = API_BASE
           ? 'Saved by the API with status ' + (res.status || 'PendingConfirmation') + '.'
-          : 'Demo mode: the booking was saved in this browser only — the real API call is in /backend.';
+          : 'Local preview: the booking was saved in this browser only - the real API call is in /backend.';
         goStep(4);
       })
       .finally(function () { btn.disabled = false; btn.textContent = 'Confirm booking'; });

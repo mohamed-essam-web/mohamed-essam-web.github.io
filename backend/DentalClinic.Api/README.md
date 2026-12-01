@@ -1,6 +1,6 @@
 # Northline Dental API (ASP.NET Core 8)
 
-REST API behind the [`/dental`](../../dental) demo site: treatments, dentists, availability windows and appointments, with JWT auth for staff.
+REST API behind the [`/dental`](../../dental) site: treatments, dentists, availability windows and appointments, with JWT auth for staff.
 
 ## What is in here
 
@@ -12,7 +12,7 @@ REST API behind the [`/dental`](../../dental) demo site: treatments, dentists, a
 | `Dtos.cs` | Request/response contracts with data-annotation validation |
 | `Services.cs` | PBKDF2 password hashing, JWT issuing, slot availability |
 | `Controllers.cs` | `CatalogController`, `AppointmentsController`, `AuthController`, `DashboardController` |
-| `SeedData.cs` | Treatments, dentists and the demo staff account |
+| `SeedData.cs` | Treatments, dentists and the seeded staff account |
 | `database/schema.sql`, `database/seed.sql` | SQL Server DDL + seed, including a no-double-booking trigger |
 | `requests.http` | Ready-made requests for every endpoint |
 
@@ -54,7 +54,7 @@ The schema mirrors the EF model, so you can also use migrations instead: `dotnet
 | POST | `/api/auth/login` | – | Returns a JWT |
 | GET | `/api/dashboard/summary` | staff | Today's count, pending confirmations, week pipeline |
 
-Demo staff login: **reception@northline.example / Admin#12345**.
+Seed staff login: **reception@northline.example / Admin#12345**.
 
 ## Rules worth knowing
 

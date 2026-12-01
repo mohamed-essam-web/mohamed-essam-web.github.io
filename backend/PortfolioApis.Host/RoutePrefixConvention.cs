@@ -4,7 +4,7 @@ namespace PortfolioApis.Host;
 
 /// <summary>
 /// Adds a URL prefix to every controller whose namespace starts with a given root.
-/// The two demo APIs are compiled into one assembly here, so namespaces (not assemblies)
+/// The two project APIs are compiled into one assembly here, so namespaces (not assemblies)
 /// are what tell their controllers apart.
 /// </summary>
 public sealed class RoutePrefixConvention : IApplicationModelConvention

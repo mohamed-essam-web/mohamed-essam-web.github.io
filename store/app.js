@@ -1,4 +1,4 @@
-/* MegaMart demo store. "Database" = data/products.json (+ products added in the admin page, kept in localStorage).
+/* MegaMart store (personal project). "Database" = data/products.json (+ products added in the admin page, kept in localStorage).
    Cart and orders are kept in this browser's localStorage. No real server or payments. */
 const LS = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem('mm_'+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('mm_'+k,JSON.stringify(v))};
 
@@ -46,7 +46,7 @@ function header(){
   <form class="search" action="shop.html"><input name="q" placeholder="Search products" value="${(qs.get('q')||'').replace(/"/g,'')}"><button>Search</button></form>
   <div class="links"><a href="orders.html">My orders</a><a href="admin.html">Admin</a><a href="cart.html">${ico('cart',20)} Cart<span class="badge">${cart.count()}</span></a></div></header>
   <nav class="cats"><a href="shop.html">All</a>${DB.categories.map(c=>`<a class="${cur==c.id?'on':''}" href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}<a href="shop.html?deals=1">Deals</a></nav>`;
-  $('#ftr').innerHTML='<footer>© MegaMart (demo) · Catalog, prices and reviews are fictional samples · Demo data stays in this browser · No real orders or payments · Designed by Mohamed Essam</footer>';
+  $('#ftr').innerHTML='<footer>© MegaMart · Catalog, prices and reviews are fictional · Store data stays in this browser · No real orders or payments · Designed by Mohamed Essam</footer>';
 }
 const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const disc=p=>p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0;
@@ -57,7 +57,7 @@ home(){
   m.innerHTML=`<div class="hero"><div><div class="eyebrow">A considered edit for everyday living</div><h1>Good finds.<br>Better days.</h1><p>Explore thoughtful picks for home, style and daily life, curated to make the ordinary feel a little brighter.</p><a class="btn" href="shop.html">Explore the collection</a></div><div class="hero-image" role="img" aria-label="Modern home interior"></div></div>
   <div class="wrap"><h2>Shop by category</h2><div class="cg">${DB.categories.map(c=>`<a class="cat" href="shop.html?cat=${c.id}"><span>${ico(c.id,44)}</span>${c.name}</a>`).join('')}</div>
   <h2>Top deals</h2><div class="pg">${[...DB.products].sort((a,b)=>disc(b)-disc(a)).slice(0,8).map(card).join('')}</div>
-  <div class="perks"><div class="perk"><span>${ico('truck',34)}</span><h3>Delivery preview</h3><small>Example store flow</small></div><div class="perk"><span>${ico('ret',34)}</span><h3>Easy returns</h3><small>Policy concept</small></div><div class="perk"><span>${ico('lock',34)}</span><h3>Demo checkout</h3><small>No payment is processed</small></div><div class="perk"><span>${ico('chat',34)}</span><h3>Here to help</h3><small>Sample support</small></div></div></div>`;
+  <div class="perks"><div class="perk"><span>${ico('truck',34)}</span><h3>Delivery preview</h3><small>Example store flow</small></div><div class="perk"><span>${ico('ret',34)}</span><h3>Easy returns</h3><small>Policy concept</small></div><div class="perk"><span>${ico('lock',34)}</span><h3>Preview checkout</h3><small>No payment is processed</small></div><div class="perk"><span>${ico('chat',34)}</span><h3>Here to help</h3><small>Support concept</small></div></div></div>`;
 },
 shop(){
   const q=(qs.get('q')||'').toLowerCase(),cat=qs.get('cat'),deals=qs.get('deals');
@@ -75,7 +75,7 @@ product(){
   const p=DB.products.find(x=>x.id==qs.get('id'));
   if(!p){$('#main').innerHTML='<div class="empty">Product not found. <a href="shop.html">Back to shop</a></div>';return}
   const d=disc(p),cn=DB.categories.find(c=>c.id==p.category);
-  document.title=p.name+' | MegaMart (demo)';
+  document.title=p.name+' | MegaMart';
   $('#main').innerHTML=`<div class="wrap"><p style="margin-bottom:14px"><a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${cn?cn.name:p.category}</a> › ${p.name}</p>
   <div class="detail"><div class="big">${pico(p,150)}</div><div><h1 class="t">${p.name}</h1><div class="stars">${stars(p.rating)} <small>${p.rating} (${p.reviews} sample reviews)</small></div>
   <div class="pr" style="font-size:2rem;margin:12px 0">${money(p.price)}${d?`<s>${money(p.oldPrice)}</s> <span class="tag" style="position:static">-${d}%</span>`:''}</div><p style="margin-bottom:14px">${p.description}</p><p style="margin-bottom:18px;color:#278a4a">In stock: ${p.stock} units</p>
@@ -92,7 +92,7 @@ cart(){
 checkout(){
   const L=cart.lines();if(!L.length){location.href='cart.html';return}
   const ship=cart.total()>=50?0:5,tot=cart.total()+ship;
-  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Demo order (no payment)</option></select><button class="btn">Place order</button><small style="color:#778">Display-only demo. No payment is processed and orders stay in this browser only. Do not enter real personal information.</small></form>
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Preview order (no payment)</option></select><button class="btn">Place order</button><small style="color:#778">Display-only preview. No payment is processed and orders stay in this browser only. Do not enter real personal information.</small></form>
   <div class="box"><h3 style="margin-bottom:10px">Order summary</h3>${L.map(l=>`<div class="tot"><span>${l.p.name} × ${l.qty}</span><span>${money(l.p.price*l.qty)}</span></div>`).join('')}<div class="tot"><span>Shipping</span><span>${ship?money(ship):'Free'}</span></div><div class="tot g"><span>Total</span><span>${money(tot)}</span></div></div></div></div>`;
   $('#f').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const o=LS.get('orders',[]);
     const id='MM-'+String(1000+o.length+1);o.unshift({id,date:new Date().toISOString(),customer:f,items:L.map(l=>({id:l.id,name:l.p.name,price:l.p.price,qty:l.qty})),shipping:ship,total:tot,status:'Processing'});
@@ -100,14 +100,14 @@ checkout(){
 },
 orders(){
   const o=LS.get('orders',[]),pl=qs.get('placed');
-  $('#main').innerHTML=`<div class="wrap"><h1 class="t">My orders</h1>${pl?`<div class="box" style="margin-bottom:20px;border-left:6px solid #278a4a">Thank you! Order <b>${pl}</b> was placed (demo).</div>`:''}`+(o.length?o.map(x=>`<div class="box" style="margin-bottom:16px"><div class="tot"><b>${x.id}</b><span>${new Date(x.date).toLocaleString()} · ${x.status}</span></div>${x.items.map(i=>`<div class="tot"><span>${i.name} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}<div class="tot g"><span>Total (${x.customer.pay})</span><span>${money(x.total)}</span></div><small>Ship to: ${x.customer.name.replace(/</g,'')}, ${x.customer.address.replace(/</g,'')}, ${x.customer.city.replace(/</g,'')}</small></div>`).join(''):'<div class="empty">No orders yet. <a href="shop.html">Shop now</a></div>')+'</div>';
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">My orders</h1>${pl?`<div class="box" style="margin-bottom:20px;border-left:6px solid #278a4a">Thank you! Order <b>${pl}</b> was placed (preview).</div>`:''}`+(o.length?o.map(x=>`<div class="box" style="margin-bottom:16px"><div class="tot"><b>${x.id}</b><span>${new Date(x.date).toLocaleString()} · ${x.status}</span></div>${x.items.map(i=>`<div class="tot"><span>${i.name} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}<div class="tot g"><span>Total (${x.customer.pay})</span><span>${money(x.total)}</span></div><small>Ship to: ${x.customer.name.replace(/</g,'')}, ${x.customer.address.replace(/</g,'')}, ${x.customer.city.replace(/</g,'')}</small></div>`).join(''):'<div class="empty">No orders yet. <a href="shop.html">Shop now</a></div>')+'</div>';
 },
 admin(){
   const draw=()=>{const o=LS.get('orders',[]);
-    $('#main').innerHTML=`<div class="wrap"><h1 class="t">Admin dashboard (demo)</h1><p style="margin-bottom:18px;color:#667">Manage the demo database. Changes are saved in this browser only.</p>
+    $('#main').innerHTML=`<div class="wrap"><h1 class="t">Admin dashboard</h1><p style="margin-bottom:18px;color:#667">Manage the store data. Changes are saved in this browser only.</p>
     <div class="cg"><div class="box"><b style="font-size:1.8rem">${DB.products.length}</b><br>Products</div><div class="box"><b style="font-size:1.8rem">${DB.categories.length}</b><br>Categories</div><div class="box"><b style="font-size:1.8rem">${o.length}</b><br>Orders</div><div class="box"><b style="font-size:1.8rem">${money(o.reduce((a,x)=>a+x.total,0))}</b><br>Revenue</div></div>
     <div class="two"><div><h2>Products</h2><table><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th></th></tr>${DB.products.map(p=>`<tr><td>${p.id}</td><td>${p.name}</td><td>${p.category}</td><td>${money(p.price)}</td><td><button class="rm" onclick="del(${p.id})">Delete</button></td></tr>`).join('')}</table></div>
-    <form class="box f" id="af"><h3>Add product</h3><input name="name" placeholder="Name" required><select name="category">${DB.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><input name="price" type="number" step="0.01" placeholder="Price" required><input name="oldPrice" type="number" step="0.01" placeholder="Old price (optional)"><textarea name="description" placeholder="Description" rows="3"></textarea><button class="btn">Add product</button><button type="button" class="btn alt" id="rs">Reset demo data</button></form></div>
+    <form class="box f" id="af"><h3>Add product</h3><input name="name" placeholder="Name" required><select name="category">${DB.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><input name="price" type="number" step="0.01" placeholder="Price" required><input name="oldPrice" type="number" step="0.01" placeholder="Old price (optional)"><textarea name="description" placeholder="Description" rows="3"></textarea><button class="btn">Add product</button><button type="button" class="btn alt" id="rs">Reset store data</button></form></div>
     <h2 style="margin-top:30px">Orders</h2>${o.length?`<table><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th></tr>${o.map(x=>`<tr><td>${x.id}</td><td>${x.customer.name.replace(/</g,'')}</td><td>${money(x.total)}</td><td>${x.status}</td></tr>`).join('')}</table>`:'<div class="empty">No orders yet.</div>'}</div>`;
     $('#af').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const ex=LS.get('extra',[]);const id=Math.max(100,...DB.products.map(p=>p.id))+1;
       ex.push({id,category:f.category,name:f.name,hue:Math.floor(Math.random()*360),price:+f.price,oldPrice:+f.oldPrice||+f.price,rating:4,reviews:0,description:f.description,stock:10});LS.set('extra',ex);loadDB().then(()=>{draw();header()})};
