@@ -1,10 +1,10 @@
-# Portfolio demos - Mohamed Essam
+# Personal projects - Mohamed Essam
 
-Full Stack .NET Developer. Five demo business websites plus two ASP.NET Core 8 APIs (C#, EF Core, SQL Server), published with GitHub Pages, with one combined API deployed live.
+Full Stack .NET Developer. Five personal project business websites plus two ASP.NET Core 8 APIs (C#, EF Core, SQL Server), published with GitHub Pages, with one combined API deployed live.
 
 | Path | What it is |
 | --- | --- |
-| `/` | Portfolio index linking every demo |
+| `/` | Portfolio index linking every project |
 | `/construction/` | Construction company landing page |
 | `/store/` | Online store: 85 products, categories, search, cart, checkout (localStorage) |
 | `/restaurant/` | Restaurant site with a 56-dish menu |
@@ -16,7 +16,7 @@ Full Stack .NET Developer. Five demo business websites plus two ASP.NET Core 8 A
 
 Live API: <https://portfolio-apis.runasp.net/> - dental under `/api`, gym under `/gym/api`. All sample brands are fictional.
 
-## How the demos run on Pages
+## How the projects run on Pages
 
 GitHub Pages only serves static files, so each booking flow falls back to an in-browser mock of the same API contract if the API cannot be reached. The dental and gym pages ship pointed at the live API, and the mock keeps bookings in `localStorage` as the fallback.
 
