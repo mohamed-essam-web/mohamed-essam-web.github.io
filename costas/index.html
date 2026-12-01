@@ -42,6 +42,7 @@ header.on-dark:not(.scrolled) .brand .name small{color:rgba(255,255,255,.7)}
 nav.links{display:flex;gap:30px;align-items:center}
 nav.links a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink);transition:.2s}
 nav.links a:hover{color:var(--brass)}
+nav.links a.btn,header.on-dark:not(.scrolled) nav.links a.btn{color:#fff}
 header.on-dark:not(.scrolled) nav.links a{color:rgba(255,255,255,.92)}
 header.on-dark:not(.scrolled) nav.links a:hover{color:var(--brass-2)}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:.94rem;padding:13px 26px;border-radius:999px;transition:.25s;border:1px solid var(--navy)}
@@ -86,7 +87,7 @@ header.on-dark:not(.scrolled) .burger span{background:#fff}
 .proj{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);min-height:420px;display:flex;align-items:flex-end}
 .proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .proj:hover img{transform:scale(1.05)}
-.proj .cap{position:relative;z-index:2;width:100%;padding:26px;background:linear-gradient(180deg,transparent,rgba(12,28,44,.86));color:#fff}
+.proj .cap{position:relative;z-index:2;width:100%;padding:26px;background:linear-gradient(180deg,transparent 0%,rgba(12,28,44,.55) 45%,rgba(12,28,44,.93) 100%);color:#fff}
 .proj .cap .tag{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-2);font-weight:700}
 .proj .cap h3{color:#fff;font-size:1.32rem;margin:6px 0 4px}
 .proj .cap p{font-size:.88rem;color:rgba(255,255,255,.82)}
