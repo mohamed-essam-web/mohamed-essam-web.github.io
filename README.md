@@ -1,6 +1,6 @@
-# Personal projects - Mohamed Essam
+# Projects - Mohamed Essam
 
-Full Stack .NET Developer. Five personal project business websites plus two ASP.NET Core 8 APIs (C#, EF Core, SQL Server), published with GitHub Pages, with one combined API deployed live.
+Full Stack .NET Developer. Business websites plus two ASP.NET Core 8 APIs (C#, EF Core, SQL Server), published with GitHub Pages, with one combined API deployed live.
 
 | Path | What it is |
 | --- | --- |
@@ -14,7 +14,7 @@ Full Stack .NET Developer. Five personal project business websites plus two ASP.
 | `/backend/Gym.Api` | ASP.NET Core 8 Web API for the gym site (EF Core, SQL Server, JWT) |
 | `/backend/PortfolioApis.Host` | Both APIs in one .NET 8 app (gym routes under `/gym`) - the project that is deployed |
 
-Live API: <https://portfolio-apis.runasp.net/> - dental under `/api`, gym under `/gym/api`. All brand names shown are fictional.
+Live API: <https://portfolio-apis.runasp.net/> - dental under `/api`, gym under `/gym/api`.
 
 ## How the projects run on Pages
 
@@ -37,7 +37,3 @@ dotnet run          # Swagger at https://localhost:7xxx/swagger
 ```
 
 Both APIs run against an in-memory database by default so they start with no setup. Set `UseInMemory=false` in `appsettings.json` (or `ASPNETCORE_ENVIRONMENT=Production`) and point `ConnectionStrings:Default` at SQL Server, then run `database/schema.sql` and `database/seed.sql`. Full steps are in each project's README.
-
-## Note
-
-All companies, people, prices, reviews and availability are fictional, built for portfolio purposes.
