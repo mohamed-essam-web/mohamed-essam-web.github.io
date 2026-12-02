@@ -1,4 +1,4 @@
-/* MegaMart store (personal project). "Database" = data/products.json (+ products added in the admin page, kept in localStorage).
+/* MegaMart store. "Database" = data/products.json (+ products added in the admin page, kept in localStorage).
    Cart and orders are kept in this browser's localStorage. No real server or payments. */
 const LS = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem('mm_'+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('mm_'+k,JSON.stringify(v))};
 
@@ -46,7 +46,7 @@ function header(){
   <form class="search" action="shop.html"><input name="q" placeholder="Search products" value="${(qs.get('q')||'').replace(/"/g,'')}"><button>Search</button></form>
   <div class="links"><a href="orders.html">My orders</a><a href="admin.html">Admin</a><a href="cart.html">${ico('cart',20)} Cart<span class="badge">${cart.count()}</span></a></div></header>
   <nav class="cats"><a href="shop.html">All</a>${DB.categories.map(c=>`<a class="${cur==c.id?'on':''}" href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}<a href="shop.html?deals=1">Deals</a></nav>`;
-  $('#ftr').innerHTML='<footer>© MegaMart · Catalog, prices and reviews are fictional · Store data stays in this browser · No real orders or payments · Designed by Mohamed Essam</footer>';
+  $('#ftr').innerHTML='<footer>© MegaMart · Store data stays in this browser · No real orders or payments · Designed by Mohamed Essam</footer>';
 }
 const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const disc=p=>p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0;
@@ -77,7 +77,7 @@ product(){
   const d=disc(p),cn=DB.categories.find(c=>c.id==p.category);
   document.title=p.name+' | MegaMart';
   $('#main').innerHTML=`<div class="wrap"><p style="margin-bottom:14px"><a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${cn?cn.name:p.category}</a> › ${p.name}</p>
-  <div class="detail"><div class="big">${pico(p,150)}</div><div><h1 class="t">${p.name}</h1><div class="stars">${stars(p.rating)} <small>${p.rating} (${p.reviews} sample reviews)</small></div>
+  <div class="detail"><div class="big">${pico(p,150)}</div><div><h1 class="t">${p.name}</h1><div class="stars">${stars(p.rating)} <small>${p.rating} (${p.reviews} reviews)</small></div>
   <div class="pr" style="font-size:2rem;margin:12px 0">${money(p.price)}${d?`<s>${money(p.oldPrice)}</s> <span class="tag" style="position:static">-${d}%</span>`:''}</div><p style="margin-bottom:14px">${p.description}</p><p style="margin-bottom:18px;color:#278a4a">In stock: ${p.stock} units</p>
   <div class="qty"><button onclick="q(-1)">−</button><b id="qv">1</b><button onclick="q(1)">+</button></div><div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" onclick="cart.add(${p.id},+$('#qv').textContent)">Add to cart</button><a class="btn alt" href="cart.html">View cart</a></div></div></div>
   <h2 style="margin-top:36px">You may also like</h2><div class="pg">${DB.products.filter(x=>x.category==p.category&&x.id!=p.id).slice(0,4).map(card).join('')}</div></div>`;
