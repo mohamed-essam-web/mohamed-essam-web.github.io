@@ -46,7 +46,7 @@ function header(){
   <form class="search" action="shop.html"><input name="q" placeholder="Search products" value="${(qs.get('q')||'').replace(/"/g,'')}"><button>Search</button></form>
   <div class="links"><a href="orders.html">My orders</a><a href="admin.html">Admin</a><a href="cart.html">${ico('cart',20)} Cart<span class="badge">${cart.count()}</span></a></div></header>
   <nav class="cats"><a href="shop.html">All</a>${DB.categories.map(c=>`<a class="${cur==c.id?'on':''}" href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}<a href="shop.html?deals=1">Deals</a></nav>`;
-  $('#ftr').innerHTML='<footer>© MegaMart · Store data stays in this browser · No real orders or payments · Designed by Mohamed Essam</footer>';
+  $('#ftr').innerHTML='<footer>© MegaMart · Designed by Mohamed Essam</footer>';
 }
 const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const disc=p=>p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0;
@@ -92,7 +92,7 @@ cart(){
 checkout(){
   const L=cart.lines();if(!L.length){location.href='cart.html';return}
   const ship=cart.total()>=50?0:5,tot=cart.total()+ship;
-  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Preview order (no payment)</option></select><button class="btn">Place order</button><small style="color:#778">Display-only preview. No payment is processed and orders stay in this browser only. Do not enter real personal information.</small></form>
+  $('#main').innerHTML=`<div class="wrap"><h1 class="t">Checkout</h1><div class="two"><form class="box f" id="f"><h3>Delivery details</h3><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><input name="city" placeholder="City" required><select name="pay"><option>Preview order (no payment)</option></select><button class="btn">Place order</button></form>
   <div class="box"><h3 style="margin-bottom:10px">Order summary</h3>${L.map(l=>`<div class="tot"><span>${l.p.name} × ${l.qty}</span><span>${money(l.p.price*l.qty)}</span></div>`).join('')}<div class="tot"><span>Shipping</span><span>${ship?money(ship):'Free'}</span></div><div class="tot g"><span>Total</span><span>${money(tot)}</span></div></div></div></div>`;
   $('#f').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const o=LS.get('orders',[]);
     const id='MM-'+String(1000+o.length+1);o.unshift({id,date:new Date().toISOString(),customer:f,items:L.map(l=>({id:l.id,name:l.p.name,price:l.p.price,qty:l.qty})),shipping:ship,total:tot,status:'Processing'});
