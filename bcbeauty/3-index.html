@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BC Beauty Spa — Body Sculpting &amp; Post-Op Care, Miami</title>
+<meta name="description" content="BC Beauty Spa in Miami. Body sculpting, maderoterapia, sueroterapia, post-op lymphatic massage and facials, by appointment. Book your session online in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0A0510;
+    --plum:#160A1F;
+    --plum-2:#221030;
+    --orchid:#B98BD9;
+    --orchid-deep:#8E5AB8;
+    --lilac:#E4D3F2;
+    --cream:#FBF8FD;
+    --paper:#F3ECF7;
+    --ink:#1B1020;
+    --muted:#6C5C77;
+    --line:rgba(27,16,32,.13);
+    --line-light:rgba(255,255,255,.14);
+    --radius:18px;
+    --display:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
+    --sans:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-size:16.5px;line-height:1.68;font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.005em;margin:0;line-height:1.08}
+  p{margin:0}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+  .eyebrow{
+    font-family:var(--sans);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+    font-weight:500;color:var(--orchid-deep);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;
+    padding:15px 28px;border-radius:2px;border:1px solid transparent;text-decoration:none;cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn-primary{background:var(--orchid);color:#150A1D}
+  .btn-primary:hover{background:var(--lilac)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--plum-2)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.34)}
+  .btn-ghost-light:hover{border-color:#fff}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--orchid);outline-offset:3px;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:30;
+    background:rgba(10,5,16,.86);backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px}
+  .wordmark{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+  .wordmark .bc{
+    font-family:var(--display);font-size:20px;letter-spacing:.02em;
+    width:38px;height:38px;border:1px solid rgba(185,139,217,.5);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--lilac);flex:none;
+  }
+  .wordmark .name{display:flex;flex-direction:column;line-height:1.1}
+  .wordmark .name b{
+    font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#fff;
+  }
+  .wordmark .name span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:3px}
+  .nav{display:none;gap:30px;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
+  .nav a{text-decoration:none;color:rgba(255,255,255,.66);padding-bottom:3px;border-bottom:1px solid transparent}
+  .nav a:hover{color:#fff;border-bottom-color:var(--orchid)}
+  .header-cta{padding:11px 18px;font-size:11.5px;letter-spacing:.14em}
+  @media (max-width:420px){
+    .wordmark .bc{width:34px;height:34px;font-size:18px}
+    .wordmark .name b{font-size:11.5px;letter-spacing:.16em}
+    .wordmark .name span{font-size:8.5px;letter-spacing:.16em}
+    .header-inner{padding:11px 15px;gap:9px}
+    .header-cta{padding:10px 13px;font-size:10.5px;letter-spacing:.1em}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:var(--void);color:#fff;padding:58px 0 52px}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -20% auto -20%;height:760px;
+    background:radial-gradient(48% 52% at 50% 40%,rgba(142,90,184,.42),rgba(142,90,184,0) 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(185,139,217,.5),transparent);
+  }
+  .hero-inner{position:relative;text-align:center;max-width:820px;margin:0 auto}
+  .hero .eyebrow{color:var(--lilac)}
+  .hero h1{font-size:clamp(2.7rem,9vw,4.6rem);margin:20px 0 0;font-weight:300}
+  .hero h1 em{font-style:italic;color:var(--orchid)}
+  .hero-lead{
+    margin:22px auto 0;max-width:46ch;color:rgba(255,255,255,.72);font-size:clamp(1rem,2.6vw,1.08rem);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+  .hero-note{
+    margin-top:26px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42);
+  }
+  .hero-art{position:relative;width:min(300px,72vw);margin:38px auto 0;aspect-ratio:1/1}
+  .hero-art svg{width:100%;height:100%;display:block}
+  .hero-art figcaption{
+    position:absolute;left:0;right:0;bottom:-6px;text-align:center;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4);
+  }
+
+  /* ---------- ribbon ---------- */
+  .ribbon{background:var(--plum);color:rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.07)}
+  .ribbon-inner{
+    display:flex;gap:0 34px;flex-wrap:wrap;justify-content:center;
+    padding:15px 20px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  }
+  .ribbon-inner span{white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+  .ribbon-inner span::before{content:"";width:4px;height:4px;background:var(--orchid);border-radius:50%;display:inline-block}
+
+  /* ---------- section shell ---------- */
+  section{padding:60px 0}
+  .section-head{max-width:52ch}
+  .section-head h2{font-size:clamp(2rem,5.4vw,2.9rem);margin-top:14px}
+  .section-head p{color:var(--muted);margin-top:16px}
+  .section-head.center{margin:0 auto;text-align:center}
+
+  /* ---------- services ---------- */
+  .services{background:var(--cream)}
+  .service-grid{display:grid;gap:18px;margin-top:38px}
+  .service{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 24px;display:flex;flex-direction:column;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .service:hover{border-color:rgba(142,90,184,.45);transform:translateY(-2px)}
+  .service .num{
+    font-family:var(--display);font-size:13px;color:var(--orchid-deep);letter-spacing:.16em;
+    border:1px solid rgba(142,90,184,.3);border-radius:50%;width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .service h3{font-size:1.55rem}
+  .service .es{font-family:var(--display);font-style:italic;font-size:1.02rem;color:var(--orchid-deep);margin-top:4px}
+  .service p{color:var(--muted);font-size:15px;margin-top:14px}
+  .service .meta{
+    margin-top:auto;padding-top:20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    border-top:1px solid var(--line);margin-top:22px;
+  }
+  .service .price{font-family:var(--display);font-size:1.4rem;color:var(--ink)}
+  .service .dur{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .addons{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .addons .label{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .chip{
+    border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;color:var(--muted);
+    background:var(--paper);
+  }
+  .chip b{color:var(--ink);font-weight:500}
+
+  /* ---------- ritual ---------- */
+  .ritual{background:var(--plum);color:#fff}
+  .ritual .section-head p{color:rgba(255,255,255,.62)}
+  .ritual .eyebrow{color:var(--lilac)}
+  .steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:26px}
+  .steps li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+  .steps .n{
+    font-family:var(--display);font-size:15px;color:var(--lilac);
+    width:34px;height:34px;border:1px solid rgba(185,139,217,.4);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .steps b{display:block;font-weight:500;font-size:15.5px;letter-spacing:.02em;margin-bottom:4px;color:#fff}
+  .steps span.txt{color:rgba(255,255,255,.6);font-size:15px}
+
+  /* ---------- booking ---------- */
+  .booking{background:var(--paper);border-top:1px solid var(--line)}
+  .booking-grid{display:grid;gap:34px}
+  .booking-aside h2{font-size:clamp(2rem,5.2vw,2.7rem)}
+  .booking-aside p{color:var(--muted);margin-top:16px;max-width:40ch}
+  .booking-aside .contact{margin-top:26px;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+  .booking-aside .contact a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:1px}
+  .booking-aside .contact a:hover{border-bottom-color:var(--orchid-deep)}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:0 30px 60px -46px rgba(27,16,32,.6);
+  }
+  .card h3{font-size:1.5rem;margin-bottom:6px}
+  .card .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .field{margin-bottom:15px}
+  .field label{
+    display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:500;color:var(--muted);margin-bottom:7px;
+  }
+  .field input,.field select,.field textarea{
+    width:100%;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--ink);
+    background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:12px 13px;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236C5C77' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;
+  }
+  .field textarea{min-height:76px;resize:vertical}
+  .row-2{display:grid;gap:0 14px}
+  .card .btn{width:100%;margin-top:8px}
+  .form-note{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+  .confirmation{display:none}
+  .confirmation.is-open{display:block}
+  .confirmation .tick{
+    width:46px;height:46px;border-radius:50%;background:rgba(142,90,184,.12);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .confirmation h3{font-size:1.7rem;margin-bottom:10px}
+  .confirmation p{color:var(--muted);font-size:15px}
+  .summary{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:9px;font-size:14.5px}
+  .summary div{display:flex;justify-content:space-between;gap:16px}
+  .summary dt{color:var(--muted)}
+  .summary dd{margin:0;font-weight:500;text-align:right}
+  .confirmation .btn{margin-top:22px}
+
+  /* ---------- studio ---------- */
+  .studio{background:var(--void);color:#fff}
+  .studio .eyebrow{color:var(--lilac)}
+  .studio-grid{display:grid;gap:30px;margin-top:36px}
+  .studio-card{border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.02)}
+  .map{position:relative;height:230px;background:linear-gradient(135deg,#1E1029,#2B1540)}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.7) contrast(1.02)}
+  .map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .studio-body{padding:24px 22px}
+  .studio-body h3{font-size:1.6rem}
+  .studio-body .area{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--orchid);margin-bottom:8px}
+  .studio-body address{font-style:normal;color:rgba(255,255,255,.66);font-size:15px;margin-top:12px}
+  .hours{margin:20px 0 0;padding:0;list-style:none;font-size:14.5px;color:rgba(255,255,255,.66);display:grid;gap:6px}
+  .hours div{display:flex;justify-content:space-between;gap:14px;max-width:300px}
+  .hours div span:last-child{color:#fff}
+  .studio-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .studio-links a{
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+    color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:9px 16px;
+  }
+  .studio-links a:hover{border-color:var(--orchid);color:var(--lilac)}
+  .studio-aside h2{font-size:clamp(2rem,5.4vw,2.7rem)}
+  .studio-aside p{color:rgba(255,255,255,.62);margin-top:16px;max-width:42ch}
+  .studio-aside .quote{
+    margin-top:26px;padding-left:18px;border-left:1px solid rgba(185,139,217,.5);
+    font-family:var(--display);font-style:italic;font-size:1.24rem;color:rgba(255,255,255,.8);
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer{background:#07030B;color:rgba(255,255,255,.6);padding:48px 0 32px;border-top:1px solid rgba(255,255,255,.07)}
+  .footer-grid{display:grid;gap:30px}
+  .site-footer .mark{
+    font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#fff;
+  }
+  .site-footer .sign{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--lilac);margin-top:10px}
+  .site-footer p{font-size:14px;margin-top:14px;max-width:32ch}
+  .footer-col h4{
+    font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(255,255,255,.4);margin:0 0 12px;font-weight:500;
+  }
+  .footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px}
+  .footer-col a{text-decoration:none;color:rgba(255,255,255,.6)}
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{
+    margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09);
+    display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.4);
+  }
+
+  @media (min-width:700px){
+    .row-2{grid-template-columns:1fr 1fr}
+    .card{padding:34px}
+    .service-grid{grid-template-columns:1fr 1fr;gap:20px}
+    .studio-grid{grid-template-columns:1fr 1fr;align-items:start}
+    .footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+    .steps{grid-template-columns:repeat(3,1fr);gap:30px}
+    .steps li{grid-template-columns:1fr;gap:14px}
+    .hero{padding:78px 0 66px}
+    section{padding:78px 0}
+  }
+  @media (min-width:980px){
+    .nav{display:flex}
+    .service-grid{grid-template-columns:repeat(3,1fr)}
+    .service-grid .service:nth-child(4){grid-column:1/2}
+    .booking-grid{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+    .hero-art{width:320px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top" aria-label="BC Beauty Spa, home">
+      <span class="bc">BC</span>
+      <span class="name"><b>Beauty Spa</b><span>Miami &middot; By appointment</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#book">Book</a>
+      <a href="#studio">Studio</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#book">Book now</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Body sculpting &middot; Post-op care &middot; Miami</p>
+      <h1 id="hero-title">Your body, <em>worked on</em> properly.</h1>
+      <p class="hero-lead">
+        Body sculpting, maderoterapia, sueroterapia, post-op lymphatic massage and facials.
+        One therapist, one room, one appointment at a time.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#book">Book an appointment</a>
+        <a class="btn btn-ghost-light" href="#services">See treatments</a>
+      </div>
+      <p class="hero-note">Appointment only &middot; Mon to Sat &middot; Miami, FL</p>
+
+      <figure class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 300 300" role="presentation">
+          <defs>
+            <linearGradient id="arc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#B98BD9" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#B98BD9" stop-opacity=".05"/>
+            </linearGradient>
+          </defs>
+          <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="96" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <path d="M150 34c34 34 52 74 52 116s-18 82-52 116" fill="none" stroke="url(#arc)" stroke-width="1.4"/>
+          <path d="M150 34c-34 34-52 74-52 116s18 82 52 116" fill="none" stroke="url(#arc)" stroke-width="1.4"/>
+          <path d="M34 150h232" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+          <ellipse cx="150" cy="150" rx="52" ry="74" fill="none" stroke="rgba(185,139,217,.45)" stroke-width="1.2"/>
+          <circle cx="150" cy="150" r="7" fill="none" stroke="rgba(185,139,217,.8)" stroke-width="1.2"/>
+        </svg>
+        <figcaption>Berenice Casneiro &middot; Miami</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="wrap ribbon-inner">
+      <span>Maderoterapia</span>
+      <span>Sueroterapia</span>
+      <span>Post-operatorio</span>
+      <span>Body sculpting</span>
+      <span>Faciales</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The treatments</p>
+        <h2 id="services-title">Five treatments, each with a reason</h2>
+        <p>Every appointment starts with a short consultation: what you want to change, what your body has been through, and how much pressure you can take. The plan is set before you lie down.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service">
+          <span class="num">01</span>
+          <h3>Body sculpting</h3>
+          <p class="es">Esculptura corporal</p>
+          <p>Wood and vacuum work on the abdomen, flanks and glutes to break down what diet and gym have not moved. Best as a course of six to ten sessions.</p>
+          <div class="meta"><span class="price">$150&ndash;$220</span><span class="dur">60&ndash;75 min</span></div>
+        </article>
+
+        <article class="service">
+          <span class="num">02</span>
+          <h3>Maderoterapia</h3>
+          <p class="es">Wood therapy</p>
+          <p>Colombian wooden tools used along the drainage lines: firm, rhythmic, and the one clients ask for by name after a first session.</p>
+          <div class="meta"><span class="price">$120&ndash;$170</span><span class="dur">50&ndash;60 min</span></div>
+        </article>
+
+        <article class="service">
+          <span class="num">03</span>
+          <h3>Sueroterapia</h3>
+          <p class="es">IV therapy</p>
+          <p>Vitamin and hydration drips set up in the treatment room, chosen after your consultation. Sessions are scheduled with extra time so nothing is rushed.</p>
+          <div class="meta"><span class="price">$150&ndash;$300</span><span class="dur">45&ndash;90 min</span></div>
+        </article>
+
+        <article class="service">
+          <span class="num">04</span>
+          <h3>Post-op lymphatic massage</h3>
+          <p class="es">Masaje post-operatorio</p>
+          <p>Gentle manual drainage for swelling and fibrosis after liposuction, BBL or tummy tuck. Usually started within the first week, then every two to three days.</p>
+          <div class="meta"><span class="price">$100&ndash;$150</span><span class="dur">60 min</span></div>
+        </article>
+
+        <article class="service">
+          <span class="num">05</span>
+          <h3>Facials</h3>
+          <p class="es">Faciales</p>
+          <p>Deep cleanse, exfoliation and hydration matched to your skin, with extractions only where they are needed.</p>
+          <div class="meta"><span class="price">$95&ndash;$180</span><span class="dur">60 min</span></div>
+        </article>
+
+        <article class="service">
+          <span class="num">06</span>
+          <h3>Packages</h3>
+          <p class="es">Paquetes</p>
+          <p>Post-op recovery (six lymphatic sessions), sculpting course (ten sessions) and a facial add-on for any appointment. Ask when you book.</p>
+          <div class="meta"><span class="price">From $540</span><span class="dur">By plan</span></div>
+        </article>
+      </div>
+
+      <div class="addons">
+        <span class="label">Add to any session</span>
+        <span class="chip">Lymphatic drainage, 30 min <b>+$60</b></span>
+        <span class="chip">Wood therapy focus area <b>+$45</b></span>
+        <span class="chip">Face &amp; neck massage <b>+$35</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="ritual" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">One button, one person answering</h2>
+        <p>No app to download and no second booking site. You send the request here, and Berenice confirms the time with you directly.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <span><b>Choose your treatment</b><span class="txt">Pick the service, a day and a time that suits you. Notes are welcome, especially for post-op work.</span></span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span><b>Get your time confirmed</b><span class="txt">You hear back the same day with the exact time and what to bring. The address is sent with the confirmation.</span></span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span><b>Come in, or ask for a plan</b><span class="txt">Pay at the studio after your session. Courses and packages are quoted in person, never on the phone.</span></span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="book" aria-labelledby="book-title">
+    <div class="wrap booking-grid">
+      <div class="booking-aside">
+        <p class="eyebrow">Booking</p>
+        <h2 id="book-title">Request your appointment</h2>
+        <p>Appointments only, so the room and the therapist are yours for the hour. If the slot you want is taken, you get the two nearest alternatives.</p>
+        <div class="contact">
+          <span>Prefer to write? <a href="tel:+14692679041">(469) 267-9041</a></span>
+          <span>Miami, FL &middot; address sent with your confirmation</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="booking-form" novalidate>
+          <h3>Your details</h3>
+          <p class="sub">Takes about thirty seconds.</p>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Maria Lopez" required>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(305) 555-0134" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="service">Treatment</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a treatment</option>
+              <option>Body sculpting &mdash; 60&ndash;75 min &middot; $150&ndash;$220</option>
+              <option>Maderoterapia (wood therapy) &mdash; 50&ndash;60 min &middot; $120&ndash;$170</option>
+              <option>Sueroterapia (IV therapy) &mdash; 45&ndash;90 min &middot; $150&ndash;$300</option>
+              <option>Post-op lymphatic massage &mdash; 60 min &middot; $100&ndash;$150</option>
+              <option>Facial &mdash; 60 min &middot; $95&ndash;$180</option>
+              <option>Package or course &mdash; quoted in person</option>
+              <option>Not sure yet &mdash; advise me</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="date">Preferred day</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <select id="time" name="time" required>
+                <option value="">Choose a time</option>
+                <option>Morning (9am &ndash; 12pm)</option>
+                <option>Early afternoon (12pm &ndash; 3pm)</option>
+                <option>Late afternoon (3pm &ndash; 6pm)</option>
+                <option>Evening (after 6pm)</option>
+                <option>Any time that day</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything I should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="notes" name="notes" placeholder="Post-op week 2, first time, parking, etc."></textarea>
+          </div>
+
+          <button class="btn btn-dark" type="submit">Request appointment</button>
+          <p class="form-note">No deposit. Cancel free up to 24 hours before.</p>
+        </form>
+
+        <div class="confirmation" id="confirmation" role="status" aria-live="polite">
+          <div class="tick">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#8E5AB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 id="confirm-title">Request received</h3>
+          <p>Berenice will confirm your time today. Here is what was sent:</p>
+          <dl class="summary" id="summary"></dl>
+          <a class="btn btn-ghost" href="#top">Back to the top</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section class="studio" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="studio-aside">
+        <p class="eyebrow">The studio</p>
+        <h2 id="studio-title">Private, quiet, and set up for post-op work</h2>
+        <p>A single treatment room in Miami with the table, the drainage equipment and the privacy that recovery needs. No waiting area full of people, no rush between clients.</p>
+        <p class="quote">"Cada cuerpo es distinto. Primero escucho, después trabajo."</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-card">
+          <div class="map">
+            <iframe
+              title="Map of Miami, Florida"
+              src="https://www.google.com/maps?q=Miami,+Florida&z=11&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="studio-body">
+            <p class="area">Miami, Florida</p>
+            <h3>BC Beauty Spa</h3>
+            <address>
+              Appointments only. The exact address is sent with your confirmation,
+              so the room is ready when you arrive.
+            </address>
+            <ul class="hours">
+              <div><span>Monday &ndash; Friday</span><span>9:00 &ndash; 19:00</span></div>
+              <div><span>Saturday</span><span>9:00 &ndash; 17:00</span></div>
+              <div><span>Sunday</span><span>By appointment</span></div>
+            </ul>
+            <div class="studio-links">
+              <a href="tel:+14692679041">Call or text</a>
+              <a href="#book">Book online</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-card" style="border-color:rgba(255,255,255,.09)">
+          <div class="studio-body" style="padding:28px 24px">
+            <p class="area">Good to know</p>
+            <h3 style="font-size:1.45rem">Before you come in</h3>
+            <ul class="hours" style="margin-top:18px">
+              <div><span>First visit</span><span>Arrive 10 min early</span></div>
+              <div><span>Post-op</span><span>Bring your surgeon's notes</span></div>
+              <div><span>Payment</span><span>Card or cash, in studio</span></div>
+              <div><span>Cancellation</span><span>Free up to 24 h</span></div>
+              <div><span>Language</span><span>English &amp; Spanish</span></div>
+            </ul>
+            <p style="color:rgba(255,255,255,.55);font-size:14px;margin-top:20px">
+              Courses and packages are quoted after the first session, once the plan is clear.
+            </p>
+            <div class="studio-links">
+              <a href="#book">Request a time</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="mark">BC Beauty Spa</p>
+        <p class="sign">Berenice Casneiro</p>
+        <p>Body sculpting, maderoterapia, sueroterapia, post-op lymphatic massage and facials. By appointment in Miami, Florida.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Treatments</h4>
+        <ul>
+          <li><a href="#services">Body sculpting</a></li>
+          <li><a href="#services">Maderoterapia</a></li>
+          <li><a href="#services">Sueroterapia</a></li>
+          <li><a href="#services">Post-op lymphatic</a></li>
+          <li><a href="#services">Facials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#book">Book an appointment</a></li>
+          <li><a href="tel:+14692679041">(469) 267-9041</a></li>
+          <li>Miami, FL</li>
+          <li>Mon &ndash; Sat</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> BC Beauty Spa &middot; Miami, Florida</span>
+      <span>Appointment only &middot; English &amp; Spanish</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('booking-form');
+  var panel = document.getElementById('confirmation');
+  var summary = document.getElementById('summary');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    var data = new FormData(form);
+    var rows = [
+      ['Name', data.get('name')],
+      ['Mobile', data.get('phone')],
+      ['Treatment', data.get('service')],
+      ['Day', data.get('date')],
+      ['Time', data.get('time')]
+    ];
+    var notes = (data.get('notes') || '').trim();
+    if (notes) rows.push(['Notes', notes]);
+
+    summary.innerHTML = rows.map(function (r) {
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      var wrap = document.createElement('div');
+      wrap.appendChild(dt); wrap.appendChild(dd);
+      return wrap.outerHTML;
+    }).join('');
+
+    form.style.display = 'none';
+    panel.classList.add('is-open');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+</body>
+</html>
