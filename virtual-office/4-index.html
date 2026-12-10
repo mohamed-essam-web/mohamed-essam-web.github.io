@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الفيوم ستور — المقر الافتراضي</title>
+<meta name="theme-color" content="#07543f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08120f; --bg2:#0a1713; --panel:#10231d; --panel2:#16302a; --line:#1e3a32;
+  --text:#e9f6f0; --muted:#93aaa2; --accent:#10b981; --accent2:#34d399; --accent3:#6ee7b7;
+  --danger:#f2707f; --warn:#f0b354; --ok:#34d399; --radius:14px;
+  --shadow:0 6px 18px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:radial-gradient(1100px 650px at 72% -12%, #0d2b22 0%, var(--bg) 58%) fixed;
+  color:var(--text); font-family:'Noto Kufi Arabic',"Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3}
+a{color:var(--accent)}
+[hidden]{display:none !important}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+  padding:10px 16px; background:linear-gradient(180deg,rgba(7,84,63,.95),rgba(3,42,34,.95)); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#34d399,#10b981); color:#04241c;
+  font-weight:800; font-size:18px; flex:none;
+}
+.brand-name{font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:34vw}
+.brand-sub{font-size:11.5px; color:var(--muted)}
+.views{display:flex; gap:4px; background:var(--panel); padding:4px; border-radius:12px; border:1px solid var(--line)}
+.view-btn{background:transparent;border:0;padding:7px 13px;border-radius:9px;color:var(--muted);font-weight:500}
+.view-btn.on{background:var(--panel2); color:var(--text); box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.top-actions{display:flex; gap:8px; margin-inline-start:auto; align-items:center}
+.btn{
+  border:1px solid var(--line); background:var(--panel2); color:var(--text);
+  padding:8px 13px; border-radius:11px; font-weight:500; display:inline-flex; align-items:center; gap:7px;
+}
+.btn:hover{border-color:#33465f}
+.btn.ghost{background:transparent}
+.btn.primary{background:linear-gradient(140deg,#34d399,#10b981); border-color:transparent; color:#04241c; font-weight:700}
+.btn.accent{background:var(--accent); border-color:transparent; color:#04241c; font-weight:700}
+.btn.danger{color:var(--danger); border-color:#3a2230}
+.btn.sm{padding:5px 9px; border-radius:9px; font-size:13px}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.badge{
+  background:var(--accent2); color:#04241c; border-radius:20px; padding:0 7px;
+  font-size:11.5px; font-weight:800; min-width:19px; text-align:center; line-height:19px;
+}
+.badge.warn{background:var(--warn); color:#2b1b00}
+.badge.ok{background:var(--ok)}
+
+/* ---------- role bar ---------- */
+.rolebar{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 16px;
+  border-bottom:1px solid var(--line); background:rgba(16,35,29,.6); font-size:13px; color:var(--muted);
+}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.seg button{background:transparent;border:0;padding:5px 11px;color:var(--muted)}
+.seg button.on{background:var(--panel2); color:var(--text)}
+.rolebar select{
+  background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:4px 8px; color:var(--text);
+}
+.rolehint{font-size:12px; color:#7f8fa6}
+
+/* ---------- layout ---------- */
+main{height:calc(100dvh - 104px); position:relative}
+.view{position:absolute; inset:0; overflow:auto}
+#canvasWrap{position:absolute; inset:0; touch-action:none; background:radial-gradient(900px 620px at 58% 18%, #0f2d24 0%, #08140f 62%, #06100c 100%)}
+#canvasWrap canvas{display:block; width:100%; height:100%}
+.overlay-hint{
+  position:absolute; inset-inline-start:14px; bottom:14px; z-index:5; font-size:12px;
+  color:var(--muted); background:rgba(8,25,20,.85); border:1px solid var(--line);
+  padding:7px 11px; border-radius:10px; backdrop-filter:blur(6px); max-width:min(340px,80vw);
+}
+.center-msg{
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:24px;
+}
+.center-msg .card{max-width:420px}
+
+/* ---------- cards / grids ---------- */
+.wrap{padding:16px; max-width:1180px; margin:0 auto}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px}
+.card + .card{margin-top:12px}
+.card-head{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.card-head h3{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.spacer{flex:1}
+.chip{
+  display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line);
+  background:var(--panel2); border-radius:20px; padding:3px 10px; font-size:12.5px;
+}
+.chip.demo{border-color:#4a4325; color:#f0d79a; background:#26210f}
+.chip.real{border-color:#1f5a49; color:#a7f3d0; background:#0d2b22}
+.chip.off{color:#7f8fa6}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.available{background:var(--ok)}
+.dot.busy{background:var(--warn)}
+.dot.away{background:#6b7a90}
+
+/* map view */
+.map-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.room{
+  position:relative; border:1px solid var(--line); border-radius:var(--radius); padding:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent); cursor:pointer; min-height:0;
+  transition:border-color .15s, transform .15s;
+}
+.room:hover{border-color:#3a4f6b; transform:translateY(-1px)}
+.room .room-name{font-weight:700; display:flex; align-items:center; gap:8px}
+.room .swatch{width:10px;height:10px;border-radius:3px;flex:none}
+.room .room-meta{font-size:12px; color:var(--muted); margin-top:2px}
+.people-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+.avatar-chip{
+  display:inline-flex; align-items:center; gap:6px; background:var(--panel2);
+  border:1px solid var(--line); border-radius:20px; padding:2px 9px 2px 4px; font-size:12.5px;
+}
+.avatar-chip .av{
+  width:20px;height:20px;border-radius:50%; display:grid;place-items:center; font-size:10.5px;
+  font-weight:800; color:#08101f; flex:none;
+}
+.stat-line{display:flex; gap:12px; margin-top:8px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+.stat-line b{color:var(--text)}
+
+/* list view */
+.list-sec{margin-bottom:16px}
+.list-item{
+  display:flex; gap:12px; align-items:flex-start; padding:11px 12px; border:1px solid var(--line);
+  border-radius:12px; background:var(--panel); margin-bottom:8px; cursor:pointer;
+}
+.list-item:hover{border-color:#3a4f6b}
+.list-item .who{font-weight:700}
+.list-item .meta{font-size:12.5px; color:var(--muted)}
+
+/* status pills */
+.st{font-size:11.5px; border-radius:20px; padding:1px 9px; border:1px solid var(--line); white-space:nowrap}
+.st.new{background:#102b3a; color:#a5d8f0; border-color:#1f4a5e}
+.st.doing{background:#122b22; color:#a7f3d0; border-color:#1f5a49}
+.st.review{background:#2b2417; color:#f6d79b; border-color:#4a3b23}
+.st.done{background:#0f2a24; color:#6ee7b7; border-color:#1f5a49}
+
+/* ---------- drawer ---------- */
+.drawer{
+  position:fixed; z-index:60; top:0; bottom:0; inset-inline-end:0; width:min(420px,100vw);
+  background:var(--panel); border-inline-start:1px solid var(--line); box-shadow:var(--shadow);
+  display:flex; flex-direction:column; animation:slide .18s ease-out;
+}
+@keyframes slide{from{transform:translateX(var(--dir,20px)); opacity:.6}to{transform:none;opacity:1}}
+.drawer-head{display:flex; align-items:flex-start; gap:10px; padding:18px 14px 12px; border-bottom:1px solid var(--line)}
+.drawer-body{overflow:auto; padding:14px; flex:1}
+.drawer-foot{padding:12px 14px; border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap}
+.avatar-big{
+  width:46px;height:46px;border-radius:14px; display:grid;place-items:center; font-weight:800; color:#08101f; flex:none;
+}
+.kv{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed #1e2a3c; font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.sec-title{font-size:12px; color:var(--muted); margin:14px 0 7px; letter-spacing:.2px}
+
+/* ---------- modal ---------- */
+.modal-bg{
+  position:fixed; inset:0; z-index:70; background:rgba(4,8,14,.66); backdrop-filter:blur(3px);
+  display:flex; align-items:center; justify-content:center; padding:18px;
+}
+.modal{
+  background:var(--bg2); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+  width:min(760px,100%); max-height:min(88dvh,900px); display:flex; flex-direction:column;
+}
+.modal.wide{width:min(1020px,100%)}
+.modal-head{display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--line)}
+.modal-body{overflow:auto; padding:16px; flex:1}
+.modal-foot{padding:12px 16px; border-top:1px solid var(--line); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.x{background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px}
+
+/* forms */
+label.f{display:block; margin-bottom:10px; font-size:13px; color:var(--muted)}
+label.f > span{display:block; margin-bottom:4px}
+input[type=text],input[type=date],input[type=email],select,textarea{
+  width:100%; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  padding:8px 10px; color:var(--text); outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:#3d5f7a; box-shadow:0 0 0 3px rgba(76,201,176,.08)}
+textarea{min-height:74px; resize:vertical}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+@media(max-width:620px){.grid2,.grid3{grid-template-columns:1fr}}
+.inline-form{display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end}
+
+/* kanban */
+.kanban{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media(max-width:900px){.kanban{grid-template-columns:1fr}}
+.col{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px; min-height:90px}
+.col h4{font-size:13px; display:flex; align-items:center; gap:7px; margin-bottom:8px}
+.tcard{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:9px 10px; margin-bottom:8px; cursor:pointer}
+.tcard:hover{border-color:#3a4f6b}
+.tcard .t{font-weight:600; font-size:13.5px}
+.tcard .m{font-size:11.5px; color:var(--muted); display:flex; gap:7px; flex-wrap:wrap; margin-top:3px; align-items:center}
+.tcard .m > span + span::before{content:'·'; margin-inline-end:7px; color:#3f5a52}
+.tcard .acts{display:flex; gap:5px; margin-top:7px}
+.mini{background:transparent;border:1px solid var(--line);border-radius:7px;padding:1px 7px;font-size:12px;color:var(--muted)}
+.mini:hover{color:var(--text); border-color:#3a4f6b}
+.overdue{color:var(--danger)}
+.today-due{color:var(--warn)}
+
+/* table */
+table.tbl{width:100%; border-collapse:collapse; font-size:13px}
+table.tbl th{text-align:start; color:var(--muted); font-weight:500; font-size:12px; padding:6px 8px; border-bottom:1px solid var(--line)}
+table.tbl td{padding:6px 8px; border-bottom:1px solid #1a2436; vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+
+/* toast */
+#toast{position:fixed; inset-inline:0; bottom:22px; display:flex; justify-content:center; z-index:90; pointer-events:none}
+.toast{
+  background:#0f3a2d; color:#c7f7e6; border:1px solid #1f6b52; padding:9px 15px; border-radius:12px;
+  font-size:13.5px; box-shadow:var(--shadow); animation:pop .18s ease-out;
+}
+.toast.err{background:#3a1d22; color:#ffc9cf; border-color:#5c2a31}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* mobile nav */
+#mobileNav{
+  position:fixed; z-index:45; inset-inline:0; bottom:0; display:none; gap:2px; padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(6,32,26,.97); border-top:1px solid var(--line); backdrop-filter:blur(10px);
+}
+#mobileNav button{
+  flex:1; background:transparent; border:0; color:var(--muted); font-size:11px; display:flex;
+  flex-direction:column; align-items:center; gap:3px; padding:5px 2px; border-radius:9px;
+}
+#mobileNav button.on{color:var(--text); background:var(--panel)}
+#mobileNav .ic{font-size:16px; line-height:1}
+@media(max-width:860px){
+  .top-actions{display:none}
+  .views{display:none}
+  #mobileNav{display:flex}
+  main{height:calc(100dvh - 104px - 62px)}
+  .brand-name{max-width:52vw}
+  .map-grid{grid-template-columns:1fr 1fr; gap:9px}
+  .room{padding:10px}
+  .wrap{padding:12px}
+  .modal-bg{padding:0; align-items:flex-end}
+  .modal{max-height:94dvh; border-radius:16px 16px 0 0; width:100%}
+  .drawer{width:100vw; border:0}
+  .rolebar{font-size:12px; gap:7px; padding:7px 10px; overflow-x:auto; flex-wrap:nowrap; white-space:nowrap}
+  .rolebar .rolehint{display:none}
+  .rolebar .chip{flex:none}
+  .rolebar .spacer{display:none}
+}
+@media(max-width:420px){ .map-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" id="brandLogo">ف</div>
+    <div>
+      <div class="brand-name" id="brandName">الفيوم ستور</div>
+      <div class="brand-sub" id="brandSub">كل محلات الفيوم في مكان واحد · المقر الافتراضي</div>
+    </div>
+  </div>
+  <nav class="views" aria-label="طريقة العرض">
+    <button class="view-btn" data-view="3d" id="tab3d">المكتب 3D</button>
+    <button class="view-btn" data-view="map" id="tabMap">خريطة 2D</button>
+    <button class="view-btn" data-view="list" id="tabList">قائمة</button>
+  </nav>
+  <div class="top-actions">
+    <button class="btn ghost" id="btnToday">لوحة اليوم <span class="badge warn" id="todayCount">0</span></button>
+    <button class="btn ghost" id="btnBoard">المهام</button>
+    <button class="btn ghost" id="btnLeads">العملاء المحتملون</button>
+    <button class="btn" id="btnSettings">الإعدادات</button>
+  </div>
+</header>
+
+<div class="rolebar">
+  <span>الدور الحالي:</span>
+  <div class="seg" id="roleSeg">
+    <button data-role="owner" class="on">المالك</button>
+    <button data-role="team">عضو فريق</button>
+    <button data-role="client">عميل</button>
+  </div>
+  <select id="rolePick" hidden></select>
+  <span class="rolehint" id="roleHint"></span>
+  <span class="spacer"></span>
+  <span class="chip off" title="المساعدين شخصيات عمل بطابور مهام، مفيش تنفيذ تلقائي">المساعدين: مساحة عمل · مفيش تنفيذ تلقائي</span>
+  <span class="chip demo" id="demoChip">بيانات تجريبية</span>
+</div>
+
+<main>
+  <section class="view" id="view3d">
+    <div id="canvasWrap"></div>
+    <div class="overlay-hint" id="threeHint">اسحب للتدوير · اضغط على شخص لفتح بطاقته · اضغط على قسم لعرض شغله</div>
+    <div class="center-msg" id="threeMsg" hidden>
+      <div class="card">
+        <h3 style="margin-bottom:6px">العرض ثلاثي الأبعاد مش متاح دلوقتي</h3>
+        <p class="muted small" id="threeMsgText">المتصفح مش قادر يحمّل مكتبة الرسم ثلاثي الأبعاد. كل الشغل متاح في عرض الخريطة والقائمة.</p>
+        <button class="btn accent" data-view="map">افتح خريطة 2D</button>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="viewMap" hidden><div class="wrap" id="mapWrap"></div></section>
+  <section class="view" id="viewList" hidden><div class="wrap" id="listWrap"></div></section>
+</main>
+
+<nav id="mobileNav" aria-label="تنقل سريع">
+  <button data-view="3d"><span class="ic">▣</span>المكتب</button>
+  <button data-view="map"><span class="ic">▦</span>الخريطة</button>
+  <button data-view="list"><span class="ic">☰</span>القائمة</button>
+  <button id="mToday"><span class="ic">★</span>اليوم</button>
+  <button id="mSettings"><span class="ic">⚙</span>الإعدادات</button>
+</nav>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head" id="drawerHead"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script>
+/* =========================================================
+   المقر الافتراضي — تطبيق صفحة واحدة، بيانات في المتصفح
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const LS_KEY = 'virtual-office-v1';
+const PALETTE = ['#7c8cff', '#4cc9b0', '#f2a65a', '#e06c9f', '#63b3ed', '#b48cf2', '#e8c66a', '#6ed3a0'];
+const STATUS = { new: 'جديدة', doing: 'قيد التنفيذ', review: 'بانتظار المراجعة', done: 'مكتملة' };
+const STATUS_ORDER = ['new', 'doing', 'review', 'done'];
+const AVAIL = { available: 'متاح', busy: 'مشغول', away: 'غير متاح' };
+const PERSONTYPE = { me: 'أنت (المالك)', assistant: 'مساعد ذكي — مساحة عمل', real: 'موظف حقيقي', demo: 'شخصية عرض تجريبية' };
+const isAssistant = p => p && p.type === 'assistant';
+
+const uid = p => p + '-' + Math.random().toString(36).slice(2, 9);
+const iso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const arDate = s => { if (!s) return '—'; const d = new Date(s + 'T12:00:00'); if (isNaN(d)) return esc(s); return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short' }).format(d); };
+const arDateTime = t => new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(t));
+const nowISO = () => new Date().toISOString();
+const TODAY = () => iso();
+
+/* ---------- seed (Fayoum Store) ---------- */
+const LEAD_STAGES = ['تم التواصل', 'زيارة', 'اتفاق', 'شغال'];
+const LEAD_AREAS = ['مدينة الفيوم', 'سنورس', 'طامية', 'إطسا', 'إبشواي', 'يوسف الصديق'];
+
+function seedState() {
+  const dept = (id, name, color) => ({ id, name, color, demo: true });
+  const departments = [
+    dept('d-shops', 'شراكات المحلات والتسجيل', '#34d399'),
+    dept('d-catalog', 'المنتجات والكتالوج', '#f0b354'),
+    dept('d-orders', 'الطلبات والتوصيل', '#7dd3fc'),
+    dept('d-marketing', 'التسويق والمبيعات', '#f472b6'),
+    dept('d-design', 'التصميم الجرافيكي', '#a3e635'),
+    dept('d-support', 'خدمة العملاء', '#a78bfa')
+  ];
+  const person = (id, name, title, deptIds, resp, avail, type) => ({
+    id, name, title, deptIds: deptIds.slice(), deptId: deptIds[0],
+    responsibilities: resp, availability: avail, type: type || 'assistant',
+    demo: (type || 'assistant') !== 'me', note: '', updatedAt: nowISO()
+  });
+  const people = [
+    person('p-me', 'محمد', 'المالك — بيدير المقر', ['d-shops'],
+      ['تسجيل محلات الفيوم بنفسه', 'اعتماد الأسعار والمحتوى', 'متابعة الطلبات والتوصيل'], 'busy', 'me'),
+    person('a-1', 'مساعد تسجيل المحلات', 'مساعد ذكي — شراكات المحلات', ['d-shops'],
+      ['تجهيز قائمة المحلات المستهدفة', 'تجهيز بيانات كل محل قبل الزيارة', 'متابعة مسار التسجيل'], 'available'),
+    person('a-2', 'مساعد الكتالوج', 'مساعد ذكي — المنتجات والصور', ['d-catalog'],
+      ['ترتيب المنتجات والأقسام', 'تجهيز قائمة صور مطلوبة', 'مراجعة الأسعار والأوصاف'], 'available'),
+    person('a-3', 'مساعد الطلبات', 'مساعد ذكي — الطلبات والتوصيل', ['d-orders'],
+      ['متابعة أوردرات اليوم', 'تجهيز قائمة توصيل للمندوب', 'رصد الأوردرات المتأخرة'], 'busy'),
+    person('a-4', 'مساعد التسويق', 'مساعد ذكي — التسويق والمبيعات', ['d-marketing'],
+      ['تجهيز أفكار حملات للمحلات', 'متابعة العملاء المحتملين', 'كتابة منشورات الصفحة'], 'away'),
+    person('a-0', 'مساعد الاستقبال', 'مساعد ذكي — استقبال وتنسيق', ['reception'],
+      ['استقبال المحلات والزوار', 'تسجيل المواعيد والزيارات', 'توجيه كل طلب للقسم المناسب'], 'available'),
+    person('a-6', 'مساعد التصميم', 'مساعد ذكي — تصميم جرافيك', ['d-design'],
+      ['صور منتجات المحلات', 'بانرات المحلات', 'منشورات السوشيال ميديا', 'تنظيف شعارات المحلات'], 'available'),
+    person('a-5', 'مساعد خدمة العملاء', 'مساعد ذكي — خدمة العملاء', ['d-support'],
+      ['تجهيز ردود على الاستفسارات', 'تجميع الشكاوى المتكررة', 'متابعة الشكاوى المفتوحة'], 'available')
+  ];
+  const task = (id, title, project, ownerId, due, status, output, extra) => Object.assign({
+    id, title, project, ownerId, due, status, output, needsOwner: false,
+    demo: true, createdAt: nowISO(),
+    history: [{ at: nowISO(), by: 'النظام', to: '', note: 'مهمة تجريبية أُنشئت مع البيانات الأولية', status: 'new' }]
+  }, extra || {});
+  const tasks = [
+    task('t-1', 'زيارة ٣ محلات عطارة في مدينة الفيوم', 'توسيع المحلات', 'p-me', addDays(1), 'doing', '٣ محلات مسجلة بمنتجاتها وصورها'),
+    task('t-2', 'تجهيز قائمة صور مطلوبة لمحل ملابس', 'توسيع المحلات', 'a-2', addDays(2), 'new', 'قائمة بالصور المطلوبة لكل منتج'),
+    task('t-3', 'مراجعة أوردر متأخر في التوصيل', 'الطلبات', 'a-3', addDays(-1), 'review', 'سبب التأخير وخطة الحل', { needsOwner: true }),
+    task('t-4', 'تحديث أسعار قسم العطارة', 'الكتالوج', 'a-2', addDays(0), 'new', 'قائمة أسعار محدثة جاهزة للاعتماد'),
+    task('t-5', 'تجهيز حملة لأول ٥ محلات', 'التسويق', 'a-4', addDays(3), 'new', 'منشور وصورة للحملة'),
+    task('t-6', 'تجميع شكاوى التوصيل المتكررة', 'خدمة العملاء', 'a-5', addDays(-2), 'doing', 'تقرير بالشكاوى والأسباب'),
+    task('t-7', 'تجهيز بيانات محل ملابس — سنورس قبل الزيارة', 'توسيع المحلات', 'a-1', addDays(0), 'doing', 'بطاقة محل كاملة بالعنوان والمنتجات')
+  ];
+  const lead = (name, area, stage, last, nextAction, nextDate) => ({ id: uid('l'), name, area, stage, lastContact: last, nextAction, nextDate, demo: true });
+  const leads = [
+    lead('محل عطارة — مدينة الفيوم', 'مدينة الفيوم', 'زيارة', addDays(-2), 'توقيع الاتفاق وتصوير المنتجات', addDays(1)),
+    lead('محل ملابس — سنورس', 'سنورس', 'تم التواصل', addDays(-5), 'زيارة المحل', addDays(2)),
+    lead('سوبر ماركت — طامية', 'طامية', 'اتفاق', addDays(-1), 'إدخال المنتجات على المنصة', addDays(3)),
+    lead('مكتبة — إطسا', 'إطسا', 'شغال', addDays(-7), 'متابعة أول ٥ أوردرات', addDays(4))
+  ];
+  return {
+    v: 1,
+    company: {
+      name: 'الفيوم ستور',
+      field: 'سوق أونلاين لمحلات الفيوم · توصيل داخل مدينة الفيوم · دفع عند الاستلام',
+      users: 'أنا لوحدي دلوقتي',
+      goals: ['تسجيل محلات الفيوم على المنصة', 'متابعة الطلبات والتوصيل', 'تنظيم الشغل بين الأقسام']
+    },
+    settings: {
+      showLeads: true, showReception: true, showMeeting: true,
+      roomOrder: ['reception', 'd-shops', 'd-catalog', 'd-orders', 'd-marketing', 'd-design', 'd-support', 'meeting', 'board'],
+      onboarded: false
+    },
+    departments, people, tasks, leads,
+    role: { mode: 'owner', personId: 'p-me', project: '' }
+  };
+}
+
+/* ---------- storage ---------- */
+let storageOK = true;
+function load() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return seedState();
+    const s = JSON.parse(raw);
+    if (!s || s.v !== 1 || !Array.isArray(s.departments)) return seedState();
+    s.settings = Object.assign(seedState().settings, s.settings || {});
+    s.company = Object.assign(seedState().company, s.company || {});
+    s.role = Object.assign({ mode: 'owner', personId: null, project: '' }, s.role || {});
+    ['departments', 'people', 'tasks', 'leads'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
+    return s;
+  } catch (e) { console.warn('load failed', e); return seedState(); }
+}
+let state = load();
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch (e) { storageOK = false; showToast('التغييرات مش هتتحفظ: المتصفح رافض التخزين المحلي', true); }
+}
+function showToast(msg, err) {
+  const box = $('#toast');
+  box.innerHTML = `<div class="toast ${err ? 'err' : ''}">${esc(msg)}</div>`;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { box.innerHTML = ''; }, 2600);
+}
+
+/* ---------- selectors ---------- */
+const deptById = id => state.departments.find(d => d.id === id) || null;
+const pDepts = p => (p && Array.isArray(p.deptIds) && p.deptIds.length) ? p.deptIds : (p && p.deptId ? [p.deptId] : []);
+const inDept = (p, key) => pDepts(p).includes(key);
+const roomNameOf = k => k === 'reception' ? 'الاستقبال' : ((deptById(k) || {}).name || '');
+const personById = id => state.people.find(p => p.id === id) || null;
+const taskById = id => state.tasks.find(t => t.id === id) || null;
+const tasksOf = id => state.tasks.filter(t => t.ownerId === id);
+const openTasksOf = id => tasksOf(id).filter(t => t.status !== 'done');
+const deptTasks = deptId => state.tasks.filter(t => { const p = personById(t.ownerId); return p && inDept(p, deptId); });
+const openCount = () => state.tasks.filter(t => t.status !== 'done').length;
+
+function isOverdue(t) { return t.status !== 'done' && t.due && t.due < TODAY(); }
+function isDueToday(t) { return t.status !== 'done' && t.due === TODAY(); }
+function needsOwnerNow(t) { return t.status !== 'done' && !!t.needsOwner; }
+function waitingOnOwner() { return state.tasks.filter(needsOwnerNow); }
+function projects() { return Array.from(new Set(state.tasks.map(t => t.project).filter(Boolean))); }
+
+/* ---------- permissions (simulated inside the page) ---------- */
+const canEdit = () => state.role.mode === 'owner';
+function visibleTasks() {
+  if (state.role.mode === 'team') return state.tasks.filter(t => t.ownerId === state.role.personId);
+  if (state.role.mode === 'client') return state.tasks.filter(t => t.project && t.project === state.role.project);
+  return state.tasks;
+}
+function visiblePeople() {
+  if (state.role.mode === 'client') return [];
+  return state.people;
+}
+function roomList() {
+  const order = state.settings.roomOrder.slice();
+  state.departments.forEach(d => { if (!order.includes(d.id)) order.push(d.id); });
+  return order.filter(k => {
+    if (k === 'reception') return state.settings.showReception;
+    if (k === 'meeting') return state.settings.showMeeting;
+    if (k === 'board') return true;
+    return !!deptById(k);
+  });
+}
+function roomTitle(key) {
+  if (key === 'reception') return 'الاستقبال';
+  if (key === 'meeting') return 'غرفة الاجتماعات';
+  if (key === 'board') return 'لوحة المهام';
+  const d = deptById(key); return d ? d.name : key;
+}
+function roomColor(key) {
+  if (key === 'reception') return '#8fa3bf';
+  if (key === 'meeting') return '#9ad0f5';
+  if (key === 'board') return '#f2b25a';
+  const d = deptById(key); return d ? d.color : '#8fa3bf';
+}
+
+/* =========================================================
+   Rendering
+   ========================================================= */
+let ui = { view: '3d', drawer: null, modal: null };
+
+function renderAll() {
+  renderHeader(); renderRolebar(); renderMap(); renderList();
+  if (ui.drawer) renderDrawer();
+  mark3Dirty();
+}
+function renderHeader() {
+  const name = state.company.name || 'الفيوم ستور';
+  $('#brandName').textContent = name;
+  $('#brandLogo').textContent = name.trim().charAt(0) || 'م';
+  const demoLeft = state.people.some(p => p.demo) || state.tasks.some(t => t.demo) || state.departments.some(d => d.demo);
+  $('#brandSub').textContent = demoLeft ? 'كل محلات الفيوم في مكان واحد · فيه بيانات تجريبية قابلة للحذف' : 'كل محلات الفيوم في مكان واحد · بياناتك';
+  $('#demoChip').hidden = !demoLeft;
+  const w = waitingOnOwner().length;
+  const badge = $('#todayCount');
+  badge.textContent = w;
+  badge.className = 'badge ' + (w ? 'warn' : 'ok');
+  $('#btnLeads').hidden = !state.settings.showLeads;
+}
+
+function renderRolebar() {
+  $$('#roleSeg button').forEach(b => b.classList.toggle('on', b.dataset.role === state.role.mode));
+  const pick = $('#rolePick');
+  if (state.role.mode === 'team') {
+    pick.hidden = false;
+    pick.innerHTML = state.people.map(p => `<option value="${p.id}" ${p.id === state.role.personId ? 'selected' : ''}>${esc(p.name)} — ${esc(p.title || '')}</option>`).join('');
+  } else if (state.role.mode === 'client') {
+    pick.hidden = false;
+    const list = projects();
+    pick.innerHTML = list.length
+      ? list.map(pj => `<option value="${esc(pj)}" ${pj === state.role.project ? 'selected' : ''}>${esc(pj)}</option>`).join('')
+      : '<option value="">مفيش مشاريع</option>';
+    if (!state.role.project && list.length) { state.role.project = list[0]; }
+  } else { pick.hidden = true; }
+  $('#roleHint').textContent = state.role.mode === 'owner'
+    ? 'كل الصلاحيات: الإعدادات، الفريق، المهام'
+    : state.role.mode === 'team' ? 'بيشوف مهامه هو بس ويقدر يسلّمها للمراجعة'
+      : 'بيشوف مشروعه ومخرجاته بس، بدون تعديل';
+}
+
+/* ---------- 2D map ---------- */
+function renderMap() {
+  const rooms = roomList();
+  const cards = rooms.map(key => {
+    const color = roomColor(key);
+    let meta = '', peopleHtml = '', stats = '';
+    if (key === 'reception' || key === 'meeting') {
+      meta = key === 'reception' ? 'نقطة الدخول · ترحيب ومنطقة انتظار' : 'مساحة للمراجعات والاجتماعات';
+      if (key === 'reception') {
+        const rec = state.people.filter(p => inDept(p, 'reception'));
+        if (rec.length) peopleHtml = `<div class="people-row">${rec.map(personChip).join('')}</div>`;
+      }
+    } else if (key === 'board') {
+      const open = visibleTasks().filter(t => t.status !== 'done').length;
+      const rev = visibleTasks().filter(t => t.status === 'review').length;
+      meta = 'كل المهام في مكان واحد';
+      stats = `<div class="stat-line"><span>مفتوحة <b>${open}</b></span><span>مراجعة <b>${rev}</b></span></div>`;
+    } else {
+      const ppl = state.people.filter(p => inDept(p, key));
+      const ts = deptTasks(key).filter(t => visibleTasks().includes(t));
+      const open = ts.filter(t => t.status !== 'done').length;
+      meta = `${ppl.length} ${ppl.length === 1 ? 'شخص' : 'أشخاص'} · ${open} مهمة مفتوحة`;
+      peopleHtml = `<div class="people-row">${ppl.map(p => personChip(p)).join('') || '<span class="tiny muted">مفيش حد في القسم ده</span>'}</div>`;
+      stats = `<div class="stat-line"><span>مراجعة <b>${ts.filter(t => t.status === 'review').length}</b></span><span>متأخر <b>${ts.filter(isOverdue).length}</b></span></div>`;
+    }
+    return `<div class="room" data-act="room" data-key="${key}" style="border-inline-start:3px solid ${color}">
+      <div class="room-name"><span class="swatch" style="background:${color}"></span>${esc(roomTitle(key))}</div>
+      <div class="room-meta">${esc(meta)}</div>
+      ${peopleHtml}${stats}
+    </div>`;
+  }).join('');
+  $('#mapWrap').innerHTML = `<div class="map-grid">${cards}</div>${summaryCard()}`;
+}
+
+function summaryCard() {
+  const open = visibleTasks().filter(t => t.status !== 'done');
+  const late = open.filter(isOverdue).length, today = open.filter(isDueToday).length, rev = open.filter(t => t.status === 'review').length;
+  return `<div class="card" style="margin-top:14px">
+    <div class="card-head"><h3>ملخص الشغل</h3><span class="spacer"></span>
+      <button class="btn sm" data-act="board">لوحة المهام</button>
+      <button class="btn sm" data-act="today">لوحة اليوم</button></div>
+    <div class="row">
+      <span class="chip">مهام مفتوحة <b>${open.length}</b></span>
+      <span class="chip">متأخرة <b style="color:var(--danger)">${late}</b></span>
+      <span class="chip">مستحقة النهارده <b style="color:var(--warn)">${today}</b></span>
+      <span class="chip">بانتظار المراجعة <b>${rev}</b></span>
+      <span class="chip">أعضاء الفريق <b>${visiblePeople().length}</b></span>
+    </div>
+  </div>`;
+}
+
+function personChip(p) {
+  const color = roomColor(pDepts(p)[0]);
+  return `<span class="avatar-chip" data-act="person" data-id="${p.id}" role="button" tabindex="0">
+    <span class="av" style="background:${color}">${esc((p.name || '?').trim().charAt(0))}</span>
+    ${esc(p.name)}<span class="dot ${p.availability}"></span></span>`;
+}
+
+/* ---------- list view ---------- */
+function renderList() {
+  const rooms = roomList().filter(k => k !== 'board');
+  const blocks = rooms.map(key => {
+    if (key === 'reception' || key === 'meeting') return '';
+    const ppl = state.people.filter(p => inDept(p, key));
+    if (!ppl.length) return '';
+    const items = ppl.map(p => {
+      const ts = openTasksOf(p.id);
+      return `<div class="list-item" data-act="person" data-id="${p.id}">
+        <span class="avatar-big" style="width:34px;height:34px;border-radius:10px;background:${roomColor(pDepts(p)[0])};font-size:14px">${esc(p.name.charAt(0))}</span>
+        <div style="flex:1;min-width:0">
+          <div class="who">${esc(p.name)} <span class="dot ${p.availability}"></span></div>
+          <div class="meta">${esc(p.title || 'بدون مسمى')} · ${ts.length} مهمة مفتوحة</div>
+          ${ts.slice(0, 3).map(t => `<div class="meta" style="margin-top:4px">• ${esc(t.title)} <span class="st ${t.status}">${STATUS[t.status]}</span> ${t.due ? `<span class="tiny ${isOverdue(t) ? 'overdue' : ''}">${arDate(t.due)}</span>` : ''}</div>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="list-sec"><div class="card-head" style="padding-inline:2px">
+        <span class="swatch" style="width:10px;height:10px;border-radius:3px;background:${roomColor(key)}"></span>
+        <h3 style="font-size:14px">${esc(roomTitle(key))}</h3></div>${items}</div>`;
+  }).join('');
+  $('#listWrap').innerHTML = summaryCard() + (blocks || '<div class="card muted">مفيش أقسام فيها ناس لسه. ضيف من الإعدادات.</div>');
+}
+
+/* ---------- drawer: person / room ---------- */
+function openPerson(id) { ui.drawer = { kind: 'person', id }; renderDrawer(); }
+function openRoom(key) { ui.drawer = { kind: 'room', id: key }; renderDrawer(); }
+function closeDrawer() { ui.drawer = null; $('#drawer').hidden = true; }
+
+function renderDrawer() {
+  const d = ui.drawer; if (!d) return;
+  const el = $('#drawer'); el.hidden = false;
+  if (d.kind === 'person') {
+    const p = personById(d.id);
+    if (!p) { closeDrawer(); return; }
+    const color = roomColor(pDepts(p)[0]);
+    const deptNames = pDepts(p).map(roomNameOf).filter(Boolean).join(' · ');
+    const ts = visibleTasks().filter(t => t.ownerId === p.id);
+    const last = (p.updatedAt ? [{ at: p.updatedAt, note: p.note || 'آخر تحديث على البطاقة' }] : [])
+      .concat(ts.flatMap(t => (t.history || []).filter(h => h.by === p.name).map(h => ({ at: h.at, note: `${t.title}: ${h.note || h.status}` }))))
+      .sort((a, b) => new Date(b.at) - new Date(a.at))[0];
+    $('#drawerHead').innerHTML = `
+      <div class="avatar-big" style="background:${color}">${esc(p.name.charAt(0))}</div>
+      <div style="flex:1;min-width:0">
+        <h3 style="font-size:16px">${esc(p.name)}</h3>
+        <div class="tiny muted">${esc(p.title || 'بدون مسمى')} · ${esc(deptNames || 'بدون قسم')}</div>
+        <div class="row" style="margin-top:6px">
+          <span class="chip ${p.type === 'demo' ? 'demo' : p.type === 'me' || p.type === 'real' ? 'real' : 'off'}">${PERSONTYPE[p.type] || p.type}</span>
+          <span class="chip"><span class="dot ${p.availability}"></span>${AVAIL[p.availability] || '—'}</span>
+        </div>
+      </div>
+      <button class="x" data-act="close-drawer" aria-label="إغلاق">×</button>`;
+    const queue = { new: ts.filter(t => t.status === 'new'), doing: ts.filter(t => t.status === 'doing'), review: ts.filter(t => t.status === 'review'), done: ts.filter(t => t.status === 'done') };
+    $('#drawerBody').innerHTML = `
+      <div class="sec-title">المسؤوليات</div>
+      <div class="small">${(p.responsibilities || []).length ? (p.responsibilities || []).map(r => `• ${esc(r)}`).join('<br>') : '<span class="muted">مش محددة</span>'}</div>
+      <div class="sec-title">طابور المهام</div>
+      <div class="row" style="margin-bottom:8px">
+        <span class="chip">أسندتها <b>${queue.new.length}</b></span>
+        <span class="chip">قيد التنفيذ <b>${queue.doing.length}</b></span>
+        <span class="chip">مراجعة <b>${queue.review.length}</b></span>
+        <span class="chip">مكتملة <b>${queue.done.length}</b></span>
+      </div>
+      ${ts.length ? STATUS_ORDER.map(st => queue[st].length ? `<div class="tiny muted" style="margin:8px 0 4px">${STATUS[st]}</div>` + queue[st].map(t => `<div class="tcard" data-act="task" data-id="${t.id}">
+          <div class="t">${esc(t.title)}</div>
+          <div class="m">${t.project ? `<span>${esc(t.project)}</span>` : ''}${t.due ? `<span class="${isOverdue(t) ? 'overdue' : ''}">${arDate(t.due)}</span>` : ''}${t.needsOwner ? '<span class="tiny">مستني قرارك</span>' : ''}</div>
+        </div>`).join('') : '').join('') : '<div class="muted small">مفيش مهام في الطابور دلوقتي.</div>'}
+      ${isAssistant(p) ? `<div class="card" style="margin-top:14px;border-style:dashed">
+        <div class="card-head"><h3 style="font-size:13.5px">ربط مساعد حقيقي</h3><span class="spacer"></span><span class="chip off">غير متصل</span></div>
+        <p class="tiny muted" style="margin:0 0 8px">المساعد ده مساحة عمل وطابور مهام، مش ذكاء اصطناعي شغال. لما نربطه بمساعد حقيقي (مفتاح خدمة + صلاحيات محددة) هنا هيبقى فيه تنفيذ فعلي وتقدر تشوف مين عمل إيه وامتى.</p>
+        <button class="btn sm" disabled>اربط مساعد حقيقي</button>
+      </div>` : ''}
+      <div class="sec-title">آخر تحديث</div>
+      <div class="small muted">${last ? `${esc(last.note)} — ${arDateTime(last.at)}` : 'مفيش تحديثات مسجّلة.'}</div>
+      <div class="sec-title">حالة العمل (يدوي)</div>
+      <div class="small muted">${isAssistant(p) ? 'دي حالة بتظبطها بنفسك للتنظيم — مش حالة تشغيل حقيقية، ومفيش مصدر متصل بيها.' : 'تتغيّر يدويًا (مفيش مصدر حقيقي متصل بيها).'}</div>
+      <div class="row" style="margin-top:8px">
+        ${Object.entries(AVAIL).map(([k, v]) => `<button class="mini ${p.availability === k ? 'on' : ''}" data-act="set-avail" data-id="${p.id}" data-v="${k}" ${canEdit() ? '' : 'disabled'}>${v}</button>`).join('')}
+      </div>`;
+    $('#drawerFoot').innerHTML = canEdit()
+      ? `<button class="btn accent" data-act="new-task" data-owner="${p.id}">مهمة جديدة له</button>
+         <button class="btn" data-act="edit-person" data-id="${p.id}">تعديل البطاقة</button>
+         <span class="spacer"></span><button class="btn ghost" data-act="close-drawer">إغلاق</button>`
+      : `<span class="tiny muted">عرض فقط حسب صلاحية الدور الحالي</span><span class="spacer"></span><button class="btn ghost" data-act="close-drawer">إغلاق</button>`;
+  } else {
+    const key = d.id;
+    if (key === 'board') { openBoard(); closeDrawer(); return; }
+    const ppl = state.people.filter(p => inDept(p, key));
+    const ts = state.tasks.filter(t => visibleTasks().includes(t) && (t.ownerId ? inDept(personById(t.ownerId) || {}, key) : false));
+    $('#drawerHead').innerHTML = `
+      <div class="avatar-big" style="background:${roomColor(key)}">${esc(roomTitle(key).charAt(0))}</div>
+      <div style="flex:1;min-width:0"><h3 style="font-size:16px">${esc(roomTitle(key))}</h3>
+        <div class="tiny muted">${key === 'reception' ? 'استقبال ومنطقة انتظار' : key === 'meeting' ? 'غرفة اجتماعات ومراجعات' : 'قسم'}</div></div>
+      <button class="x" data-act="close-drawer" aria-label="إغلاق">×</button>`;
+    $('#drawerBody').innerHTML = key === 'reception' || key === 'meeting'
+      ? `<div class="small muted">${key === 'reception' ? 'المكان اللي بيستقبل فيه الزوار والعملاء. مش مربوط بجدول زيارات حقيقي.' : 'مساحة للمراجعة الجماعية. الاجتماعات نفسها مش مربوطة بتقويم حقيقي.'}</div>
+         ${key === 'reception' ? `<div class="sec-title">الأشخاص</div><div class="row">${ppl.map(personChip).join('') || '<span class="muted small">مفيش حد في الاستقبال.</span>'}</div>` : ''}`
+      : `<div class="sec-title">الأشخاص (${ppl.length})</div>
+         <div class="row">${ppl.map(personChip).join('') || '<span class="muted small">مفيش حد في القسم ده.</span>'}</div>
+         <div class="sec-title">مهام القسم (${ts.length})</div>
+         ${ts.map(t => `<div class="tcard" data-act="task" data-id="${t.id}"><div class="t">${esc(t.title)}</div>
+            <div class="m"><span class="st ${t.status}">${STATUS[t.status]}</span><span>${esc((personById(t.ownerId) || {}).name || 'بدون مسؤول')}</span>${t.due ? `<span class="${isOverdue(t) ? 'overdue' : ''}">${arDate(t.due)}</span>` : ''}</div></div>`).join('') || '<div class="muted small">مفيش مهام.</div>'}`;
+    $('#drawerFoot').innerHTML = canEdit() && key !== 'reception' && key !== 'meeting'
+      ? `<button class="btn accent" data-act="new-task" data-dept="${key}">مهمة جديدة في القسم</button>
+         <span class="spacer"></span><button class="btn ghost" data-act="close-drawer">إغلاق</button>`
+      : `<span class="spacer"></span><button class="btn ghost" data-act="close-drawer">إغلاق</button>`;
+  }
+}
+
+/* =========================================================
+   Modals
+   ========================================================= */
+function openModal(html, wide) {
+  $('#modalRoot').innerHTML = `<div class="modal-bg" data-act="modal-bg"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; document.body.style.overflow = ''; ui.modal = null; }
+
+function personOptions(selected) {
+  return state.people.map(p => `<option value="${p.id}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)} — ${esc(p.title || '')}</option>`).join('');
+}
+function deptOptions(selected) {
+  return state.departments.map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
+}
+const curUserName = () => {
+  const p = personById(state.role.mode === 'team' ? state.role.personId : (state.role.personId || 'p-me'));
+  return state.role.mode === 'owner' ? 'المالك' : (p ? p.name : 'مستخدم');
+};
+
+/* ---------- task modal ---------- */
+function openTask(id, defaults) {
+  const t = id ? taskById(id) : null;
+  const draft = t || Object.assign({
+    id: null, title: '', project: '', ownerId: (defaults && defaults.owner) || (state.people[0] || {}).id,
+    due: TODAY(), status: 'new', output: '', needsOwner: false, history: []
+  }, {});
+  ui.modal = { kind: 'task', id: id || null };
+  const editable = canEdit() || (state.role.mode === 'team' && draft.ownerId === state.role.personId);
+  const projList = projects();
+  const owner = personById(draft.ownerId);
+  const ownerDept = owner ? pDepts(owner)[0] : '';
+  const hist = (draft.history || []).slice().reverse();
+  openModal(`
+    <div class="modal-head">
+      <h3 style="font-size:16px">${id ? 'تفاصيل المهمة' : 'مهمة جديدة'}</h3>
+      <span class="spacer"></span>
+      <span class="st ${draft.status}">${STATUS[draft.status]}</span>
+      <button class="x" data-act="close-modal" aria-label="إغلاق">×</button>
+    </div>
+    <form class="modal-body" id="taskForm" data-id="${id || ''}">
+      <label class="f"><span>عنوان المهمة</span><input type="text" name="title" value="${esc(draft.title)}" required ${editable ? '' : 'disabled'}></label>
+      <div class="grid2">
+        <label class="f"><span>المشروع</span><input type="text" name="project" list="projList" value="${esc(draft.project || '')}" ${editable ? '' : 'disabled'}>
+          <datalist id="projList">${projList.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>
+        <label class="f"><span>المسؤول عن التسليم (شخص واحد)</span><select name="ownerId" id="taskOwner" ${editable ? '' : 'disabled'}>${personOptions(draft.ownerId)}</select></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>الموعد</span><input type="date" name="due" value="${esc(draft.due || '')}" ${editable ? '' : 'disabled'}></label>
+        <label class="f"><span>الحالة</span><select name="status" ${editable ? '' : 'disabled'}>
+          ${STATUS_ORDER.map(k => `<option value="${k}" ${draft.status === k ? 'selected' : ''}>${STATUS[k]}</option>`).join('')}
+        </select></label>
+      </div>
+      <label class="f"><span>المخرج المطلوب</span><textarea name="output" ${editable ? '' : 'disabled'}>${esc(draft.output || '')}</textarea></label>
+      <label class="f" style="display:flex;gap:8px;align-items:center">
+        <input type="checkbox" name="needsOwner" style="width:auto" ${draft.needsOwner ? 'checked' : ''} ${editable ? '' : 'disabled'}>
+        <span style="margin:0">محتاجة قرار مني (تظهر في لوحة اليوم)</span>
+      </label>
+      <div id="handoffBox" class="card" style="background:var(--panel);margin-top:4px" hidden>
+        <div class="card-head"><h3 style="font-size:13.5px">تسليم لقسم تاني</h3></div>
+        <p class="tiny muted" style="margin:0 0 8px">المهمة بتتنقل لقسم مختلف، فنسجّل: مين سلّمها، إيه اللي اتسلّم، ومين عليه الخطوة الجاية.</p>
+        <label class="f"><span>إيه اللي اتسلّم؟</span><input type="text" name="handoffNote" placeholder="مثال: نسخة أولى من الصور جاهزة للمراجعة"></label>
+        <p class="tiny muted" id="nextStepLine"></p>
+      </div>
+      <div class="sec-title">سجل التسليم (${hist.length})</div>
+      ${hist.length ? hist.map(h => `<div class="kv"><span>${esc(h.by || '—')}${h.to ? ' ← ' + esc(h.to) : ''}<br><span class="tiny">${esc(h.note || '')}</span></span><span class="tiny">${h.status ? STATUS[h.status] + ' · ' : ''}${arDateTime(h.at)}</span></div>`).join('') : '<div class="small muted">مفيش تسليمات مسجلة.</div>'}
+    </form>
+    <div class="modal-foot">
+      ${editable ? `<button class="btn accent" id="saveTask">حفظ المهمة</button>` : '<span class="tiny muted">عرض فقط حسب صلاحية الدور الحالي</span>'}
+      ${id && canEdit() ? `<button class="btn danger" data-act="del-task" data-id="${id}">حذف</button>` : ''}
+      <span class="spacer"></span>
+      ${id ? `<span class="tiny muted">أُنشئت ${arDateTime(draft.createdAt || nowISO())}</span>` : ''}
+      <button class="btn ghost" data-act="close-modal">إغلاق</button>
+    </div>`, false);
+
+  const ownerSel = $('#taskOwner');
+  if (ownerSel) ownerSel.addEventListener('change', () => {
+    const np = personById(ownerSel.value);
+    const nd = np ? pDepts(np)[0] : '';
+    const box = $('#handoffBox');
+    const changed = nd && nd !== ownerDept;
+    box.hidden = !changed;
+    const line = $('#nextStepLine');
+    if (changed) line.innerHTML = `الخطوة الجاية عند <b>${esc(np.name)}</b> في قسم <b>${esc((deptById(nd) || {}).name || '')}</b>.`;
+  });
+  const saveBtn = $('#saveTask');
+  if (saveBtn) saveBtn.addEventListener('click', e => { e.preventDefault(); submitTask(id); });
+}
+
+function submitTask(id) {
+  const f = $('#taskForm'); if (!f) return;
+  const title = f.title.value.trim();
+  if (!title) { showToast('اكتب عنوان للمهمة', true); return; }
+  const old = id ? taskById(id) : null;
+  const oldOwner = old ? personById(old.ownerId) : null;
+  const newOwner = personById(f.ownerId.value);
+  const oldDept = oldOwner ? pDepts(oldOwner)[0] : '';
+  const newDept = newOwner ? pDepts(newOwner)[0] : '';
+  const deptChanged = !!(old && newDept && oldDept && newDept !== oldDept);
+  const note = (f.handoffNote && f.handoffNote.value || '').trim();
+  if (deptChanged && !note) { showToast('اكتب إيه اللي اتسلّم للقسم الجديد', true); return; }
+
+  const patch = {
+    title, project: f.project.value.trim(), ownerId: f.ownerId.value,
+    due: f.due.value, status: f.status.value, output: f.output.value.trim(),
+    needsOwner: f.needsOwner.checked
+  };
+  let t = old;
+  if (!t) {
+    t = Object.assign({ id: uid('t'), createdAt: nowISO(), demo: false, history: [] }, patch);
+    state.tasks.push(t);
+    t.history.push({ at: nowISO(), by: curUserName(), to: newOwner ? newOwner.name : '', note: 'إنشاء المهمة وإسنادها', status: t.status });
+  } else {
+    const changedStatus = old.status !== patch.status;
+    const changedOwner = old.ownerId !== patch.ownerId;
+    Object.assign(old, patch);
+    if (deptChanged) {
+      old.history.push({ at: nowISO(), by: oldOwner ? oldOwner.name : curUserName(), to: newOwner.name, note: note, status: old.status });
+    } else if (changedOwner) {
+      old.history.push({ at: nowISO(), by: oldOwner ? oldOwner.name : curUserName(), to: newOwner ? newOwner.name : '', note: note || 'إعادة إسناد المهمة', status: old.status });
+    } else if (changedStatus) {
+      old.history.push({ at: nowISO(), by: curUserName(), to: '', note: 'تغيير الحالة إلى ' + STATUS[old.status], status: old.status });
+    }
+  }
+  if (newOwner) newOwner.updatedAt = nowISO();
+  save(); closeModal(); renderAll();
+  showToast('اتحفظت: ' + t.title);
+}
+
+function setStatus(id, to) {
+  const t = taskById(id); if (!t || !STATUS[to]) return;
+  const from = t.status; if (from === to) return;
+  t.status = to;
+  t.history = t.history || [];
+  t.history.push({ at: nowISO(), by: curUserName(), to: '', note: 'نقلها من ' + STATUS[from] + ' إلى ' + STATUS[to], status: to });
+  if (to === 'review') t.needsOwner = true;
+  save(); renderAll();
+  showToast('المهمة بقت: ' + STATUS[to]);
+}
+
+/* ---------- board ---------- */
+function openBoard() {
+  ui.modal = { kind: 'board' };
+  const ts = visibleTasks();
+  const cols = STATUS_ORDER.map(st => {
+    const items = ts.filter(t => t.status === st);
+    return `<div class="col"><h4><span class="st ${st}">${STATUS[st]}</span><span class="spacer"></span><span class="tiny muted">${items.length}</span></h4>
+      ${items.map(t => {
+        const p = personById(t.ownerId);
+        const i = STATUS_ORDER.indexOf(st);
+        return `<div class="tcard" data-act="task" data-id="${t.id}">
+          <div class="t">${esc(t.title)}</div>
+          <div class="m">${t.project ? `<span>${esc(t.project)}</span>` : ''}<span>${esc(p ? p.name : 'بدون مسؤول')}</span>
+            ${t.due ? `<span class="${isOverdue(t) ? 'overdue' : isDueToday(t) ? 'today-due' : ''}">${arDate(t.due)}</span>` : ''}</div>
+          <div class="acts">
+            ${i > 0 ? `<button class="mini" data-act="move" data-id="${t.id}" data-to="${STATUS_ORDER[i - 1]}" title="رجّع">‹ ${STATUS[STATUS_ORDER[i - 1]]}</button>` : ''}
+            ${i < 3 ? `<button class="mini" data-act="move" data-id="${t.id}" data-to="${STATUS_ORDER[i + 1]}" title="قدّم">${STATUS[STATUS_ORDER[i + 1]]} ›</button>` : ''}
+          </div></div>`;
+      }).join('') || '<div class="tiny muted">مفيش مهام.</div>'}
+    </div>`;
+  }).join('');
+  openModal(`
+    <div class="modal-head"><h3 style="font-size:16px">لوحة المهام</h3>
+      <span class="chip">${ts.filter(t => t.status !== 'done').length} مفتوحة</span>
+      <span class="spacer"></span>
+      ${canEdit() ? '<button class="btn accent sm" data-act="new-task">+ مهمة</button>' : ''}
+      <button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <div class="modal-body"><div class="kanban">${cols}</div>
+      <p class="tiny muted" style="margin-top:12px">كل انتقال بيتسجل في سجل المهمة باسم اللي نقله ووقت النقل. لما المهمة تروح لقسم تاني بنسأل: مين سلّمها، إيه اللي اتسلّم، ومين عليه الخطوة الجاية.</p></div>`, true);
+}
+
+/* ---------- today ---------- */
+function openToday() {
+  ui.modal = { kind: 'today' };
+  const ts = visibleTasks();
+  const late = ts.filter(isOverdue), todayDue = ts.filter(isDueToday), wait = ts.filter(needsOwnerNow);
+  const block = (title, list, cls) => `<div class="card"><div class="card-head"><h3 style="font-size:14px">${title}</h3>
+      <span class="badge ${cls}">${list.length}</span></div>
+      ${list.map(t => `<div class="tcard" data-act="task" data-id="${t.id}"><div class="t">${esc(t.title)}</div>
+        <div class="m"><span>${esc((personById(t.ownerId) || {}).name || 'بدون مسؤول')}</span>${t.project ? `<span>${esc(t.project)}</span>` : ''}
+        ${t.due ? `<span class="${isOverdue(t) ? 'overdue' : ''}">${arDate(t.due)}</span>` : ''}</div></div>`).join('') || '<div class="tiny muted">مفيش حاجة هنا. تمام.</div>'}
+    </div>`;
+  openModal(`
+    <div class="modal-head"><h3 style="font-size:16px">لوحة اليوم</h3><span class="tiny muted">${new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</span>
+      <span class="spacer"></span><button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <div class="modal-body">
+      ${block('متأخر', late, 'warn')}
+      ${block('المطلوب النهارده', todayDue, 'warn')}
+      ${block('مستني قرارك', wait, 'warn')}
+    </div>`);
+}
+
+/* ---------- leads (shop sign-up pipeline) ---------- */
+function openLeads() {
+  ui.modal = { kind: 'leads' };
+  const rows = state.leads.map(l => `<tr data-lead="${l.id}">
+      <td><input type="text" data-lf="name" value="${esc(l.name)}" style="min-width:160px"></td>
+      <td><select data-lf="area">${LEAD_AREAS.map(a => `<option ${a === l.area ? 'selected' : ''}>${a}</option>`).join('')}</select></td>
+      <td><select data-lf="stage">${LEAD_STAGES.map(s => `<option ${s === l.stage ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td><input type="date" data-lf="lastContact" value="${esc(l.lastContact || '')}"></td>
+      <td><input type="text" data-lf="nextAction" value="${esc(l.nextAction || '')}" style="min-width:150px"></td>
+      <td><input type="date" data-lf="nextDate" value="${esc(l.nextDate || '')}"></td>
+      <td><button class="mini" data-act="del-lead" data-id="${l.id}">حذف</button></td>
+    </tr>`).join('');
+  const counts = LEAD_STAGES.map(s => `<span class="chip">${s} <b>${state.leads.filter(l => l.stage === s).length}</b></span>`).join('');
+  openModal(`
+    <div class="modal-head"><h3 style="font-size:16px">محلات الفيوم — مسار التسجيل</h3>
+      <span class="spacer"></span><button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <div class="modal-body">
+      <div class="row" style="margin-bottom:12px">${counts}</div>
+      <div style="overflow:auto"><table class="tbl"><thead><tr>
+        <th>المحل</th><th>المنطقة</th><th>المرحلة</th><th>آخر تواصل</th><th>الإجراء التالي</th><th>ميعاده</th><th></th>
+      </tr></thead><tbody>${rows || '<tr><td colspan="7" class="muted small">مفيش محلات مسجلة لسه.</td></tr>'}</tbody></table></div>
+      ${canEdit() ? `<div class="card" style="margin-top:14px">
+        <div class="card-head"><h3 style="font-size:14px">إضافة محل</h3></div>
+        <form id="leadForm" class="inline-form">
+          <label class="f" style="flex:2;min-width:180px"><span>اسم المحل</span><input type="text" name="name" placeholder="مثال: محل عطارة — سنورس" required></label>
+          <label class="f" style="flex:1;min-width:130px"><span>المنطقة</span><select name="area">${LEAD_AREAS.map(a => `<option>${a}</option>`).join('')}</select></label>
+          <label class="f" style="flex:1;min-width:130px"><span>المرحلة</span><select name="stage">${LEAD_STAGES.map(s => `<option>${s}</option>`).join('')}</select></label>
+          <label class="f" style="flex:1;min-width:140px"><span>آخر تواصل</span><input type="date" name="lastContact" value="${TODAY()}"></label>
+          <label class="f" style="flex:2;min-width:170px"><span>الإجراء التالي</span><input type="text" name="nextAction" placeholder="زيارة المحل وتصوير المنتجات"></label>
+          <label class="f" style="flex:1;min-width:140px"><span>ميعاده</span><input type="date" name="nextDate" value="${addDays(2)}"></label>
+          <button class="btn accent" type="submit">إضافة</button>
+        </form></div>` : '<p class="tiny muted">الإضافة والتعديل للمالك بس.</p>'}
+      <p class="tiny muted" style="margin-top:12px">المراحل: تم التواصل ← زيارة ← اتفاق ← شغال. السجل محفوظ في المتصفح، ومش مربوط بأي CRM خارجي.</p>
+    </div>`, true);
+
+  const form = $('#leadForm');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    state.leads.push({ id: uid('l'), name: d.get('name'), area: d.get('area'), stage: d.get('stage'), lastContact: d.get('lastContact'), nextAction: d.get('nextAction'), nextDate: d.get('nextDate'), demo: false });
+    save(); openLeads(); renderAll(); showToast('اتضاف المحل للمسار');
+  });
+  $$('#modalRoot [data-lf]').forEach(el => el.addEventListener('change', () => {
+    const row = el.closest('tr'); const l = state.leads.find(x => x.id === row.dataset.lead);
+    if (!l) return; l[el.dataset.lf] = el.value; l.demo = false; save();
+    if (el.dataset.lf === 'stage') { openLeads(); }
+    renderAll();
+  }));
+}
+
+/* ---------- person form ---------- */
+function openPersonForm(id) {
+  const p = id ? personById(id) : null;
+  const d = p || { id: null, name: '', title: '', deptIds: [state.departments[0] ? state.departments[0].id : ''], responsibilities: [], availability: 'available', type: 'assistant', note: '' };
+  ui.modal = { kind: 'person', id: id || null };
+  openModal(`
+    <div class="modal-head"><h3 style="font-size:16px">${id ? 'تعديل عضو' : 'إضافة عضو'}</h3>
+      <span class="spacer"></span><button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <form class="modal-body" id="personForm" data-id="${id || ''}">
+      <div class="grid2">
+        <label class="f"><span>الاسم</span><input type="text" name="name" value="${esc(d.name)}" required></label>
+        <label class="f"><span>المسمى / الدور</span><input type="text" name="title" value="${esc(d.title || '')}" placeholder="مثال: مسؤول الكتالوج"></label>
+      </div>
+      <div class="f" style="margin-bottom:10px"><span style="display:block;margin-bottom:5px;color:var(--muted);font-size:13px">الأقسام (تقدر تختار أكتر من قسم لو الشخص بيلعب أكتر من دور)</span>
+        <div class="row">
+          <label class="chip" style="cursor:pointer"><input type="checkbox" name="depts" value="reception" style="width:auto" ${pDepts(d).includes('reception') ? 'checked' : ''}> الاستقبال</label>
+          ${state.departments.map(dp => `<label class="chip" style="cursor:pointer"><input type="checkbox" name="depts" value="${dp.id}" style="width:auto" ${pDepts(d).includes(dp.id) ? 'checked' : ''}> ${esc(dp.name)}</label>`).join('')}</div>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>حالة التوفر (يدوي)</span><select name="availability">${Object.entries(AVAIL).map(([k, v]) => `<option value="${k}" ${d.availability === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label class="f"><span>النوع</span><select name="type">
+          <option value="assistant" ${d.type === 'assistant' ? 'selected' : ''}>مساعد ذكي (شخصية عمل داخل المقر)</option>
+          <option value="me" ${d.type === 'me' ? 'selected' : ''}>أنا (المالك)</option>
+          <option value="real" ${d.type === 'real' ? 'selected' : ''}>موظف حقيقي</option>
+          <option value="demo" ${d.type === 'demo' ? 'selected' : ''}>شخصية عرض تجريبية</option>
+        </select></label>
+      </div>
+      <label class="f"><span>المسؤوليات (سطر لكل مسؤولية)</span><textarea name="responsibilities" rows="3">${esc((d.responsibilities || []).join('\n'))}</textarea></label>
+      <label class="f"><span>ملاحظة / آخر تحديث</span><input type="text" name="note" value="${esc(d.note || '')}" placeholder="مثال: بدأ تصوير منتجات المحل"></label>
+      <p class="tiny muted">المساعد هنا شخصية عمل بطابور مهام، مش ذكاء اصطناعي شغال. مفيش مهمة بتتنفّذ لوحدها، والتطبيق مش بيدّعي إن حد نفّذ أو بعت حاجة.</p>
+    </form>
+    <div class="modal-foot">
+      <button class="btn accent" id="savePerson">حفظ</button>
+      ${id && state.people.length > 1 ? `<button class="btn danger" data-act="del-person" data-id="${id}">حذف العضو</button>` : ''}
+      <span class="spacer"></span><button class="btn ghost" data-act="close-modal">إغلاق</button>
+    </div>`);
+  $('#savePerson').addEventListener('click', e => { e.preventDefault(); submitPerson(id); });
+}
+
+function submitPerson(id) {
+  const f = $('#personForm'); if (!f) return;
+  const name = f.name.value.trim(); if (!name) { showToast('اكتب اسم العضو', true); return; }
+  const deptIds = $$('input[name=depts]:checked', f).map(i => i.value);
+  if (!deptIds.length) { showToast('اختار قسم واحد على الأقل', true); return; }
+  const data = {
+    name, title: f.title.value.trim(), deptIds, deptId: deptIds[0],
+    availability: f.availability.value, type: f.type.value,
+    responsibilities: f.responsibilities.value.split('\n').map(x => x.trim()).filter(Boolean),
+    note: f.note.value.trim(), updatedAt: nowISO()
+  };
+  if (id) { const p = personById(id); Object.assign(p, data, { demo: p.demo && data.type !== 'me' }); }
+  else { state.people.push(Object.assign({ id: uid('p'), demo: data.type !== 'me' }, data)); }
+  save(); closeModal(); renderAll();
+  showToast('اتحفظ: ' + name);
+}
+
+/* ---------- settings ---------- */
+function openSettings() {
+  ui.modal = { kind: 'settings' };
+  const c = state.company;
+  const deptRows = state.departments.map((d, i) => `<div class="list-item" style="cursor:default" data-dept="${d.id}">
+      <span class="swatch" style="width:12px;height:12px;border-radius:4px;background:${d.color};margin-top:6px"></span>
+      <div style="flex:1;min-width:0">
+        <input type="text" data-df="name" value="${esc(d.name)}" style="max-width:260px">
+        <div class="tiny muted" style="margin-top:4px">${state.people.filter(p => inDept(p, d.id)).length} شخص · ${deptTasks(d.id).filter(t => t.status !== 'done').length} مهمة مفتوحة</div>
+      </div>
+      <input type="color" data-df="color" value="${d.color}" style="width:38px;height:32px;padding:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px">
+      <button class="mini" data-act="dept-up" data-id="${d.id}" ${i === 0 ? 'disabled' : ''}>▲</button>
+      <button class="mini" data-act="dept-down" data-id="${d.id}" ${i === state.departments.length - 1 ? 'disabled' : ''}>▼</button>
+      <button class="mini" data-act="del-dept" data-id="${d.id}">حذف</button>
+    </div>`).join('');
+  const teamRows = state.people.map(p => `<div class="list-item" style="cursor:default" data-person-row="${p.id}">
+      <span class="avatar-big" style="width:32px;height:32px;border-radius:9px;background:${roomColor(pDepts(p)[0])};font-size:13px">${esc(p.name.charAt(0))}</span>
+      <div style="flex:1;min-width:0"><div class="who">${esc(p.name)} <span class="chip ${p.type === 'demo' ? 'demo' : p.type === 'assistant' ? 'off' : 'real'}">${PERSONTYPE[p.type] || p.type}</span></div>
+        <div class="meta">${esc(p.title || 'بدون مسمى')} · ${pDepts(p).map(x => esc(roomNameOf(x))).filter(Boolean).join(' · ')} · ${openTasksOf(p.id).length} في الطابور</div></div>
+      <button class="mini" data-act="edit-person" data-id="${p.id}">تعديل</button>
+    </div>`).join('');
+  const integ = [['مساعد ذكي حقيقي', 'تنفيذ فعلي للمهام نيابة عنك'], ['تقويم جوجل', 'المواعيد والاجتماعات'], ['جيميل', 'رسائل المحلات والعملاء'], ['واتساب', 'تواصل مع المحلات'], ['CRM خارجي', 'مزامنة المحلات'], ['جوجل درايف', 'الصور والملفات']]
+    .map(([n, s]) => `<div class="kv"><span>${n}<br><span class="tiny muted">${s}</span></span><span class="chip off">غير متصل</span></div>`).join('');
+  openModal(`
+    <div class="modal-head"><h3 style="font-size:16px">الإعدادات</h3><span class="spacer"></span>
+      <button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <div class="modal-body">
+      <div class="card">
+        <div class="card-head"><h3>بيانات النشاط</h3></div>
+        <form id="companyForm">
+          <div class="grid2">
+            <label class="f"><span>اسم الشركة / المشروع</span><input type="text" name="name" value="${esc(c.name)}"></label>
+            <label class="f"><span>نوع المستخدمين</span><input type="text" name="users" value="${esc(c.users || '')}" placeholder="أنا لوحدي / فريق / فريق وعملاء"></label>
+          </div>
+          <label class="f"><span>المجال والخدمات</span><input type="text" name="field" value="${esc(c.field || '')}"></label>
+          <div class="grid3">
+            ${[0, 1, 2].map(i => `<label class="f"><span>هدف ${i + 1}</span><input type="text" name="goal${i}" value="${esc((c.goals || [])[i] || '')}"></label>`).join('')}
+          </div>
+          <button class="btn accent" type="submit">حفظ البيانات</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>الأقسام</h3><span class="spacer"></span><span class="tiny muted">الاسم واللون والترتيب بيتغيروا في المقر</span></div>
+        ${deptRows}
+        <form id="deptForm" class="inline-form" style="margin-top:10px">
+          <label class="f" style="flex:2;min-width:160px"><span>قسم جديد</span><input type="text" name="name" placeholder="مثال: التوصيل"></label>
+          <button class="btn accent" type="submit">إضافة قسم</button>
+        </form>
+        <div class="row" style="margin-top:10px">
+          <label class="chip" style="cursor:pointer"><input type="checkbox" id="optReception" style="width:auto" ${state.settings.showReception ? 'checked' : ''}> الاستقبال</label>
+          <label class="chip" style="cursor:pointer"><input type="checkbox" id="optMeeting" style="width:auto" ${state.settings.showMeeting ? 'checked' : ''}> غرفة الاجتماعات</label>
+          <label class="chip" style="cursor:pointer"><input type="checkbox" id="optLeads" style="width:auto" ${state.settings.showLeads ? 'checked' : ''}> سجل المحلات (مسار التسجيل)</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>الفريق</h3><span class="spacer"></span><button class="btn sm accent" data-act="new-person">+ عضو</button></div>
+        <p class="tiny muted" style="margin:0 0 10px">كل مساعد هنا شخصية عمل بطابور مهام خاصة بيه. التطبيق مش بيشغّل أي مساعد فعليًا، ومفيش مهمة بتتنفّذ أو بتتبعت لوحدها.</p>
+        ${teamRows}
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>الصلاحيات</h3></div>
+        <div class="kv"><span>المالك</span><span>كل حاجة: الإعدادات، الفريق، المهام، المحلات</span></div>
+        <div class="kv"><span>عضو فريق</span><span>بيشوف مهامه هو بس ويقدر ينقلها للمراجعة</span></div>
+        <div class="kv"><span>عميل</span><span>بيشوف مشروعه ومخرجاته بس، بدون تعديل</span></div>
+        <p class="tiny muted" style="margin:10px 0 0">الصلاحيات دي محاكاة جوه الصفحة (تبديل دور من الشريط العلوي). التطبيق ملف ثابت بدون خادم، فالحماية الحقيقية بين الحسابات محتاجة تسجيل دخول على سيرفر.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>التكاملات</h3></div>
+        ${integ}
+        <p class="tiny muted" style="margin:10px 0 0">كلها معطّلة عن قصد: مفيش اتصال حقيقي، فالتطبيق مش بيبعت رسالة ولا بينشر ولا بيغيّر أي بيانات برّه.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>البيانات</h3></div>
+        <div class="row">
+          <button class="btn sm" data-act="export">تنزيل نسخة JSON</button>
+          <button class="btn sm" data-act="import">استيراد نسخة</button>
+          <button class="btn sm danger" data-act="del-demo">حذف البيانات التجريبية</button>
+          <button class="btn sm danger" data-act="reset-all">مسح كل البيانات والبدء من جديد</button>
+        </div>
+        <p class="tiny muted" style="margin:10px 0 0">التخزين في متصفحك (localStorage). أي تغيير بيتحفظ فورًا ويفضل بعد إغلاق الصفحة، على نفس المتصفح والجهاز. <span id="storageState"></span></p>
+      </div>
+    </div>`, true);
+
+  const cf = $('#companyForm');
+  cf.addEventListener('submit', e => {
+    e.preventDefault();
+    state.company = { name: cf.name.value.trim() || 'الفيوم ستور', users: cf.users.value.trim(), field: cf.field.value.trim(), goals: [cf.goal0.value, cf.goal1.value, cf.goal2.value].map(x => x.trim()) };
+    save(); renderAll(); showToast('اتحفظت بيانات النشاط');
+  });
+  const df = $('#deptForm');
+  df.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = df.name.value.trim(); if (!name) return;
+    const color = PALETTE[state.departments.length % PALETTE.length];
+    state.departments.push({ id: uid('d'), name, color, demo: false });
+    save(); openSettings(); renderAll(); showToast('اتضاف القسم');
+  });
+  $$('#modalRoot [data-df]').forEach(el => el.addEventListener('change', () => {
+    const d = deptById(el.closest('[data-dept]').dataset.dept); if (!d) return;
+    d[el.dataset.df] = el.value; d.demo = false; save(); renderAll();
+    if (el.dataset.df === 'name') openSettings();
+  }));
+  ['optReception', 'optMeeting', 'optLeads'].forEach(id => {
+    const el = $('#' + id); if (!el) return;
+    el.addEventListener('change', () => {
+      if (id === 'optReception') state.settings.showReception = el.checked;
+      if (id === 'optMeeting') state.settings.showMeeting = el.checked;
+      if (id === 'optLeads') state.settings.showLeads = el.checked;
+      save(); renderAll();
+    });
+  });
+  const st = $('#storageState');
+  if (st) st.textContent = storageOK ? 'التخزين شغال.' : 'تحذير: المتصفح رافض التخزين المحلي، فالتغييرات مش هتتحفظ.';
+}
+
+/* =========================================================
+   3D office (Three.js from CDN, loaded on demand)
+   ========================================================= */
+const three = { T: null, ready: false, dirty: true, scene: null, camera: null, renderer: null, pickables: [], avatars: [], ring: null, boardTex: null, cam: { az: 0.13, polar: 0.7, radius: 22, target: { x: 0, y: 0.1, z: 0 } } };
+
+function threeFail(msg) {
+  $('#threeMsg').hidden = false;
+  if (msg) $('#threeMsgText').textContent = msg;
+}
+async function init3D() {
+  const wrap = $('#canvasWrap');
+  if (!wrap || three.ready) return;
+  let T;
+  try { T = await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'); }
+  catch (e) { threeFail('المتصفح مش قادر يحمّل مكتبة الرسم ثلاثي الأبعاد من الإنترنت. كل الشغل متاح في الخريطة والقائمة.'); return; }
+  three.T = T;
+  const scene = new T.Scene();
+  scene.background = null;
+  scene.fog = new T.Fog('#06120f', 30, 58);
+  const camera = new T.PerspectiveCamera(42, 1, 0.1, 200);
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  wrap.appendChild(renderer.domElement);
+  scene.add(new T.HemisphereLight(0xd6f5e8, 0x0a1a15, 1.15));
+  const dir = new T.DirectionalLight(0xffffff, 1.25); dir.position.set(9, 16, 8); scene.add(dir);
+  const dir2 = new T.DirectionalLight(0x9fe6c9, 0.35); dir2.position.set(-10, 8, -9); scene.add(dir2);
+
+  const ground = new T.Mesh(new T.PlaneGeometry(70, 70), new T.MeshStandardMaterial({ color: '#081814', roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
+
+  three.scene = scene; three.camera = camera; three.renderer = renderer;
+  three.ready = true;
+  three.dirty = true;
+  bind3DControls(wrap, renderer.domElement);
+  resize3D();
+  new ResizeObserver(resize3D).observe(wrap);
+  animate3D();
+}
+
+function resize3D() {
+  if (!three.ready) return;
+  const wrap = $('#canvasWrap'); if (!wrap) return;
+  const w = wrap.clientWidth || 1, h = wrap.clientHeight || 1;
+  three.camera.aspect = w / h; three.camera.updateProjectionMatrix();
+  three.renderer.setSize(w, h, false);
+}
+
+function mark3Dirty() { three.dirty = true; }
+
+function makeLabel(text, color) {
+  const T = three.T, c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(6,18,15,.82)'; roundRect(g, 4, 26, 504, 76, 22); g.fill();
+  g.strokeStyle = color; g.lineWidth = 3; roundRect(g, 4, 26, 504, 76, 22); g.stroke();
+  g.fillStyle = '#e9f6f0'; g.font = '600 46px "Noto Kufi Arabic", system-ui, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 256, 66, 470);
+  const tex = new T.CanvasTexture(c); tex.anisotropy = 4;
+  const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  sp.scale.set(3.1, 0.78, 1);
+  return sp;
+}
+function roundRect(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+
+function build3D() {
+  if (!three.ready) return;
+  const T = three.T, scene = three.scene;
+  // clear previous rooms
+  if (three.root) { scene.remove(three.root); three.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); }); }
+  three.root = new T.Group(); scene.add(three.root);
+  three.pickables = []; three.avatars = [];
+
+  const addDesk = (group, x, z) => {
+    const desk = new T.Mesh(new T.BoxGeometry(1.35, 0.58, 0.75), new T.MeshStandardMaterial({ color: '#123028', roughness: 0.85 }));
+    desk.position.set(x, 0.29, z); group.add(desk);
+    const top = new T.Mesh(new T.BoxGeometry(1.5, 0.08, 0.9), new T.MeshStandardMaterial({ color: '#1c4a3c', roughness: 0.6 }));
+    top.position.set(x, 0.62, z); group.add(top);
+    const mon = new T.Mesh(new T.BoxGeometry(0.5, 0.34, 0.05), new T.MeshStandardMaterial({ color: '#0d2a3a', emissive: '#2f6f8f', emissiveIntensity: 0.6 }));
+    mon.position.set(x, 0.82, z - 0.2); mon.rotation.x = -0.12; group.add(mon);
+  };
+  const addAvatar = (group, p, x, z, color) => {
+    const av = new T.Group(); av.position.set(x, 0.05, z);
+    const bodyMat = new T.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.1 });
+    const body = new T.Mesh(new T.CylinderGeometry(0.21, 0.28, 0.72, 18), bodyMat); body.position.y = 0.48; av.add(body);
+    const head = new T.Mesh(new T.SphereGeometry(0.185, 18, 14), new T.MeshStandardMaterial({ color: '#e8d5c2', roughness: 0.7 })); head.position.y = 0.99; av.add(head);
+    const dotCol = p.availability === 'available' ? '#34d399' : p.availability === 'busy' ? '#f0b354' : '#7c8f88';
+    const dot = new T.Mesh(new T.SphereGeometry(0.055, 10, 8), new T.MeshStandardMaterial({ color: dotCol, emissive: dotCol, emissiveIntensity: 1.4 }));
+    dot.position.set(0.18, 1.2, 0.06); av.add(dot);
+    const shortName = p.name.length > 16 ? p.name.slice(0, 15) + '…' : p.name;
+    const tag = makeLabel(shortName, color); tag.scale.set(Math.min(1.9, 0.1 * shortName.length + 0.6), 0.34, 1); tag.position.set(0, 1.42, 0);
+    tag.material.opacity = 0.95; tag.material.depthTest = false; tag.renderOrder = 5; av.add(tag);
+    av.userData = { personId: p.id, phase: Math.random() * 6.28 };
+    av.traverse(o => { o.userData.personId = p.id; });
+    group.add(av); three.avatars.push(av);
+    av.traverse(o => { if (o.isMesh) three.pickables.push(o); });
+  };
+
+  const rooms = roomList();
+  const n = rooms.length;
+  const cols = n > 9 ? 4 : (n > 4 ? 3 : 2);
+  const rows = Math.ceil(n / cols);
+  const W = 5.4, D = 4.3, GAP = 1.25;
+  const stepX = W + GAP, stepZ = D + GAP;
+
+  rooms.forEach((key, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const x = (c - (cols - 1) / 2) * stepX;
+    const z = (r - (rows - 1) / 2) * stepZ;
+    const color = roomColor(key);
+    const group = new T.Group(); group.position.set(x, 0, z); three.root.add(group);
+
+    const pad = new T.Mesh(new T.BoxGeometry(W, 0.14, D), new T.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0.05, transparent: true, opacity: 0.17 }));
+    pad.position.y = 0.07; pad.userData.roomKey = key; group.add(pad); three.pickables.push(pad);
+
+    const rimMat = new T.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.65, roughness: 0.5 });
+    const rims = [[W, 0.06, 0, -D / 2], [W, 0.06, 0, D / 2], [0.06, D, -W / 2, 0], [0.06, D, W / 2, 0]];
+    rims.forEach(([rw, rd, rx, rz]) => {
+      const bar = new T.Mesh(new T.BoxGeometry(rw, 0.07, rd), rimMat);
+      bar.position.set(rx, 0.15, rz); group.add(bar);
+    });
+
+    const wallMat = new T.MeshStandardMaterial({ color: '#0f2a23', roughness: 0.9 });
+    const wallB = new T.Mesh(new T.BoxGeometry(W, 0.62, 0.1), wallMat); wallB.position.set(0, 0.31, -D / 2); group.add(wallB);
+    const wallS = new T.Mesh(new T.BoxGeometry(0.1, 0.62, D), wallMat); wallS.position.set(-W / 2, 0.31, 0); group.add(wallS);
+
+    const label = makeLabel(roomTitle(key), color);
+    label.position.set(0, key === 'board' ? 2.55 : 2.0, 0.15); group.add(label);
+
+    if (key === 'board') {
+      const cv = document.createElement('canvas'); cv.width = 640; cv.height = 400;
+      const g = cv.getContext('2d');
+      g.fillStyle = '#0c211c'; g.fillRect(0, 0, 640, 400);
+      g.strokeStyle = '#34d399'; g.lineWidth = 6; g.strokeRect(8, 8, 624, 384);
+      g.fillStyle = '#e9f6f0'; g.font = '600 40px "Noto Kufi Arabic", sans-serif'; g.textAlign = 'center';
+      g.fillText('لوحة المهام', 320, 62);
+      STATUS_ORDER.forEach((st, i2) => {
+        const cnt = state.tasks.filter(t => t.status === st).length;
+        const cx = 80 + i2 * 155;
+        g.fillStyle = 'rgba(52,211,153,.14)'; g.fillRect(cx - 62, 100, 124, 210);
+        g.fillStyle = '#93aaa2'; g.font = '500 22px "Noto Kufi Arabic", sans-serif';
+        g.fillText(STATUS[st].split(' ')[0], cx, 132);
+        g.fillStyle = '#6ee7b7'; g.font = '700 64px "Noto Kufi Arabic", sans-serif';
+        g.fillText(String(cnt), cx, 210);
+      });
+      g.fillStyle = '#93aaa2'; g.font = '400 22px "Noto Kufi Arabic", sans-serif';
+      g.fillText('اضغط لعرض اللوحة', 320, 358);
+      const tex = new T.CanvasTexture(cv);
+      const board = new T.Mesh(new T.PlaneGeometry(3.2, 2.0), new T.MeshStandardMaterial({ map: tex, roughness: 0.7 }));
+      board.position.set(0, 1.12, 0); board.userData.roomKey = 'board'; group.add(board); three.pickables.push(board);
+      const stand = new T.Mesh(new T.BoxGeometry(0.12, 1.1, 0.12), wallMat); stand.position.set(-1.35, 0.55, 0); group.add(stand);
+      const stand2 = stand.clone(); stand2.position.x = 1.35; group.add(stand2);
+      return;
+    }
+
+    if (key === 'reception') {
+      const desk = new T.Mesh(new T.BoxGeometry(2.6, 0.72, 0.9), new T.MeshStandardMaterial({ color: '#123028', roughness: 0.8 }));
+      desk.position.set(0, 0.36, 0.4); group.add(desk);
+      const top = new T.Mesh(new T.BoxGeometry(2.8, 0.1, 1.05), new T.MeshStandardMaterial({ color: '#1c4a3c', roughness: 0.6 }));
+      top.position.set(0, 0.76, 0.4); group.add(top);
+      for (const px of [-1.6, 1.6]) {
+        const chair = new T.Mesh(new T.BoxGeometry(0.7, 0.5, 0.7), new T.MeshStandardMaterial({ color: '#17423a' }));
+        chair.position.set(px, 0.25, 1.1); group.add(chair);
+      }
+      const pot = new T.Mesh(new T.CylinderGeometry(0.24, 0.18, 0.4, 12), new T.MeshStandardMaterial({ color: '#20463a' }));
+      pot.position.set(-W / 2 + 0.6, 0.2, -D / 2 + 0.7); group.add(pot);
+      const leaf = new T.Mesh(new T.SphereGeometry(0.34, 12, 10), new T.MeshStandardMaterial({ color: '#2f8a63', roughness: 0.9 }));
+      leaf.position.set(-W / 2 + 0.6, 0.72, -D / 2 + 0.7); group.add(leaf);
+      const rec = state.people.filter(p => inDept(p, 'reception'));
+      rec.forEach((p, idx) => addAvatar(group, p, (idx - (rec.length - 1) / 2) * 1.5, -0.35, roomColor('reception')));
+      return;
+    }
+    if (key === 'meeting') {
+      const table = new T.Mesh(new T.CylinderGeometry(1.35, 1.35, 0.12, 28), new T.MeshStandardMaterial({ color: '#16403a', roughness: 0.6 }));
+      table.position.y = 0.72; group.add(table);
+      const leg = new T.Mesh(new T.CylinderGeometry(0.16, 0.22, 0.7, 12), new T.MeshStandardMaterial({ color: '#123028' }));
+      leg.position.y = 0.35; group.add(leg);
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        const ch = new T.Mesh(new T.BoxGeometry(0.6, 0.5, 0.6), new T.MeshStandardMaterial({ color: '#1a4c40' }));
+        ch.position.set(Math.cos(a) * 1.85, 0.25, Math.sin(a) * 1.85); group.add(ch);
+      }
+      return;
+    }
+
+    // department room: desks + avatars
+    const ppl = state.people.filter(p => pDepts(p)[0] === key);
+    const positions = ppl.length <= 2
+      ? ppl.map((_, idx) => ({ x: (idx - (ppl.length - 1) / 2) * 1.9, z: 0.25 }))
+      : ppl.map((_, idx) => ({ x: ((idx % 3) - 1) * 1.75, z: (Math.floor(idx / 3) - 0.5) * 1.6 }));
+    ppl.forEach((p, idx) => {
+      const pos = positions[idx] || { x: 0, z: 0 };
+      addDesk(group, pos.x, pos.z);
+      addAvatar(group, p, pos.x, pos.z + 0.95, color);
+    });
+  });
+
+  // floor slab under the whole office
+  const slabW = cols * stepX + 0.6, slabD = rows * stepZ + 0.6;
+  const slab = new T.Mesh(new T.BoxGeometry(slabW, 0.1, slabD), new T.MeshStandardMaterial({ color: '#0c231d', roughness: 1 }));
+  slab.position.y = -0.06; three.root.add(slab);
+  const rim = new T.Mesh(new T.BoxGeometry(slabW + 0.14, 0.04, slabD + 0.14), new T.MeshStandardMaterial({ color: '#1b5c4a', emissive: '#1b5c4a', emissiveIntensity: 0.5 }));
+  rim.position.y = -0.1; three.root.add(rim);
+
+  // selection ring
+  const ring = new T.Mesh(new T.RingGeometry(0.32, 0.42, 32), new T.MeshBasicMaterial({ color: '#6ee7b7', transparent: true, opacity: 0.9, side: T.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.visible = false; three.root.add(ring); three.ring = ring;
+  three.dirty = false;
+}
+
+function bind3DControls(wrap, el) {
+  let dragging = false, moved = 0, last = null, pointers = new Map(), pinchStart = 0, pinchRadius = 0;
+  const cam = three.cam;
+  el.addEventListener('pointerdown', e => {
+    el.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    dragging = true; moved = 0; last = { x: e.clientX, y: e.clientY };
+    if (pointers.size === 2) { const [a, b] = Array.from(pointers.values()); pinchStart = Math.hypot(a.x - b.x, a.y - b.y); pinchRadius = cam.radius; }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = Array.from(pointers.values());
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchStart > 0) cam.radius = Math.min(42, Math.max(12, pinchRadius * (pinchStart / dist)));
+      return;
+    }
+    if (!dragging || !last) return;
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    moved += Math.abs(dx) + Math.abs(dy);
+    cam.az -= dx * 0.006; cam.polar = Math.min(1.35, Math.max(0.42, cam.polar - dy * 0.004));
+    last = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointerup', e => {
+    pointers.delete(e.pointerId);
+    const wasDrag = moved > 8;
+    dragging = false; last = null; pinchStart = 0;
+    if (!wasDrag) pick3D(e.clientX, e.clientY);
+  });
+  el.addEventListener('pointercancel', () => { pointers.clear(); dragging = false; pinchStart = 0; });
+  el.addEventListener('wheel', e => { e.preventDefault(); cam.radius = Math.min(42, Math.max(12, cam.radius + e.deltaY * 0.02)); }, { passive: false });
+}
+
+function pick3D(cx, cy) {
+  if (!three.ready) return;
+  const el = three.renderer.domElement, r = el.getBoundingClientRect();
+  const ndc = new three.T.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  const ray = new three.T.Raycaster(); ray.setFromCamera(ndc, three.camera);
+  const hits = ray.intersectObjects(three.pickables, false);
+  if (!hits.length) return;
+  const o = hits[0].object;
+  if (o.userData.personId) openPerson(o.userData.personId);
+  else if (o.userData.roomKey) openRoom(o.userData.roomKey);
+}
+
+function animate3D() {
+  requestAnimationFrame(animate3D);
+  if (!three.ready) return;
+  if (three.dirty) build3D();
+  const t = performance.now() / 1000;
+  const cam = three.cam;
+  const x = Math.sin(cam.az) * Math.sin(cam.polar) * cam.radius;
+  const z = Math.cos(cam.az) * Math.sin(cam.polar) * cam.radius;
+  const y = Math.cos(cam.polar) * cam.radius;
+  three.camera.position.set(cam.target.x + x, Math.max(2.5, y), cam.target.z + z);
+  three.camera.lookAt(cam.target.x, 0.6, cam.target.z);
+  three.avatars.forEach(a => { a.position.y = 0.05 + Math.sin(t * 1.6 + a.userData.phase) * 0.03; });
+  if (three.ring) {
+    const sel = ui.drawer && ui.drawer.kind === 'person' ? three.avatars.find(a => a.userData.personId === ui.drawer.id) : null;
+    if (sel) { three.ring.visible = true; three.ring.position.set(sel.parent.position.x + sel.position.x, 0.17, sel.parent.position.z + sel.position.z); three.ring.material.opacity = 0.5 + Math.sin(t * 3) * 0.3; }
+    else three.ring.visible = false;
+  }
+  three.renderer.render(three.scene, three.camera);
+}
+
+/* =========================================================
+   Actions
+   ========================================================= */
+let pendingConfirm = null;
+function askConfirm(title, text, okLabel, fn) {
+  pendingConfirm = fn;
+  openModal(`<div class="modal-head"><h3 style="font-size:16px">${esc(title)}</h3><span class="spacer"></span>
+      <button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <div class="modal-body"><p class="small" style="margin:0">${esc(text)}</p></div>
+    <div class="modal-foot"><button class="btn danger" id="confirmOk">${esc(okLabel)}</button>
+      <span class="spacer"></span><button class="btn ghost" data-act="close-modal">إلغاء</button></div>`);
+  $('#confirmOk').addEventListener('click', () => { const fn = pendingConfirm; pendingConfirm = null; closeModal(); if (fn) fn(); });
+}
+
+function deleteDemo() {
+  state.tasks = state.tasks.filter(t => !t.demo);
+  state.leads = state.leads.filter(l => !l.demo);
+  state.people = state.people.filter(p => !p.demo || p.type === 'me');
+  if (!state.people.length) state.people.push({ id: 'p-me', name: 'محمد', title: 'المالك', deptIds: [state.departments[0].id], deptId: state.departments[0].id, responsibilities: [], availability: 'available', type: 'me', demo: false, note: '', updatedAt: nowISO() });
+  state.departments = state.departments.filter(d => !d.demo || state.people.some(p => pDepts(p).includes(d.id)));
+  if (!state.departments.length) state.departments.push({ id: uid('d'), name: 'إدارة', color: PALETTE[0], demo: false });
+  save(); renderAll(); showToast('اتمسحت البيانات التجريبية');
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'fayoum-office-backup.json'; document.body.appendChild(a); a.click(); a.remove();
+  showToast('اتنزّلت نسخة من البيانات');
+}
+function importJSON() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json';
+  inp.onchange = () => {
+    const file = inp.files[0]; if (!file) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const data = JSON.parse(rd.result);
+        if (!data || data.v !== 1 || !Array.isArray(data.departments)) throw new Error('bad');
+        state = data; save(); renderAll(); closeModal(); showToast('اتستوردت البيانات');
+      } catch (e) { showToast('الملف مش نسخة صالحة', true); }
+    };
+    rd.readAsText(file);
+  };
+  inp.click();
+}
+function deleteDept(id) {
+  const ppl = state.people.filter(p => inDept(p, id));
+  const rest = state.departments.filter(d => d.id !== id);
+  if (!rest.length) { showToast('لازم يفضل قسم واحد على الأقل', true); return; }
+  ppl.forEach(p => {
+    p.deptIds = pDepts(p).filter(x => x !== id);
+    if (!p.deptIds.length) p.deptIds = [rest[0].id];
+    p.deptId = p.deptIds[0];
+  });
+  state.departments = rest;
+  state.settings.roomOrder = state.settings.roomOrder.filter(k => k !== id);
+  save(); renderAll(); showToast('اتمسح القسم');
+}
+function deletePerson(id) {
+  const p = personById(id); if (!p) return;
+  const others = state.people.filter(x => x.id !== id);
+  if (!others.length) { showToast('لازم يفضل عضو واحد على الأقل', true); return; }
+  state.tasks.filter(t => t.ownerId === id).forEach(t => {
+    t.ownerId = others[0].id;
+    t.history = t.history || [];
+    t.history.push({ at: nowISO(), by: curUserName(), to: others[0].name, note: 'إعادة إسناد بعد حذف المسؤول السابق', status: t.status });
+  });
+  state.people = others;
+  if (state.role.personId === id) state.role.personId = others[0].id;
+  save(); renderAll(); showToast('اتمسح العضو واتنقلت مهامه');
+}
+
+function setView(v) {
+  ui.view = v;
+  $('#view3d').hidden = v !== '3d';
+  $('#viewMap').hidden = v !== 'map';
+  $('#viewList').hidden = v !== 'list';
+  $$('.view-btn').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  $$('#mobileNav button[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  if (v === '3d') { if (!three.ready) init3D(); else { resize3D(); mark3Dirty(); } }
+  try { localStorage.setItem('vo-view', v); } catch (e) {}
+}
+
+function showOnboarding() {
+  openModal(`<div class="modal-head"><h3 style="font-size:16px">المقر الافتراضي — الفيوم ستور</h3><span class="spacer"></span>
+      <button class="x" data-act="close-modal" aria-label="إغلاق">×</button></div>
+    <div class="modal-body">
+      <p class="small">ده مقر شركتك على الشاشة: الأقسام، الفريق، والمهام. كل حاجة قابلة للتعديل، والبيانات التجريبية بتتمسح بضغطة.</p>
+      <div class="kv"><span>1. اضغط على أي شخص</span><span>تفتح بطاقته: مسؤولياته ومهامه وآخر تحديث</span></div>
+      <div class="kv"><span>2. اضغط على أي قسم</span><span>تشوف شغله ومهامه وتضيف مهمة جديدة</span></div>
+      <div class="kv"><span>3. لوحة اليوم</span><span>المتأخر، المطلوب النهارده، والمستني قرارك</span></div>
+      <div class="kv"><span>4. سجل المحلات</span><span>مسار تسجيل محلات الفيوم: تم التواصل ← زيارة ← اتفاق ← شغال</span></div>
+      <p class="tiny muted" style="margin-top:10px">الشغل بيتحفظ في المتصفح على نفس الجهاز، والتطبيق مش مربوط بأي خدمة خارجية.</p>
+    </div>
+    <div class="modal-foot"><button class="btn accent" id="startBtn">يلا نبدأ</button></div>`);
+  $('#startBtn').addEventListener('click', () => { state.settings.onboarded = true; save(); closeModal(); });
+}
+
+/* ---------- event wiring ---------- */
+document.addEventListener('click', e => {
+  const viewBtn = e.target.closest('[data-view]');
+  if (viewBtn) { setView(viewBtn.dataset.view); return; }
+  const roleBtn = e.target.closest('#roleSeg [data-role]');
+  if (roleBtn) {
+    state.role.mode = roleBtn.dataset.role;
+    if (state.role.mode === 'team' && !state.role.personId) state.role.personId = (state.people[0] || {}).id;
+    if (state.role.mode === 'client' && !state.role.project) state.role.project = projects()[0] || '';
+    save(); renderAll(); return;
+  }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  if (act === 'modal-bg') { if (e.target === el) closeModal(); return; }
+  if (act === 'close-modal') { closeModal(); return; }
+  if (act === 'close-drawer') { closeDrawer(); return; }
+  if (act === 'person') { openPerson(id); return; }
+  if (act === 'room') { openRoom(el.dataset.key); return; }
+  if (act === 'task') { openTask(id); return; }
+  if (act === 'board') { openBoard(); return; }
+  if (act === 'today') { openToday(); return; }
+  if (act === 'new-task') { openTask(null, { owner: el.dataset.owner || undefined, dept: el.dataset.dept || undefined }); return; }
+  if (act === 'move') { setStatus(id, el.dataset.to); if (ui.modal && ui.modal.kind === 'board') openBoard(); return; }
+  if (act === 'del-task') {
+    const t = taskById(id); if (!t) return;
+    askConfirm('حذف المهمة', 'هتتمسح: ' + t.title, 'احذف', () => { state.tasks = state.tasks.filter(x => x.id !== id); save(); renderAll(); showToast('اتمسحت المهمة'); });
+    return;
+  }
+  if (act === 'set-avail') {
+    const p = personById(id); if (!p || !canEdit()) return;
+    p.availability = el.dataset.v; p.updatedAt = nowISO(); p.note = 'حالة التوفر اتغيرت يدويًا'; save(); renderAll(); return;
+  }
+  if (act === 'edit-person') { openPersonForm(id); return; }
+  if (act === 'new-person') { openPersonForm(null); return; }
+  if (act === 'del-person') {
+    const p = personById(id); if (!p) return;
+    askConfirm('حذف عضو', 'هتتمسح بطاقة ' + p.name + '، ومهامه هتتنقل لأول عضو تاني.', 'احذف العضو', () => { deletePerson(id); openSettings(); });
+    return;
+  }
+  if (act === 'del-lead') {
+    askConfirm('حذف محل من المسار', 'هيتشال من سجل المحلات.', 'احذف', () => { state.leads = state.leads.filter(l => l.id !== id); save(); openLeads(); renderAll(); });
+    return;
+  }
+  if (act === 'dept-up' || act === 'dept-down') {
+    const i = state.departments.findIndex(d => d.id === id); if (i < 0) return;
+    const j = act === 'dept-up' ? i - 1 : i + 1;
+    if (j < 0 || j >= state.departments.length) return;
+    const arr = state.departments; [arr[i], arr[j]] = [arr[j], arr[i]];
+    const order = state.settings.roomOrder; const a = order.indexOf(arr[j].id), b = order.indexOf(arr[i].id);
+    if (a >= 0 && b >= 0) { order[a] = arr[i].id; order[b] = arr[j].id; }
+    save(); openSettings(); renderAll(); return;
+  }
+  if (act === 'del-dept') {
+    const d = deptById(id); if (!d) return;
+    askConfirm('حذف قسم', 'هيتشال قسم "' + d.name + '". الناس اللي فيه هيتنقلوا لقسم تاني.', 'احذف القسم', () => { deleteDept(id); openSettings(); });
+    return;
+  }
+  if (act === 'export') { exportJSON(); return; }
+  if (act === 'import') { importJSON(); return; }
+  if (act === 'del-demo') {
+    askConfirm('حذف البيانات التجريبية', 'هتتشال الشخصيات والمهام والمحلات المعلّمة كتجريبية. اللي أنت ضفته بنفسك هيفضل.', 'احذف التجريبي', () => { deleteDemo(); openSettings(); });
+    return;
+  }
+  if (act === 'reset-all') {
+    askConfirm('مسح كل البيانات', 'كل حاجة هترجع للبيانات الأولية، وكل تعديل عملته هيتمسح.', 'امسح كل حاجة', () => {
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      state = seedState(); save(); renderAll(); closeModal(); showToast('بدأنا من جديد');
+    });
+    return;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if ($('#modalRoot').innerHTML) closeModal(); else closeDrawer(); }
+  if (e.key === 'Enter' && e.target.matches('[data-act="person"]')) e.target.click();
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'rolePick') {
+    if (state.role.mode === 'team') state.role.personId = e.target.value;
+    if (state.role.mode === 'client') state.role.project = e.target.value;
+    save(); renderAll();
+  }
+});
+$('#btnToday').addEventListener('click', openToday);
+$('#mToday').addEventListener('click', openToday);
+$('#btnBoard').addEventListener('click', openBoard);
+$('#btnLeads').addEventListener('click', openLeads);
+$('#btnSettings').addEventListener('click', openSettings);
+$('#mSettings').addEventListener('click', openSettings);
+
+/* ---------- init ---------- */
+(function init() {
+  let v = '3d';
+  try { v = localStorage.getItem('vo-view') || (window.innerWidth <= 860 ? 'map' : '3d'); } catch (e) { v = window.innerWidth <= 860 ? 'map' : '3d'; }
+  renderAll();
+  setView(v);
+  if (!state.settings.onboarded) showOnboarding();
+})();
+</script>
+</body>
+</html>
