@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melbourne City Limos | Premium transport services</title>
+<meta name="description" content="Private chauffeur hire across Melbourne and regional Victoria. Airport transfers, corporate travel, events and hourly hire. Fixed fares, 24 hour service.">
+<meta name="theme-color" content="#171a24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a12ad4'/%3E%3Cstop offset='1' stop-color='%233d7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M8 23V9l8 7 8-7v14' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#12141c;--bg2:#171a24;--surface:#1f2432;--surface-2:#262c3d;--surface-3:#2d3448;
+  --line:#3a4257;--line-soft:#2b3145;--ink:#fff;--ink-soft:#eff2f9;
+  --muted:#aab0c4;--muted-2:#8b93aa;
+  --brand-1:#a12ad4;--brand-mid:#7433dd;--brand-2:#3d7cff;--brand-light:#b9a2ff;
+  --grad:linear-gradient(180deg,#a12ad4 0%,#7c33e0 32%,#4d55f5 66%,#3d7cff 100%);
+  --grad-btn:linear-gradient(100deg,#a12ad4 0%,#7433dd 46%,#3d7cff 100%);
+  --shadow:0 1px 0 rgba(255,255,255,.04),0 18px 40px rgba(0,0,0,.45);
+  --radius:18px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;color:var(--brand-light);margin:0 0 10px}
+.lede{color:var(--muted);font-size:15.5px;line-height:1.65;max-width:62ch}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(16,18,26,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.hdr .top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand img{height:42px;width:auto;display:block;flex:none}
+.brand .name{font-size:15px;line-height:1.1;letter-spacing:.1px;font-weight:800;white-space:nowrap}
+.brand .name small{display:block;font-size:8px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;color:#9aa2b8;margin-top:4px}
+.hdr .book{margin-left:auto;flex:none;text-decoration:none;background:var(--grad-btn);color:#fff;border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 22px rgba(90,80,240,.28);white-space:nowrap}
+.hdr .book:active{transform:translateY(1px)}
+nav.bar{order:3;flex:1 0 100%;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.05);padding:0}
+nav.bar::-webkit-scrollbar{display:none}
+nav.bar a{position:relative;flex:none;text-decoration:none;color:var(--muted-2);font-size:12.5px;font-weight:700;letter-spacing:.4px;padding:11px 11px 10px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.bar a:first-child{padding-left:0}
+nav.bar a[aria-current=true]{color:#fff;border-bottom-color:#7433dd}
+nav.bar a:hover{color:#fff}
+@media(min-width:820px){
+  .hdr .top{padding:16px 0}
+  .brand img{height:48px}
+  .brand .name{font-size:17px}
+  .brand .name small{font-size:8.5px;letter-spacing:2.1px}
+  nav.bar{order:2;flex:1 1 auto;justify-content:flex-end;gap:24px;border-top:0;padding:0;overflow:visible}
+  .hdr .book{order:3}
+  nav.bar a{font-size:13px;padding:6px 0;letter-spacing:.2px}
+  nav.bar a:first-child{padding-left:0}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:12px;padding:14px 22px;font-size:14.5px;font-weight:800;letter-spacing:.2px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--grad-btn);color:#fff;box-shadow:0 10px 28px rgba(90,80,240,.3)}
+.btn.gho{background:transparent;color:#fff;border-color:rgba(255,255,255,.24)}
+.btn:active{transform:translateY(1px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line-soft)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 90% at 8% -10%,rgba(161,42,212,.42) 0%,rgba(161,42,212,0) 60%),
+  radial-gradient(130% 100% at 96% -6%,rgba(61,124,255,.34) 0%,rgba(61,124,255,0) 62%),
+  linear-gradient(180deg,#1b2030 0%,#14161f 60%,#12141c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--grad-btn);opacity:.85;z-index:-1}
+.hero .wrap{padding:40px 20px 0}
+.hero h1{font-size:clamp(33px,8.4vw,54px);letter-spacing:-1.2px;margin:0 0 14px;max-width:16ch}
+.hero .lede{color:#d3d8e6;font-size:15.5px;max-width:46ch}
+.hero .btns{margin:24px 0 0}
+.assure{display:grid;grid-template-columns:1fr;gap:0;margin:32px 0 0;border-top:1px solid rgba(255,255,255,.1)}
+.assure div{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.assure strong{display:block;font-size:13.5px;letter-spacing:.2px;margin-bottom:3px}
+.assure span{color:var(--muted-2);font-size:12.5px;line-height:1.5;display:block}
+@media(min-width:820px){
+  .hero .wrap{padding:72px 20px 0}
+  .hero h1{margin-bottom:18px}
+  .hero .lede{font-size:17px}
+  .assure{grid-template-columns:repeat(3,1fr);margin-top:48px}
+  .assure div{padding:20px 26px;border-bottom:0;border-right:1px solid rgba(255,255,255,.07)}
+  .assure div:first-child{padding-left:0}
+  .assure div:last-child{border-right:0}
+}
+
+/* ---------- sections ---------- */
+.sec{padding:44px 0}
+.sec.alt{background:linear-gradient(180deg,#14161f,#12141c);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-size:clamp(24px,5.2vw,34px);letter-spacing:-.8px;max-width:22ch}
+.sec-head .lede{margin-top:10px}
+.more{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--brand-light);font-size:13px;font-weight:800;letter-spacing:.3px;margin-top:18px}
+.more:after{content:"→";font-size:15px;line-height:1}
+@media(min-width:820px){.sec{padding:70px 0}.sec-head{margin-bottom:30px}}
+
+/* ---------- grids / cards ---------- */
+.grid{display:grid;gap:13px;grid-template-columns:1fr}
+.card{background:linear-gradient(180deg,var(--surface),#1b202c);border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px;box-shadow:0 1px 0 rgba(255,255,255,.03)}
+.card h3{font-size:17px;letter-spacing:-.2px;margin:12px 0 6px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.6}
+.ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(185,162,255,.10);border:1px solid rgba(185,162,255,.22);color:var(--brand-light);flex:none}
+.ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tick{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+.tick li{position:relative;padding-left:20px;color:#d3d8e6;font-size:13px;line-height:1.5}
+.tick li:before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--grad-btn)}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr;gap:18px}.grid{gap:18px}}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:1fr}
+.step{position:relative;padding:20px 20px 20px 20px;border:1px solid var(--line-soft);border-radius:var(--radius);background:rgba(31,36,50,.55)}
+.step .n{font-size:11px;font-weight:800;letter-spacing:2.4px;color:var(--brand-light)}
+.step h3{font-size:16px;margin:8px 0 5px}
+.step p{color:var(--muted);font-size:13.5px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:18px}}
+
+/* ---------- vehicles ---------- */
+.veh{position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);background:linear-gradient(180deg,#222839,#1b202c);padding:20px;overflow:hidden}
+.veh:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+.veh .kind{font-size:9.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--brand-light)}
+.veh h3{font-size:20px;margin:7px 0 2px;letter-spacing:-.3px}
+.veh .from{color:#d3d8e6;font-size:13px;margin-bottom:14px}
+.veh .from b{color:#fff;font-size:15px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:12px 0;margin:0 0 13px}
+.specs div span{display:block;font-size:9.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted-2);margin-bottom:3px}
+.specs div b{font-size:15px;font-weight:800}
+.veh .rate{color:var(--muted-2);font-size:12px;line-height:1.5}
+.veh .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.3px;border-bottom:1px solid rgba(185,162,255,.5);padding-bottom:2px}
+.veh .go:after{content:"→"}
+
+/* ---------- rate table ---------- */
+.rates{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:rgba(31,36,50,.5)}
+.rates .r{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-soft);font-size:13px;align-items:center}
+.rates .r:last-child{border-bottom:0}
+.rates .r.h{background:rgba(255,255,255,.04);font-size:9.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-2)}
+.rates .r b{font-size:14px}
+.rates .r .nm{font-weight:800;font-size:13.5px}
+@media(max-width:520px){.rates .r{grid-template-columns:1.3fr .9fr .9fr;font-size:12px;padding:12px}.rates .r .hide-s{display:none}}
+
+/* ---------- accounts panel ---------- */
+.panel{position:relative;border:1px solid rgba(185,162,255,.24);border-radius:22px;padding:26px 20px;background:
+  radial-gradient(120% 120% at 0% 0%,rgba(161,42,212,.20) 0%,rgba(161,42,212,0) 55%),
+  radial-gradient(120% 120% at 100% 100%,rgba(61,124,255,.18) 0%,rgba(61,124,255,0) 55%),
+  linear-gradient(180deg,#1d2231,#171a24);overflow:hidden}
+.panel h2{font-size:clamp(22px,4.8vw,30px);letter-spacing:-.7px;max-width:24ch}
+.panel .lede{margin-top:10px}
+@media(min-width:820px){.panel{padding:40px 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}}
+
+/* ---------- cta band ---------- */
+.band{text-align:center;padding:44px 20px;border-top:1px solid var(--line-soft)}
+.band h2{font-size:clamp(23px,5vw,32px);letter-spacing:-.7px}
+.band p{color:var(--muted);margin:10px auto 22px;max-width:44ch;font-size:14.5px}
+.band .btns{justify-content:center}
+@media(min-width:820px){.band{padding:64px 20px}}
+
+/* ---------- page head (inner pages) ---------- */
+.phead{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line-soft)}
+.phead:before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(100% 120% at 6% -20%,rgba(161,42,212,.32) 0%,rgba(161,42,212,0) 62%),
+  radial-gradient(110% 130% at 98% -10%,rgba(61,124,255,.26) 0%,rgba(61,124,255,0) 62%),
+  linear-gradient(180deg,#1b2030,#14161f)}
+.phead .wrap{padding:38px 20px 34px}
+.phead h1{font-size:clamp(30px,7.4vw,46px);letter-spacing:-1.1px;margin-bottom:12px}
+@media(min-width:820px){.phead .wrap{padding:62px 20px 54px}}
+
+/* ---------- contact ---------- */
+.ccard{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;background:rgba(31,36,50,.5)}
+.ccard .lbl{font-size:9.5px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;color:var(--muted-2);margin-bottom:5px}
+.ccard a.v,.ccard .v{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.2px;text-decoration:none;word-break:break-word}
+.ccard .sub{color:var(--muted-2);font-size:12.5px;margin-top:4px}
+form{margin-top:6px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2);margin-bottom:7px}
+.field input,.field textarea{width:100%;font-family:inherit;font-size:15px;color:#fff;background:#262c3d;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:#8a63ff;box-shadow:0 0 0 3px rgba(138,99,255,.16)}
+.note{color:var(--muted-2);font-size:12px;line-height:1.6;margin-top:12px}
+.sent{display:none;border:1px solid rgba(61,220,154,.4);background:rgba(61,220,154,.08);border-radius:14px;padding:16px;margin-top:14px}
+.sent b{display:block;font-size:14.5px;margin-bottom:4px}
+.sent span{color:#c9d4e6;font-size:13px;line-height:1.55}
+.sent.on{display:block}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-soft);background:#0f1118;padding:34px 0 26px;color:var(--muted)}
+.fgrid{display:grid;gap:26px;grid-template-columns:1fr}
+.fbrand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-bottom:12px}
+.fbrand img{height:38px;width:auto}
+.fbrand .name{font-size:14px;font-weight:800;line-height:1.1}
+.fbrand .name small{display:block;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:#9aa2b8;margin-top:4px;font-weight:800}
+.fcol h4{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted-2);margin:0 0 12px}
+.fcol a,.fcol span{display:block;text-decoration:none;color:#d3d8e6;font-size:13px;line-height:1.9}
+.fcol a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.07);margin-top:26px;padding-top:16px;font-size:11px;color:#7d8598;line-height:1.7}
+@media(min-width:820px){.fgrid{grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:34px}}
+
+/* ---------- view switching ---------- */
+.view{display:none}
+.view.on{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <div class="top">
+    <a class="brand" href="#/" data-nav="/">
+      <img src="data:image/png;base64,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" alt="Melbourne City Limos">
+      <span class="name">Melbourne City Limos<small>Premium transport services</small></span>
+    </a>
+    <nav class="bar">
+      <a href="#/" data-nav="/">Home</a>
+      <a href="#/services" data-nav="/services">Services</a>
+      <a href="#/fleet" data-nav="/fleet">Fleet</a>
+      <a href="#/about" data-nav="/about">About</a>
+      <a href="#/contact" data-nav="/contact">Contact</a>
+    </nav>
+    <a class="book" href="melbourne-booking-demo.html">Book now</a>
+  </div>
+</div></header>
+<main><div class="view on" id="v-home" data-path="/" data-title="Melbourne City Limos | Premium transport services">
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Melbourne &middot; available 24 hours</p>
+  <h1>Your journey, our priority</h1>
+  <p class="lede">Private chauffeur hire for airport transfers, corporate travel and special occasions across Melbourne and regional Victoria. Fixed fares, professional chauffeurs, and a car waiting when you land.</p>
+  <div class="btns">
+    <a class="btn pri" href="melbourne-booking-demo.html">Book a ride</a>
+    <a class="btn gho" href="#/fleet" data-nav="/fleet">View the fleet</a>
+  </div>
+  <div class="assure">
+    <div><strong>Fixed fares</strong><span>Your price is shown before you confirm, worked out from the rate card.</span></div>
+    <div><strong>24 hour service</strong><span>Bookings and dispatch every day of the year, early flights included.</span></div>
+    <div><strong>Hotel and company accounts</strong><span>Book for guests and staff, invoice once a month.</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">What we do</p>
+    <h2>Chauffeured travel, arranged around you</h2>
+  </div>
+  <div class="grid g2">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 13.5l19-7.5-4.5 9.5-3.2-3.1-2.6 4.4-1-4.6-4.2-.7z"/></svg></span>
+      <h3>Airport transfers</h3>
+      <p>Meet and greet at arrivals, luggage handled, and a fixed fare into the city or out to the terminals.</p>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2.2"/><path d="M9 7.5V6a1.6 1.6 0 011.6-1.6h2.8A1.6 1.6 0 0115 6v1.5M3 12.5h18"/></svg></span>
+      <h3>Corporate travel</h3>
+      <p>A car for meetings, client visits and staff movements, with company accounts invoiced monthly.</p>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
+      <h3>Events and occasions</h3>
+      <p>Weddings, functions and nights out, with the car and chauffeur held for as long as you need.</p>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg></span>
+      <h3>Hourly chauffeur hire</h3>
+      <p>A car on standby by the hour, for a day of stops that keeps changing.</p>
+    </div>
+  </div>
+  <a class="more" href="#/services" data-nav="/services">All services</a>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">The fleet</p>
+    <h2>Three cars, one standard</h2>
+    <p class="lede">Clean, quiet and driven by a chauffeur in a suit. Every vehicle shows its fare before you book it.</p>
+  </div>
+  <div class="grid g3">
+    <div class="veh"><div class="kind">Sedan</div><h3>Luxury Sedan</h3><div class="from">Fares from <b>$80</b></div><div class="specs"><div><span>Passengers</span><b>4</b></div><div><span>Hand bags</span><b>2</b></div><div><span>Suit cases</span><b>2</b></div></div><p class="rate">Rate card: $80 base, first 15 km included, then $2.60 a km</p><a class="go" href="melbourne-booking-demo.html">Book this car</a></div>
+    <div class="veh"><div class="kind">SUV</div><h3>Luxury SUV</h3><div class="from">Fares from <b>$95</b></div><div class="specs"><div><span>Passengers</span><b>4</b></div><div><span>Hand bags</span><b>2</b></div><div><span>Suit cases</span><b>3</b></div></div><p class="rate">Rate card: $95 base, first 15 km included, then $3.00 a km</p><a class="go" href="melbourne-booking-demo.html">Book this car</a></div>
+    <div class="veh"><div class="kind">Van</div><h3>Luxury Van</h3><div class="from">Fares from <b>$110</b></div><div class="specs"><div><span>Passengers</span><b>6</b></div><div><span>Hand bags</span><b>8</b></div><div><span>Suit cases</span><b>8</b></div></div><p class="rate">Rate card: $110 base, first 15 km included, then $3.40 a km</p><a class="go" href="melbourne-booking-demo.html">Book this car</a></div>
+  </div>
+  <a class="more" href="#/fleet" data-nav="/fleet">Fleet and fares</a>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Booking</p>
+    <h2>Three steps, a couple of minutes</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Choose your trip</h3><p>Enter your pickup and drop off, or the airport you are flying into.</p></div>
+    <div class="step"><div class="n">02</div><h3>Pick your car</h3><p>Sedan, SUV or van, each with its fare for that trip in front of you.</p></div>
+    <div class="step"><div class="n">03</div><h3>Confirm</h3><p>Pay by card, or book to a hotel or company account and keep the reference.</p></div>
+  </div>
+  <div class="btns" style="margin-top:24px"><a class="btn pri" href="melbourne-booking-demo.html">Start a booking</a></div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="panel">
+    <div>
+      <p class="eyebrow">For hotels and companies</p>
+      <h2>Book for guests and staff, invoice monthly</h2>
+      <p class="lede">Hotels and companies hold an account with us. Sign in once, book under the account, and every trip is invoiced to the business instead of paid at the kerb.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn pri" href="melbourne-booking-demo.html">Open an account booking</a></div>
+    </div>
+    <ul class="tick">
+      <li>One invoice at the end of the month</li>
+      <li>Bookings taken by the concierge or travel desk</li>
+      <li>A reference on every trip, for your records</li>
+      <li>Guest and staff trips on the same account</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Ready when you are</h2>
+  <p>Tell us where you are going and we will take care of the rest.</p>
+  <div class="btns"><a class="btn pri" href="melbourne-booking-demo.html">Book a ride</a><a class="btn gho" href="#/contact" data-nav="/contact">Talk to us</a></div>
+</div></section>
+</div>
+<div class="view" id="v-services" data-path="/services" data-title="Services | Melbourne City Limos">
+<section class="phead"><div class="wrap">
+  <p class="eyebrow">Services</p>
+  <h1>Chauffeured travel across Melbourne</h1>
+  <p class="lede">A single airport run, a car on call all day, or a fleet for a company that moves people every week. Every trip is booked ahead and priced before it starts.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="grid g2">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 13.5l19-7.5-4.5 9.5-3.2-3.1-2.6 4.4-1-4.6-4.2-.7z"/></svg></span>
+      <h3>Airport transfers</h3>
+      <p>Melbourne Airport, Avalon and Essendon. Your chauffeur meets you at arrivals with your name, helps with the luggage and takes you to the door. One fixed fare, quoted before you ride.</p>
+      <ul class="tick"><li>Meet and greet at arrivals</li><li>Luggage handled, kerbside to door</li><li>Fixed fare into the city or out to the terminals</li></ul>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2.2"/><path d="M9 7.5V6a1.6 1.6 0 011.6-1.6h2.8A1.6 1.6 0 0115 6v1.5M3 12.5h18"/></svg></span>
+      <h3>Corporate travel</h3>
+      <p>A regular car for meetings, client visits and staff movements. Book trip by trip, or hold a car for the day and let the schedule move.</p>
+      <ul class="tick"><li>Company accounts with monthly invoicing</li><li>Bookings taken by the travel desk or assistant</li><li>A reference on every trip</li></ul>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg></span>
+      <h3>Events and occasions</h3>
+      <p>Weddings, galas and milestone birthdays. The car stays with you for the day or the evening, and the chauffeur waits rather than clocks off.</p>
+      <ul class="tick"><li>Multiple stops on one booking</li><li>Car held for the whole occasion</li><li>Return trip arranged at the same time</li></ul>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg></span>
+      <h3>Hourly chauffeur hire</h3>
+      <p>A car and chauffeur at your disposal by the hour, for a day of meetings, viewings or stops that keep changing.</p>
+      <ul class="tick"><li>The hourly rate is agreed before the day</li><li>Stops added as they come up</li><li>The same car and chauffeur throughout</li></ul>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20.5V6.4L12 3l8 3.4v14.1"/><path d="M4 20.5h16M9.5 20.5v-5.2h5v5.2M8.6 9.4h.01M12 9.4h.01M15.4 9.4h.01M8.6 12.4h.01M12 12.4h.01M15.4 12.4h.01"/></svg></span>
+      <h3>Hotel and concierge</h3>
+      <p>Concierge desks book for guests in a few taps, and the fare goes to the hotel account instead of the guest's card.</p>
+      <ul class="tick"><li>Guest bookings under the hotel account</li><li>Arrival and departure trips</li><li>One invoice at the end of the month</li></ul>
+    </div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8.2 3.5L5 20.5M15.8 3.5L19 20.5M12 4.5v2.4M12 10.6v2.4M12 16.7v2.4"/></svg></span>
+      <h3>Regional transfers</h3>
+      <p>Geelong, the Mornington Peninsula, the Yarra Valley and further out. Longer runs at a fixed fare, with a chauffeur who knows the road.</p>
+      <ul class="tick"><li>Fixed fare outside the metro area</li><li>Return trips booked together</li><li>Room for luggage on longer stays</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Fares</p>
+    <h2>How the fare is worked out</h2>
+    <p class="lede">Every fare comes from the rate card for the car you choose: a base fare, the first 15 kilometres included, then a rate per kilometre. The total is shown before you confirm.</p>
+  </div>
+  <div class="rates">
+    <div class="r h"><span>Vehicle</span><span>Base fare</span><span class="hide-s">Included</span><span>Then per km</span></div>
+    <div class="r"><span class="nm">Luxury Sedan</span><span><b>$80</b></span><span class="hide-s">15 km</span><span>$2.60</span></div>
+    <div class="r"><span class="nm">Luxury SUV</span><span><b>$95</b></span><span class="hide-s">15 km</span><span>$3.00</span></div>
+    <div class="r"><span class="nm">Luxury Van</span><span><b>$110</b></span><span class="hide-s">15 km</span><span>$3.40</span></div>
+  </div>
+  <p class="note">Hourly hire and longer regional trips are quoted when you book. Nothing is charged until you confirm.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn pri" href="melbourne-booking-demo.html">Book a ride</a></div>
+</div></section>
+</div>
+<div class="view" id="v-fleet" data-path="/fleet" data-title="The fleet | Melbourne City Limos">
+<section class="phead"><div class="wrap">
+  <p class="eyebrow">The fleet</p>
+  <h1>Three cars, one standard</h1>
+  <p class="lede">Sedan for the city, SUV for the family and the golf bags, van for a group with luggage. Every car is clean, quiet and driven by a chauffeur in a suit.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="grid g3">
+    <div class="veh"><div class="kind">Sedan</div><h3>Luxury Sedan</h3><div class="from">Fares from <b>$80</b></div><div class="specs"><div><span>Passengers</span><b>4</b></div><div><span>Hand bags</span><b>2</b></div><div><span>Suit cases</span><b>2</b></div></div><p class="rate">Rate card: $80 base, first 15 km included, then $2.60 a km</p><a class="go" href="melbourne-booking-demo.html">Book this car</a></div>
+    <div class="veh"><div class="kind">SUV</div><h3>Luxury SUV</h3><div class="from">Fares from <b>$95</b></div><div class="specs"><div><span>Passengers</span><b>4</b></div><div><span>Hand bags</span><b>2</b></div><div><span>Suit cases</span><b>3</b></div></div><p class="rate">Rate card: $95 base, first 15 km included, then $3.00 a km</p><a class="go" href="melbourne-booking-demo.html">Book this car</a></div>
+    <div class="veh"><div class="kind">Van</div><h3>Luxury Van</h3><div class="from">Fares from <b>$110</b></div><div class="specs"><div><span>Passengers</span><b>6</b></div><div><span>Hand bags</span><b>8</b></div><div><span>Suit cases</span><b>8</b></div></div><p class="rate">Rate card: $110 base, first 15 km included, then $3.40 a km</p><a class="go" href="melbourne-booking-demo.html">Book this car</a></div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="grid g2">
+    <div>
+      <p class="eyebrow">In every car</p>
+      <h2 style="font-size:clamp(22px,4.8vw,30px);letter-spacing:-.7px">What you can count on</h2>
+      <ul class="tick" style="margin-top:18px">
+        <li>A chauffeur in a suit, meeting you by name</li>
+        <li>Bottled water and phone charging in the car</li>
+        <li>Climate control set how you like it</li>
+        <li>Luggage handled from the kerb</li>
+        <li>The fare agreed before you get in</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Fares</h3>
+      <p>Each car has its own rate card: a base fare, the first 15 kilometres included, then a rate per kilometre. Your total is calculated for the trip you enter and shown before you confirm.</p>
+      <div class="rates" style="margin-top:14px">
+        <div class="r"><span class="nm">Luxury Sedan</span><span><b>$80</b></span><span>$2.60</span></div>
+        <div class="r"><span class="nm">Luxury SUV</span><span><b>$95</b></span><span>$3.00</span></div>
+        <div class="r"><span class="nm">Luxury Van</span><span><b>$110</b></span><span>$3.40</span></div>
+      </div>
+      <p class="note">Base fare, then per kilometre after the first 15 km.</p>
+      <div class="btns" style="margin-top:16px"><a class="btn pri" href="melbourne-booking-demo.html">Check a fare</a></div>
+    </div>
+  </div>
+</div></section>
+</div>
+<div class="view" id="v-about" data-path="/about" data-title="About | Melbourne City Limos">
+<section class="phead"><div class="wrap">
+  <p class="eyebrow">About</p>
+  <h1>A chauffeur service for people who would rather not think about the drive</h1>
+  <p class="lede">Melbourne City Limos runs sedans, SUVs and vans across Melbourne and regional Victoria. Every trip is booked in advance, priced before it starts and driven by a chauffeur who knows the city.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="grid g2">
+    <div>
+      <p class="eyebrow">Our standard</p>
+      <h2 style="font-size:clamp(22px,4.8vw,30px);letter-spacing:-.7px">Three things we do not compromise on</h2>
+      <p class="lede" style="margin-top:14px">A car service is judged on the small things: whether the car is there when you walk out, whether the fare is the fare, and whether the ride is quiet enough to work in. That is the whole business.</p>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="card" style="padding:16px 18px"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/></svg></span>
+        <h3>On time</h3>
+        <p>A car is assigned to your booking before the day and arrives ahead of your pickup time.</p>
+      </div>
+      <div class="card" style="padding:16px 18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v6.1c0 4.2-3 7.4-7 8.9-4-1.5-7-4.7-7-8.9V5.8z"/><path d="M8.8 12.1l2.2 2.2 4.2-4.4"/></svg></span>
+        <h3>Discreet</h3>
+        <p>A chauffeur in a suit, a quiet car, and conversation only if you want it.</p>
+      </div>
+      <div class="card" style="padding:16px 18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>
+        <h3>Clear pricing</h3>
+        <p>The fare comes from the rate card and is shown before you confirm. No meters, nothing added at the kerb.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Where we drive</p>
+    <h2>Melbourne, and out past the ring road</h2>
+    <p class="lede">Pickups and drop offs across the metro area and regional Victoria. If you are not sure whether a place is covered, ask us.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Melbourne CBD</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Southbank</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Docklands</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">South Yarra</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Toorak</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Brighton</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">St Kilda</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Carlton</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Richmond</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Fitzroy</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Box Hill</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Clayton</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Tullamarine</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Avalon</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Geelong</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Mornington Peninsula</span><span style="border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:#d3d8e6;background:rgba(31,36,50,.6)">Yarra Valley</span>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Book the next trip</h2>
+  <p>Airport, city or country. The fare is in front of you before you confirm.</p>
+  <div class="btns"><a class="btn pri" href="melbourne-booking-demo.html">Book a ride</a><a class="btn gho" href="#/contact" data-nav="/contact">Contact us</a></div>
+</div></section>
+</div>
+<div class="view" id="v-contact" data-path="/contact" data-title="Contact | Melbourne City Limos">
+<section class="phead"><div class="wrap">
+  <p class="eyebrow">Contact</p>
+  <h1>Bookings, accounts, or a car in the next hour</h1>
+  <p class="lede">We answer the phone 24 hours a day. For a fare and a confirmed car, the booking page is the quickest route.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="grid g2">
+    <div class="ccard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.2 3.6h3l1.5 3.9-2 1.4a11 11 0 005.4 5.4l1.4-2 3.9 1.5v3a1.7 1.7 0 01-1.9 1.7A15.4 15.4 0 014.5 5.5 1.7 1.7 0 016.2 3.6z"/></svg></span><div><div class="lbl">Phone</div><a class="v" href="tel:1300850913">1300 850 913</a><div class="sub">Bookings and dispatch, 24 hours</div></div></div>
+    <div class="ccard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.6" width="10" height="18.8" rx="2.2"/><path d="M10.6 18.6h2.8"/></svg></span><div><div class="lbl">Mobile</div><a class="v" href="tel:+61411807024">+61 411 807 024</a><div class="sub">For changes on the day</div></div></div>
+    <div class="ccard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.2"/><path d="M3.4 6.6l8.6 6.4 8.6-6.4"/></svg></span><div><div class="lbl">Email</div><a class="v" href="mailto:book@melbournecitylimo.com.au">book@melbournecitylimo.com.au</a><div class="sub">Quotes, accounts and invoices</div></div></div>
+    <div class="ccard"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s6.4-6.1 6.4-10.6A6.4 6.4 0 005.6 10.4C5.6 14.9 12 21 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg></span><div><div class="lbl">Service area</div><span class="v">Melbourne and regional Victoria</span><div class="sub">Pickups across the metro area</div></div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:26px;align-items:start">
+    <div>
+      <p class="eyebrow">Send a message</p>
+      <h2 style="font-size:clamp(22px,4.8vw,28px);letter-spacing:-.6px">Tell us what you need</h2>
+      <p class="lede" style="margin-top:10px">A quote for a regular run, an account for your hotel, or a question about a booking already made.</p>
+      <div class="btns" style="margin-top:18px"><a class="btn pri" href="melbourne-booking-demo.html">Book a ride instead</a></div>
+    </div>
+    <div class="card">
+      <form id="cform" novalidate>
+        <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email"></div>
+        <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" placeholder="04XX XXX XXX" autocomplete="tel"></div>
+        <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" placeholder="Pickup, drop off, date and time, or what you would like a quote for"></textarea></div>
+        <button class="btn pri" type="submit" style="width:100%">Send message</button>
+        <p class="note">This is a preview site, so the form does not send anything. Call 1300 850 913 or use the booking page.</p>
+        <div class="sent" id="csent"><b>Thanks, that is everything we need.</b><span>On the live site this message goes straight to the bookings inbox. Here it stays on the page, because this is a preview.</span></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</div></main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <a class="fbrand" href="#/" data-nav="/">
+        <span class="name" style="font-size:15px">Melbourne City Limos<small>Premium transport services</small></span>
+      </a>
+      <p style="font-size:13px;color:#9aa2b8;max-width:34ch;line-height:1.7">Private chauffeur hire for airport transfers, corporate travel and special occasions across Melbourne and regional Victoria.</p>
+    </div>
+    <div class="fcol">
+      <h4>Site</h4>
+      <a href="#/">Home</a>
+      <a href="#/services">Services</a>
+      <a href="#/fleet">Fleet</a>
+      <a href="#/about">About</a>
+      <a href="#/contact">Contact</a>
+    </div>
+    <div class="fcol">
+      <h4>Bookings</h4>
+      <a href="melbourne-booking-demo.html">Book a ride</a>
+      <a href="melbourne-booking-demo.html">Hotel or company account</a>
+      <a href="tel:1300850913">1300 850 913</a>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <a href="tel:1300850913">1300 850 913</a>
+      <a href="tel:+61411807024">+61 411 807 024</a>
+      <a href="mailto:book@melbournecitylimo.com.au">book@melbournecitylimo.com.au</a>
+      <span>24 hours, 7 days</span>
+    </div>
+  </div>
+  <div class="legal">Melbourne City Limos &middot; Melbourne and regional Victoria &middot; 24 hours, 7 days.<br>Preview site. The booking demonstration takes no bookings and processes no payments.</div>
+</div></footer>
+<script>
+(function(){
+  var views = [].slice.call(document.querySelectorAll('.view'));
+  var links = [].slice.call(document.querySelectorAll('nav.bar a'));
+  var base = 'Melbourne City Limos | Premium transport services';
+  function route(){
+    var h = location.hash.replace(/^#/,'') || '/';
+    if(h.charAt(0) !== '/') h = '/' + h;
+    h = h.replace(/\/+$/,'') || '/';
+    var found = false;
+    views.forEach(function(v){
+      var on = v.getAttribute('data-path') === h;
+      v.classList.toggle('on', on);
+      if(on){ found = true; document.title = v.getAttribute('data-title'); }
+    });
+    if(!found){ views[0].classList.add('on'); document.title = base; h = '/'; }
+    links.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('data-nav') === h ? 'true' : 'false'); });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-nav]');
+    if(!a) return;
+    var h = a.getAttribute('href');
+    if(location.hash === h){ e.preventDefault(); route(); }
+  });
+  var f = document.getElementById('cform');
+  if(f) f.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('csent').classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>
