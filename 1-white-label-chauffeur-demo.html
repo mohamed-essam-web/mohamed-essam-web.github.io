@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Book a chauffeur | Executive Chauffeur</title>
+<meta name="description" content="Book a chauffeured ride. Airport transfers, corporate travel, wine tours and wedding parties. A demonstration booking flow for chauffeur and limousine operators.">
+<style>
+  :root{
+    --bg:#14120f;
+    --surface:#1c1a16;
+    --surface-2:#24211c;
+    --surface-3:#2b2823;
+    --line:#3a362f;
+    --line-soft:#2a2721;
+    --ink:#ffffff;
+    --ink-soft:#f2ece1;
+    --paper:#1c1a16;
+    --wash:#14120f;
+    --text:#ffffff;
+    --muted:#b3aca0;
+    --muted-2:#8d8579;
+    --brand-1:#d9b26a;
+    --brand-mid:#c9a253;
+    --brand-2:#9d7628;
+    --brand-light:#e5c88b;
+    --blue:#e5c88b;
+    --ok:#3ddc9a;
+    --err:#ff7b73;
+    --grad:linear-gradient(180deg,#d9b26a 0%,#c9a253 32%,#b08c46 66%,#9d7628 100%);
+    --grad-btn:linear-gradient(100deg,#d9b26a 0%,#c9a253 46%,#9d7628 100%);
+    --shadow:0 1px 0 rgba(255,255,255,.04), 0 14px 34px rgba(0,0,0,.42);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  h1,h2,h3,.serif{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.2px}
+  a{color:var(--brand-light)}
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+  .eyebrow{font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+  .gradline{height:2px;width:54px;border-radius:99px;background:var(--grad-btn);margin:9px 0 14px}
+
+  /* header */
+  .topbar{background:#14120f;border-bottom:1px solid var(--line-soft);color:#fff;padding:13px 0}
+  .topbar .wrap{display:flex;align-items:center;gap:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;min-width:0}
+  .brand img{height:42px;width:auto;display:block;flex:none}
+  .brand .mark{height:30px;width:30px;flex:none;display:block}
+  .brand .name{font-size:15.5px;line-height:1.12;letter-spacing:.1px;font-weight:700;white-space:nowrap}
+  .brand .name small{display:block;font-size:8.5px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase;color:#a8a094;margin-top:4px}
+  .call{margin-left:auto;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:.2px}
+  .call:active{background:rgba(255,255,255,.1)}
+
+  /* hero */
+  .hero{position:relative;color:#fff;background:#14120f;isolation:isolate;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+    radial-gradient(120% 85% at 10% 0%,rgba(217,178,106,.20) 0%,rgba(217,178,106,0) 58%),
+    radial-gradient(130% 95% at 94% 4%,rgba(168,128,47,.20) 0%,rgba(168,128,47,0) 60%),
+    linear-gradient(180deg,#1e2331 0%,#14120f 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:-1;background:var(--grad-btn);opacity:.9}
+  .hero .wrap{padding-top:20px;padding-bottom:20px}
+  .hero h1{font-size:25px;line-height:1.15;margin:0 0 6px}
+  .hero p{margin:0;color:#ddd5c7;font-size:13.5px;max-width:34ch}
+  .hero.compact .wrap{padding-top:12px;padding-bottom:12px}
+  .hero.compact h1{font-size:18px;margin:0}
+  .hero.compact p{display:none}
+
+  /* steps */
+  .steps{display:flex;gap:6px;margin:16px 0 14px}
+  .step{flex:1;text-align:center;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+  .step i{display:block;height:3px;border-radius:99px;background:#2f2b25;margin-bottom:7px}
+  .step.on{color:#fff}
+  .step.on i{background:var(--grad-btn)}
+  .step.done i{background:#6d5527}
+
+  /* cards */
+  .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+  .card h2{font-size:18.5px;margin:0 0 4px;color:#fff}
+  .card .sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+
+  /* fields */
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  label,.lbl{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#e8e1d4}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+  input[type=text],input[type=tel],input[type=date],input[type=time],textarea,select{
+    width:100%;font:inherit;font-size:16px;color:#fff;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 14px;min-height:50px;appearance:none;-webkit-appearance:none;
+  }
+  input::placeholder,textarea::placeholder{color:#8d8579}
+  textarea{min-height:78px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:#c9a253;background:#211e19;box-shadow:0 0 0 3px rgba(217,178,106,.30)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .err{color:var(--err);font-size:12px;margin-top:6px;display:none}
+  .field.bad input,.field.bad textarea{border-color:var(--err);background:#2a1b20}
+  .field.bad .err{display:block}
+
+  /* service chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--surface-2);border-radius:999px;
+    padding:9px 13px;font-size:13px;font-weight:600;color:#efe9dd;cursor:pointer;
+    font-family:inherit;letter-spacing:.1px;
+  }
+  .chip[aria-pressed=true]{background:var(--grad-btn);border-color:transparent;color:#fff}
+  .svchint{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+
+  /* steppers */
+  .steppers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stepper{background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+  .stepper>div{min-width:0;flex:1;text-align:center}
+  .stepper .cap{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .stepper .val{font-size:19px;font-weight:700;min-width:1.2em;text-align:center;color:#fff}
+  .round{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1.5px solid var(--line);background:#262320;font-size:18px;line-height:1;font-weight:700;color:#fff;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+  .round:disabled{opacity:.35;cursor:default}
+
+  /* buttons */
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:16px;font-weight:700;
+    background:var(--grad-btn);color:#191510;cursor:pointer;
+    min-height:54px;box-shadow:0 10px 26px rgba(217,178,106,.26);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.55;cursor:progress;box-shadow:none}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--line);box-shadow:none}
+  .btn.small{padding:12px;font-size:14px;min-height:46px;border-radius:12px}
+  .actions{display:grid;gap:10px;margin-top:6px}
+  .backline{margin-top:12px;text-align:center}
+  .linkish{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;text-decoration:underline;cursor:pointer;padding:8px}
+
+  /* vehicle cards */
+  .veh{
+    display:block;position:relative;overflow:hidden;
+    border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2);padding:13px 14px 13px 18px;margin-bottom:10px;
+    cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;
+  }
+  .veh::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad);opacity:.85}
+  .veh h3{font-size:15.5px;margin:0 0 3px;color:#fff}
+  .veh .cap{font-size:11.5px;color:var(--muted);margin:0}
+  .veh .price{font-weight:700;font-size:15.5px;margin-top:5px;color:#fff}
+  .veh .price span{font-weight:600;font-size:11.5px;color:var(--muted)}
+  .veh[aria-pressed=true]{border-color:#c9a253;box-shadow:0 0 0 3px rgba(217,178,106,.30);background:#211e19}
+  .veh[disabled]{opacity:.45;cursor:not-allowed}
+  .veh .why{font-size:11.5px;color:var(--err);font-weight:600;margin-top:4px}
+
+  /* summary */
+  .sum{list-style:none;margin:0;padding:0}
+  .sum li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .sum li:last-child{border-bottom:0}
+  .sum .k{color:var(--muted);flex:0 0 auto}
+  .sum .v{text-align:right;font-weight:600;color:#fff}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:12px;border-top:1.5px solid #2c2c3b}
+  .total .amt{font-size:24px;font-weight:700;letter-spacing:-.5px;color:#fff}
+  .fine{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+
+  /* confirmation */
+  .done-head{text-align:center;padding:22px 0 6px}
+  .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:30px;box-shadow:0 12px 30px rgba(217,178,106,.28)}
+  .done-head h2{font-size:21px;margin:0 0 4px;color:#fff}
+  .done-head p{margin:0;color:var(--muted);font-size:13.5px}
+  .ref{display:inline-block;margin-top:10px;background:var(--grad-btn);color:#fff;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:700;letter-spacing:1.4px}
+  .next{list-style:none;margin:6px 0 0;padding:0;counter-reset:n}
+  .next li{position:relative;padding:0 0 14px 34px;font-size:13.5px;color:#e2dbce}
+  .next li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#262320;border:1px solid var(--line);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+  .next li:last-child{padding-bottom:0}
+
+  /* operator panel */
+  .op{background:linear-gradient(180deg,#0a0a12,#07070d);border:1px solid #242432;color:#fff;border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .op h2{color:#fff;font-size:16.5px;margin:0 0 2px}
+  .op .sub{color:#a8a094;font-size:11px;margin:0 0 14px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  .op .sum li{border-color:#252533;color:#f1ebe0}
+  .op .sum .k{color:#a8a094}
+  .status{display:inline-block;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:#2a2208;color:#ffd76a}
+  .status.accepted{background:#06281c;color:#4be0a3}
+  .status.declined{background:#2a0f0e;color:#ff9b93}
+  .op .actions .btn{box-shadow:none}
+  .op .btn.ghost{background:transparent;color:#fff;border-color:#33333f}
+
+  footer{padding:10px 0 30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.85;border-top:1px solid var(--line-soft);margin-top:18px}
+  footer a{color:#ddd5c7;text-decoration:none}
+  footer .footbrand{display:block;font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#fff;margin-bottom:8px}
+  footer .footline{color:#a8a094}
+  [hidden]{display:none !important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.001s !important;transition:none !important}}
+  /* ---------- additions: modes, payment, admin list, account ---------- */
+  input[type=email],input[type=password]{
+    width:100%;font:inherit;font-size:16px;color:#fff;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 14px;min-height:50px;appearance:none;-webkit-appearance:none;
+  }
+  input[type=email]::placeholder,input[type=password]::placeholder{color:#8d8579}
+  input[type=email]:focus,input[type=password]:focus{outline:none;border-color:#c9a253;background:#211e19;box-shadow:0 0 0 3px rgba(217,178,106,.30)}
+  .field.bad input[type=email],.field.bad input[type=password]{border-color:var(--err);background:#2a1b20}
+
+  .modebar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#1b202c;border:1px solid var(--line-soft);border-radius:14px;padding:5px;margin:16px 0 2px}
+  .mode{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#b3aca0;padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.2}
+  .mode[aria-selected=true]{background:var(--grad-btn);color:#191510;box-shadow:0 6px 18px rgba(217,178,106,.22)}
+
+  .amount{display:flex;justify-content:space-between;align-items:baseline;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:13px 15px;margin:2px 0 15px}
+  .amountLbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px}
+  .amountVal{font-size:25px;font-weight:700;letter-spacing:-.5px;color:#fff}
+
+  .paytabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .paytab{border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:12px 8px;font:inherit;font-size:13px;font-weight:700;color:#e8e1d4;cursor:pointer;line-height:1.2}
+  .paytab[aria-pressed=true]{background:var(--grad-btn);border-color:transparent;color:#fff}
+
+  .demobar{background:#2a2416;border:1px solid #5c4c1d;border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.5;color:#e8d49a;margin:2px 0 14px}
+  .demobar strong{color:#ffe6a6}
+
+  .veh .rate{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.4}
+
+  .admwrap{display:grid;gap:10px}
+  .adm{border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface-2)}
+  .adm.hl{border-color:#c9a253;box-shadow:0 0 0 3px rgba(217,178,106,.26);background:#211e19}
+  .admTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
+  .admTop strong{font-size:13.5px;letter-spacing:.8px;color:#fff}
+  .adm .status{font-size:10px;padding:4px 9px}
+  .admLine{font-size:12px;color:#c8c1b4;line-height:1.5}
+  .admWho{font-weight:700;color:#fff}
+  .admPhone{color:#ddd5c7;letter-spacing:.2px}
+  .admPay{color:var(--muted);margin-top:3px}
+  .admActs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+  .accthead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .acctkind{font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand-light);margin-bottom:5px}
+  .accthead h2{font-size:19px;margin:0 0 4px;color:#fff}
+  .accthead .linkish{flex:0 0 auto}
+</style>
+
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Executive Chauffeur">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2.6 37.4,20 20,37.4 2.6,20" fill="none" stroke="#d9b26a" stroke-width="2.2"/><polygon points="20,13 27,20 20,27 13,20" fill="#d9b26a"/></svg>
+      <span class="name">Executive Chauffeur<small>Chauffeur service</small></span>
+    </a>
+    <span class="call">24/7 bookings</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Book your chauffeur</h1>
+    <p>Travel in comfort, arrive in style. Airport transfers, corporate travel, wine tours and wedding parties, wherever the day takes you.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="modebar" role="tablist" aria-label="Booking type">
+    <button class="mode" type="button" role="tab" data-mode="customer" aria-selected="true">Book a ride</button>
+    <button class="mode" type="button" role="tab" data-mode="account" aria-selected="false">Hotel or company</button>
+  </div>
+
+  <!-- ============ CUSTOMER ============ -->
+  <div id="modeCustomer">
+
+    <div class="steps" id="steps" aria-hidden="true">
+      <div class="step on" data-step="1"><i></i>Trip</div>
+      <div class="step" data-step="2"><i></i>Vehicle</div>
+      <div class="step" data-step="3"><i></i>Details</div>
+      <div class="step" data-step="4"><i></i>Pay</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="card" id="pane1" aria-labelledby="h1step">
+      <h2 id="h1step">Where are we taking you?</h2>
+      <p class="sub">Pickup, drop off and timing. Fares are calculated before you pay.</p>
+
+      <div class="field">
+        <span class="lbl" id="svcLbl">Service</span>
+        <div class="chips" role="group" aria-labelledby="svcLbl" id="services">
+          <button type="button" class="chip" aria-pressed="true" data-svc="Corporate Travel" data-sub="Airport transfers · Corporate meetings · Conference and events · VIP transport">Corporate Travel</button>
+          <button type="button" class="chip" aria-pressed="false" data-svc="Group Travel" data-sub="Group transfers · Corporate teams · School and education groups · Special events">Group Travel</button>
+          <button type="button" class="chip" aria-pressed="false" data-svc="Sightseeing" data-sub="City tours · Great Ocean Road · Phillip Island · Custom itineraries">Sightseeing</button>
+          <button type="button" class="chip" aria-pressed="false" data-svc="Winery Tours" data-sub="Yarra Valley · Mornington Peninsula · Custom winery experiences · Lunch stops">Winery Tours</button>
+          <button type="button" class="chip" aria-pressed="false" data-svc="Wedding and Party" data-sub="Weddings · Birthdays · Anniversaries · Formals and private events">Wedding and Party</button>
+          <button type="button" class="chip" aria-pressed="false" data-svc="Chauffeur Services" data-sub="Personal chauffeur · Hourly hire · Long distance · VIP and executive service">Chauffeur Services</button>
+        </div>
+        <p class="svchint" id="svcHint">Airport transfers · Corporate meetings · Conference and events · VIP transport</p>
+      </div>
+
+      <div class="field" id="f-pickup">
+        <label for="pickup">Pickup address</label>
+        <input id="pickup" type="text" list="places" autocomplete="off" placeholder="e.g. Central Airport" inputmode="text">
+        <div class="err" id="e-pickup">Add a pickup address.</div>
+      </div>
+
+      <div class="field" id="f-dropoff">
+        <label for="dropoff">Drop off address</label>
+        <input id="dropoff" type="text" list="places" autocomplete="off" placeholder="e.g. Harbour Casino, City Centre" inputmode="text">
+        <div class="err" id="e-dropoff">Add a drop off address.</div>
+      </div>
+
+      <div class="row">
+        <div class="field" id="f-date">
+          <label for="date">Date</label>
+          <input id="date" type="date">
+          <div class="err" id="e-date">Choose today or a later date.</div>
+        </div>
+        <div class="field" id="f-time">
+          <label for="time">Pickup time</label>
+          <input id="time" type="time">
+          <div class="err" id="e-time">Choose a pickup time.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">Passengers and luggage</span>
+        <div class="steppers">
+          <div class="stepper">
+            <button type="button" class="round" id="paxMinus" aria-label="Fewer passengers">−</button>
+            <div>
+              <div class="cap">Passengers</div>
+              <div class="val" id="paxVal" aria-live="polite">2</div>
+            </div>
+            <button type="button" class="round" id="paxPlus" aria-label="More passengers">+</button>
+          </div>
+          <div class="stepper">
+            <button type="button" class="round" id="lugMinus" aria-label="Less luggage">−</button>
+            <div>
+              <div class="cap">Suit cases</div>
+              <div class="val" id="lugVal" aria-live="polite">2</div>
+            </div>
+            <button type="button" class="round" id="lugPlus" aria-label="More luggage">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="toStep2" type="button">See vehicles and fares</button>
+      </div>
+      <p class="fine">Serving the city, the airport, the coast and the surrounding region.</p>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" id="pane2" hidden aria-labelledby="h2step">
+      <h2 id="h2step">Choose your vehicle</h2>
+      <p class="sub" id="routeLine">Central Airport to City Centre</p>
+      <div id="vehicles"></div>
+      <p class="fine" id="fareNote">The fare comes from the rate card for each vehicle: a base fare, the first 15 km included, then a rate per kilometre.</p>
+      <div class="actions">
+        <button class="btn" id="toStep3" type="button" disabled>Select a vehicle to continue</button>
+      </div>
+      <div class="backline"><button class="linkish" type="button" id="back1">Change trip details</button></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card" id="pane3" hidden aria-labelledby="h3step">
+      <h2 id="h3step">Your details</h2>
+      <p class="sub">We only use these details for this trip.</p>
+
+      <ul class="sum" id="tripSum"></ul>
+      <div class="total"><span>Fare</span><span class="amt" id="totalAmt">$0</span></div>
+
+      <div style="height:16px"></div>
+
+      <div class="field" id="f-name">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" placeholder="Name on the booking">
+        <div class="err" id="e-name">Add the passenger name.</div>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">Mobile number</label>
+        <input id="phone" type="tel" autocomplete="tel" placeholder="e.g. +1 202 555 0148">
+        <div class="err" id="e-phone">Add a mobile number we can reach you on.</div>
+      </div>
+      <div class="field" id="f-flight" hidden>
+        <label for="flight">Flight number (optional)</label>
+        <input id="flight" type="text" autocomplete="off" placeholder="e.g. AB1234">
+        <div class="hint">We track the flight and adjust the pickup if it lands late.</div>
+      </div>
+      <div class="field">
+        <label for="notes">Anything the chauffeur should know (optional)</label>
+        <textarea id="notes" placeholder="Child seat, extra stop, name board at arrivals"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="toStep4" type="button">Continue to payment</button>
+      </div>
+      <div class="backline"><button class="linkish" type="button" id="back2">Back to vehicles</button></div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card" id="pane4" hidden aria-labelledby="h4step">
+      <h2 id="h4step">Payment</h2>
+      <p class="sub">Choose how you would like to pay for this trip.</p>
+
+      <div class="amount">
+        <span class="amountLbl">Amount due</span>
+        <span class="amountVal" id="payAmt">$0</span>
+      </div>
+
+      <div class="paytabs" role="group" aria-label="Payment method">
+        <button class="paytab" type="button" data-pay="card" aria-pressed="true">Pay by card</button>
+        <button class="paytab" type="button" data-pay="invoice" aria-pressed="false">Pay on invoice</button>
+      </div>
+
+      <div id="payCard">
+        <div class="field" id="f-cardnum">
+          <label for="cardnum">Card number</label>
+          <input id="cardnum" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19">
+          <div class="err" id="e-cardnum">Enter the 16 digits on the card.</div>
+        </div>
+        <div class="row">
+          <div class="field" id="f-exp">
+            <label for="exp">Expiry</label>
+            <input id="exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5">
+            <div class="err" id="e-exp">Enter a valid expiry date.</div>
+          </div>
+          <div class="field" id="f-cvc">
+            <label for="cvc">CVC</label>
+            <input id="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4">
+            <div class="err" id="e-cvc">Enter the 3 or 4 digit code.</div>
+          </div>
+        </div>
+        <div class="field" id="f-cardname">
+          <label for="cardname">Name on card</label>
+          <input id="cardname" type="text" autocomplete="cc-name" placeholder="Name as it appears on the card">
+          <div class="err" id="e-cardname">Add the name on the card.</div>
+        </div>
+
+        <div class="demobar"><strong>Demo checkout.</strong> No card is charged, nothing is billed, and no card details are stored or sent anywhere. When this goes live, payments run on your own Square account.</div>
+
+        <div class="actions">
+          <button class="btn" id="payNow" type="button">Pay</button>
+        </div>
+      </div>
+
+      <div id="payInvoice" hidden>
+        <div class="field" id="f-invemail">
+          <label for="invemail">Email for the invoice</label>
+          <input id="invemail" type="email" autocomplete="email" placeholder="name@company.com">
+          <div class="err" id="e-invemail">Add the email the invoice should go to.</div>
+        </div>
+        <p class="fine">The invoice is emailed with the reference and the fare, and is paid by bank transfer on the terms printed on it.</p>
+        <div class="demobar"><strong>Demo checkout.</strong> No invoice is sent and nothing is billed.</div>
+        <div class="actions">
+          <button class="btn" id="invoiceBtn" type="button">Request the invoice</button>
+        </div>
+      </div>
+
+      <div class="backline"><button class="linkish" type="button" id="back3">Back to details</button></div>
+    </section>
+
+    <!-- DONE -->
+    <section id="done" hidden>
+      <div class="done-head">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>Booking confirmed</h2>
+        <p id="doneSub">The passenger gets this confirmation and the reference.</p>
+        <div class="ref" id="refOut">CH-00000</div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2 style="font-size:17px">What the passenger gets</h2>
+        <ul class="sum" id="doneSum"></ul>
+        <div class="total"><span>Total</span><span class="amt" id="doneAmt">$0</span></div>
+        <p class="fine" id="donePay"></p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:17px">What happens next</h2>
+        <ol class="next">
+          <li>The confirmation above is emailed to the passenger with the reference.</li>
+          <li>The chauffeur's name and vehicle details arrive the day before the trip.</li>
+          <li>On the day, the chauffeur calls when the car is outside.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:17px">What your office sees</h2>
+        <p class="sub">The booking list in the admin, newest first. Every booking lands here the moment it is made.</p>
+        <div class="admwrap" id="admList1"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" type="button" id="restart">Book another trip</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ACCOUNT ============ -->
+  <div id="modeAccount" hidden>
+
+    <section class="card" id="acctSignin">
+      <h2>Hotel and company accounts</h2>
+      <p class="sub">Sign in to book for a guest and see everything booked on your account.</p>
+
+      <div class="field" id="f-acctemail">
+        <label for="acctEmail">Account email</label>
+        <input id="acctEmail" type="email" autocomplete="username" placeholder="name@yourcompany.com">
+        <div class="err" id="e-acctemail">No account with that email.</div>
+      </div>
+      <div class="field" id="f-acctpass">
+        <label for="acctPass">Password</label>
+        <input id="acctPass" type="password" autocomplete="current-password" placeholder="Your password">
+        <div class="err" id="e-acctpass">Add your password.</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="signInBtn" type="button">Sign in</button>
+      </div>
+
+      <p class="fine" style="margin-top:14px">Demo accounts, one click to fill:</p>
+      <div class="chips">
+        <button class="chip" type="button" data-fill="hotel">Harbour Grand Hotel</button>
+        <button class="chip" type="button" data-fill="company">Northgate Group</button>
+      </div>
+      <p class="fine">This is a demo. Sign-in is not connected to a live account and no password is stored.</p>
+    </section>
+
+    <section id="acctHome" hidden>
+      <div class="card accthead">
+        <div>
+          <div class="acctkind" id="acctKind">Hotel account</div>
+          <h2 id="acctName">Account</h2>
+          <p class="sub" style="margin:0">Invoiced to your account.</p>
+        </div>
+        <button class="linkish" type="button" id="signOut">Sign out</button>
+      </div>
+
+      <section class="card" id="acctFormCard">
+        <h2>Book for a guest</h2>
+        <p class="sub">The trip goes on your account. The guest gets the confirmation.</p>
+
+        <div class="field" id="f-guest">
+          <label for="guest">Guest name</label>
+          <input id="guest" type="text" autocomplete="off" placeholder="e.g. Mr D. Whitfield">
+          <div class="err" id="e-guest">Add the guest's name.</div>
+        </div>
+        <div class="field" id="f-gphone">
+          <label for="gphone">Guest mobile</label>
+          <input id="gphone" type="tel" autocomplete="off" placeholder="e.g. +1 202 555 0148">
+          <div class="err" id="e-gphone">Add a mobile number for the guest.</div>
+        </div>
+        <div class="field" id="f-apickup">
+          <label for="apickup">Pickup address</label>
+          <input id="apickup" type="text" list="places" autocomplete="off" placeholder="e.g. Central Airport">
+          <div class="err" id="e-apickup">Add a pickup address.</div>
+        </div>
+        <div class="field" id="f-adropoff">
+          <label for="adropoff">Drop off address</label>
+          <input id="adropoff" type="text" list="places" autocomplete="off" placeholder="e.g. Harbour Grand Hotel, City Centre">
+          <div class="err" id="e-adropoff">Add a drop off address.</div>
+        </div>
+        <div class="row">
+          <div class="field" id="f-adate">
+            <label for="adate">Date</label>
+            <input id="adate" type="date">
+            <div class="err" id="e-adate">Choose a date.</div>
+          </div>
+          <div class="field" id="f-atime">
+            <label for="atime">Pickup time</label>
+            <input id="atime" type="time">
+            <div class="err" id="e-atime">Choose a time.</div>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Guests travelling</span>
+          <div class="steppers">
+            <div class="stepper">
+              <button type="button" class="round" id="apaxMinus" aria-label="Fewer guests">−</button>
+              <div>
+                <div class="cap">Passengers</div>
+                <div class="val" id="apaxVal" aria-live="polite">1</div>
+              </div>
+              <button type="button" class="round" id="apaxPlus" aria-label="More guests">+</button>
+            </div>
+            <div class="stepper">
+              <button type="button" class="round" id="alugMinus" aria-label="Less luggage">−</button>
+              <div>
+                <div class="cap">Suit cases</div>
+                <div class="val" id="alugVal" aria-live="polite">2</div>
+              </div>
+              <button type="button" class="round" id="alugPlus" aria-label="More luggage">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="acctRoute" type="button">See fares for this trip</button>
+        </div>
+
+        <div id="acctVehicles" hidden style="margin-top:14px"></div>
+        <div class="actions">
+          <button class="btn" id="acctConfirm" type="button" disabled hidden>Select a vehicle to continue</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Your bookings</h2>
+        <p class="sub" id="acctBookingsSub">Everything booked on this account.</p>
+        <div class="admwrap" id="acctBookings"></div>
+      </section>
+    </section>
+
+    <section id="acctDone" hidden>
+      <div class="done-head">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>Guest booking confirmed</h2>
+        <p id="acctDoneSub">It is on your account and the guest has the confirmation.</p>
+        <div class="ref" id="acctRefOut">CH-00000</div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2 style="font-size:17px">The booking</h2>
+        <ul class="sum" id="acctDoneSum"></ul>
+        <div class="total"><span>Fare</span><span class="amt" id="acctDoneAmt">$0</span></div>
+        <p class="fine" id="acctDonePay"></p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:17px">What your office sees</h2>
+        <p class="sub">The same booking in the admin list, with the account it belongs to.</p>
+        <div class="admwrap" id="admList2"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="acctAnother">Book another guest</button>
+        <button class="btn ghost" type="button" id="acctBack">Back to your bookings</button>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <span class="footbrand">Executive Chauffeur</span>
+  Private hire · Airport transfers · Corporate travel<br>
+  <span class="footline">Demonstration site. No bookings are taken and no payments are processed.</span>
+</footer>
+
+<datalist id="places"></datalist>
+
+<script>
+var PLACES = [
+    ["Central Airport",-37.6690,144.8410],
+    ["Regional Airport",-38.0394,144.4697],
+    ["City Airport",-37.7281,144.9019],
+    ["Executive Airport",-37.9758,145.0964],
+    ["City Centre",-37.8159,144.9669],
+    ["Central Station",-37.8183,144.9524],
+    ["Old Town Station",-37.8183,144.9671],
+    ["Harbour Casino",-37.8231,144.9580],
+    ["Civic Square",-37.8180,144.9690],
+    ["Stadium District",-37.8199,144.9833],
+    ["Arena Precinct",-37.8165,144.9475],
+    ["Botanic Gardens",-37.8304,144.9796],
+    ["Seaside Beach",-37.8677,144.9740],
+    ["Fashion District",-37.8487,144.9955],
+    ["Restaurant Quarter",-37.8020,144.9670],
+    ["Harbour Precinct",-37.8152,144.9460],
+    ["Riverside Promenade",-37.8226,144.9649],
+    ["East End",-37.8183,145.0000],
+    ["North Quarter",-37.7983,144.9780],
+    ["West End",-37.7666,144.9600],
+    ["Riverside West",-37.8016,144.8997],
+    ["Hillcrest",-37.8193,145.1236],
+    ["Glenwood",-37.8779,145.1647],
+    ["Grand Shopping Centre",-37.8858,145.0840],
+    ["Southgate",-37.8770,145.0230],
+    ["Coastal Beach",-37.9186,144.9870],
+    ["Bayside",-37.9500,145.0050],
+    ["Peninsula South",-38.1446,145.1220],
+    ["Industrial Park",-37.9870,145.2150],
+    ["Outer East",-37.8150,145.2290],
+    ["Outer West",-37.9000,144.6600],
+    ["Cruise Terminal",-37.8422,144.9318],
+    ["Racecourse",-37.7876,144.9100],
+    ["Lakeside Park",-37.8497,144.9680],
+    ["Regional City",-38.1499,144.3617],
+    ["Surf Coast",-38.3310,144.3160],
+    ["Wine Country",-37.6570,145.3740],
+    ["Valley Estate",-37.6530,145.5170],
+    ["Peninsula Point",-38.3390,144.7400],
+    ["Hot Springs",-38.3570,144.8830],
+    ["Island Retreat",-38.4520,145.2370],
+    ["Spa Country",-37.3430,144.1530],
+    ["The Ranges",-37.4200,144.5600],
+    ["Goldfields",-37.5622,143.8503],
+    ["Heritage City",-36.7570,144.2794]
+  ];
+var VEHICLES = [
+    {id:"sedan", name:"Luxury Sedan", pax:4, hand:2, suit:2, base:80, incl:15, perKm:2.6, from:"$80"},
+    {id:"suv",   name:"Luxury SUV",   pax:4, hand:2, suit:3, base:95, incl:15, perKm:3.0, from:"$95"},
+    {id:"van",   name:"Luxury Van",   pax:6, hand:8, suit:8, base:110, incl:15, perKm:3.4, from:"$110"}
+  ];
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var PLACES = [
+    ["Central Airport",-37.6690,144.8410],
+    ["Regional Airport",-38.0394,144.4697],
+    ["City Airport",-37.7281,144.9019],
+    ["Executive Airport",-37.9758,145.0964],
+    ["City Centre",-37.8159,144.9669],
+    ["Central Station",-37.8183,144.9524],
+    ["Old Town Station",-37.8183,144.9671],
+    ["Harbour Casino",-37.8231,144.9580],
+    ["Civic Square",-37.8180,144.9690],
+    ["Stadium District",-37.8199,144.9833],
+    ["Arena Precinct",-37.8165,144.9475],
+    ["Botanic Gardens",-37.8304,144.9796],
+    ["Seaside Beach",-37.8677,144.9740],
+    ["Fashion District",-37.8487,144.9955],
+    ["Restaurant Quarter",-37.8020,144.9670],
+    ["Harbour Precinct",-37.8152,144.9460],
+    ["Riverside Promenade",-37.8226,144.9649],
+    ["East End",-37.8183,145.0000],
+    ["North Quarter",-37.7983,144.9780],
+    ["West End",-37.7666,144.9600],
+    ["Riverside West",-37.8016,144.8997],
+    ["Hillcrest",-37.8193,145.1236],
+    ["Glenwood",-37.8779,145.1647],
+    ["Grand Shopping Centre",-37.8858,145.0840],
+    ["Southgate",-37.8770,145.0230],
+    ["Coastal Beach",-37.9186,144.9870],
+    ["Bayside",-37.9500,145.0050],
+    ["Peninsula South",-38.1446,145.1220],
+    ["Industrial Park",-37.9870,145.2150],
+    ["Outer East",-37.8150,145.2290],
+    ["Outer West",-37.9000,144.6600],
+    ["Cruise Terminal",-37.8422,144.9318],
+    ["Racecourse",-37.7876,144.9100],
+    ["Lakeside Park",-37.8497,144.9680],
+    ["Regional City",-38.1499,144.3617],
+    ["Surf Coast",-38.3310,144.3160],
+    ["Wine Country",-37.6570,145.3740],
+    ["Valley Estate",-37.6530,145.5170],
+    ["Peninsula Point",-38.3390,144.7400],
+    ["Hot Springs",-38.3570,144.8830],
+    ["Island Retreat",-38.4520,145.2370],
+    ["Spa Country",-37.3430,144.1530],
+    ["The Ranges",-37.4200,144.5600],
+    ["Goldfields",-37.5622,143.8503],
+    ["Heritage City",-36.7570,144.2794]
+  ];
+
+  var VEHICLES = [
+    {id:"sedan", name:"Luxury Sedan", pax:4, hand:2, suit:2, base:80, incl:15, perKm:2.6, from:"$80"},
+    {id:"suv",   name:"Luxury SUV",   pax:4, hand:2, suit:3, base:95, incl:15, perKm:3.0, from:"$95"},
+    {id:"van",   name:"Luxury Van",   pax:6, hand:8, suit:8, base:110, incl:15, perKm:3.4, from:"$110"}
+  ];
+
+  var ROAD_FACTOR = 1.32;
+
+  var ACCOUNTS = {
+    "concierge@harbourgrand.example": {name:"Harbour Grand Hotel", kind:"Hotel account", pass:"demo1234"},
+    "travel@northgate.example": {name:"Northgate Group", kind:"Company account", pass:"demo1234"}
+  };
+
+  /* bookings made in this session, plus two on the demo accounts */
+  var BOOKINGS = [
+    {ref:"CH-4K2QD", account:"Harbour Grand Hotel", guest:"Mrs L. Okafor",
+     pickup:"Central Airport", dropoff:"Harbour Casino",
+     when:"Tue 8 Dec, 6:40 AM", vehicle:"Luxury SUV", fare:135, phone:"+1 202 555 0118", status:"Accepted",
+     payment:"On account"},
+    {ref:"CH-7X9PM", account:"Northgate Group", guest:"Ms A. Chen",
+     pickup:"City Centre", dropoff:"Central Airport",
+     when:"Wed 9 Dec, 4:15 PM", vehicle:"Luxury Sedan", fare:95, phone:"+1 202 555 0143", status:"Completed",
+     payment:"On account"}
+  ];
+
+  /* ---------- state ---------- */
+  var st = {
+    service:"Corporate Travel",
+    pax:2, luggage:2,
+    pickup:null, dropoff:null, km:0,
+    vehicle:null,
+    customer:{},
+    ref:"",
+    pay:{method:"card", label:""}
+  };
+
+  var acct = {
+    signedIn:false, name:"", kind:"",
+    pickup:null, dropoff:null, km:0, vehicle:null,
+    pax:1, luggage:2, guest:""
+  };
+
+  var curStep = 1;
+  var curMode = "customer";
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function money(n){ return "$" + Number(n).toLocaleString("en-AU"); }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function setBad(fieldId, bad){ var el=$(fieldId); if(el) el.classList.toggle("bad", !!bad); }
+  function clearBad(){
+    var ids=Array.prototype.slice.call(arguments);
+    ids.forEach(function(i){ setBad(i,false); });
+  }
+
+  function haversine(a,b){
+    var R=6371, dLat=(b[0]-a[0])*Math.PI/180, dLon=(b[1]-a[1])*Math.PI/180;
+    var la1=a[0]*Math.PI/180, la2=b[0]*Math.PI/180;
+    var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+  }
+
+  function localMatch(q){
+    var s=q.trim().toLowerCase();
+    if(!s) return null;
+    var best=null;
+    for(var i=0;i<PLACES.length;i++){
+      var n=PLACES[i][0].toLowerCase();
+      if(n===s) return PLACES[i];
+      if(n.indexOf(s)===0 && !best) best=PLACES[i];
+    }
+    if(best) return best;
+    for(var j=0;j<PLACES.length;j++){
+      if(PLACES[j][0].toLowerCase().indexOf(s)>-1) return PLACES[j];
+    }
+    return null;
+  }
+
+  function shortLabel(q, display){
+    var parts=(display||q).split(",").map(function(s){ return s.trim(); });
+    if(parts.length>1 && /^[0-9]+[a-zA-Z]?$/.test(parts[0])) parts=[parts[0]+" "+parts[1]].concat(parts.slice(2));
+    return parts.slice(0,3).join(", ");
+  }
+
+  var CBD=[-37.8136,144.9631];
+  var AREA_ALIAS={"cbd":CBD,"city":CBD,"city centre":CBD,"downtown":CBD,"centre":CBD};
+
+  function labelFor(hit){
+    var a=hit.address||{};
+    var street=((a.house_number? a.house_number+" " : "")+(a.road||"")).trim();
+    var area=a.suburb||a.town||a.village||a.neighbourhood||a.city_district||"";
+    var pc=a.postcode||"";
+    if(street){
+      var tail=[area,pc].filter(Boolean).join(" ");
+      return street+(tail? ", "+tail : "");
+    }
+    return shortLabel("", hit.display_name);
+  }
+
+  function fetchHits(params){
+    var url="https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&"+params;
+    return fetch(url,{headers:{"Accept":"application/json"}})
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .catch(function(){ return []; });
+  }
+
+  function closest(hits){
+    var best=hits[0], bestD=1e9;
+    hits.forEach(function(h){
+      var d=haversine([parseFloat(h.lat),parseFloat(h.lon)],CBD);
+      if(d<bestD){ bestD=d; best=h; }
+    });
+    return {label:labelFor(best), lat:parseFloat(best.lat), lon:parseFloat(best.lon)};
+  }
+
+  function areaPoint(token){
+    if(AREA_ALIAS[token]) return AREA_ALIAS[token];
+    for(var i=0;i<PLACES.length;i++){
+      var head=PLACES[i][0].toLowerCase().split(",")[0];
+      if(head===token || head.indexOf(token)===0 || token.indexOf(head)===0) return [PLACES[i][1],PLACES[i][2]];
+    }
+    return null;
+  }
+
+  function geocode(q){
+    var hit=localMatch(q);
+    if(hit) return Promise.resolve({label:hit[0], lat:hit[1], lon:hit[2]});
+    var parts=q.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    var suburb=parts.length>=2 ? parts[1].toLowerCase().trim() : "";
+    var free=q;
+    var freeParams="q="+encodeURIComponent(free);
+    var streetParams=parts.length>=2
+      ? "street="+encodeURIComponent(parts[0])+"&city="+encodeURIComponent(parts[1])
+      : freeParams;
+
+    function choose(hits){
+      if(!hits || !hits.length) return null;
+      if(suburb){
+        var match=hits.filter(function(h){
+          var a=h.address||{};
+          var s=(a.suburb||a.town||a.village||a.neighbourhood||a.city_district||"").toLowerCase();
+          return s && (s.indexOf(suburb)===0 || suburb.indexOf(s)===0);
+        });
+        if(match.length) return closest(match);
+        var pt=areaPoint(suburb);
+        if(pt) return {label:q, lat:pt[0], lon:pt[1]};
+        return null;
+      }
+      return closest(hits);
+    }
+
+    return fetchHits(streetParams).then(function(hits){
+      var r=choose(hits);
+      if(r) return r;
+      if(streetParams===freeParams) return null;
+      return fetchHits(freeParams).then(choose);
+    });
+  }
+
+  function fareForKm(km, v){
+    var extra=Math.max(0, km - v.incl);
+    var raw=v.base + extra*v.perKm;
+    return Math.max(v.base, Math.ceil(raw/5)*5);
+  }
+  function minutesForKm(km){ return Math.max(10, Math.round(km/0.65)); }
+
+  function tripWhen(dateId, timeId){
+    var d=$(dateId).value, t=$(timeId).value;
+    if(!d||!t) return "";
+    var dt=new Date(d+"T"+t+":00");
+    var day=dt.toLocaleDateString("en-AU",{weekday:"short", day:"numeric", month:"short"});
+    var hh=dt.getHours(), mm=pad(dt.getMinutes());
+    var ap=hh>=12?"PM":"AM"; var h12=hh%12; if(h12===0) h12=12;
+    return day+", "+h12+":"+mm+" "+ap;
+  }
+
+  function makeRef(){
+    var abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s="";
+    for(var i=0;i<5;i++) s+=abc.charAt(Math.floor(Math.random()*abc.length));
+    return "CH-"+s;
+  }
+
+  function setDefaults(dateId, timeId){
+    var now=new Date();
+    var t=new Date(now.getTime()+90*60000);
+    t.setMinutes(t.getMinutes()<30?30:0);
+    if(t.getMinutes()===0) t.setHours(t.getHours()+1);
+    if(t.getHours()<7 || t.getHours()>21){
+      t=new Date(now.getTime()+24*60*60000);
+      t.setHours(9,0,0,0);
+    }
+    $(dateId).value=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+    $(dateId).min=new Date(now.getTime()).toISOString().slice(0,10);
+    $(timeId).value=pad(t.getHours())+":"+pad(t.getMinutes());
+  }
+
+  /* ---------- vehicle cards ---------- */
+  function vehicleCards(box, km, pax, luggage, current, onPick){
+    box.innerHTML="";
+    VEHICLES.forEach(function(v){
+      var fitsPax = pax <= v.pax;
+      var fitsLug = luggage <= (v.suit + v.hand);
+      var why = !fitsPax ? ("Seats "+v.pax+". Not enough for "+pax+" passengers.")
+              : !fitsLug ? ("Carries "+v.suit+" suit cases and "+v.hand+" hand bags.")
+              : "";
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="veh";
+      b.setAttribute("aria-pressed", current && current.id===v.id ? "true" : "false");
+      if(why) b.disabled=true;
+      b.innerHTML =
+        '<span>' +
+          '<h3>'+v.name+'</h3>' +
+          '<p class="cap">'+v.pax+' passengers · '+v.hand+' hand bags · '+v.suit+' suit cases</p>' +
+          '<p class="price">'+money(fareForKm(km,v))+' <span>· from '+v.from+'</span></p>' +
+          '<p class="rate">Rate card: '+money(v.base)+' base, first '+v.incl+' km included, then $'+v.perKm.toFixed(2)+' a km</p>' +
+          (why ? '<p class="why">'+why+'</p>' : '') +
+        '</span>';
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(box.querySelectorAll(".veh"), function(o){ o.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        onPick(v);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- mode and step ---------- */
+  function showMode(m){
+    curMode=m;
+    Array.prototype.forEach.call(document.querySelectorAll(".mode"), function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-mode")===m ? "true" : "false");
+    });
+    $("modeCustomer").hidden = m!=="customer";
+    $("modeAccount").hidden = m!=="account";
+    document.querySelector(".hero").classList.toggle("compact", m==="account" || curStep!==1);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function showStep(n){
+    curStep=n;
+    document.querySelector(".hero").classList.toggle("compact", n!==1);
+    $("pane1").hidden = n!==1;
+    $("pane2").hidden = n!==2;
+    $("pane3").hidden = n!==3;
+    $("pane4").hidden = n!==4;
+    $("done").hidden = true;
+    $("steps").hidden = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#steps .step"), function(s){
+      var k=parseInt(s.getAttribute("data-step"),10);
+      s.classList.toggle("on", k===n);
+      s.classList.toggle("done", k<n);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* ---------- admin list ---------- */
+  function statusClass(s){
+    if(s==="Accepted" || s==="Completed") return "status accepted";
+    if(s==="Declined") return "status declined";
+    return "status";
+  }
+
+  function adminMarkup(highlight){
+    if(!BOOKINGS.length) return '<p class="fine">No bookings yet.</p>';
+    return BOOKINGS.map(function(b){
+      var who = b.account ? (b.account+" · guest "+b.guest) : b.guest;
+      var acts = b.status==="New"
+        ? '<div class="admActs"><button class="btn small" type="button" data-act="accept" data-ref="'+b.ref+'">Accept job</button><button class="btn small ghost" type="button" data-act="decline" data-ref="'+b.ref+'">Decline</button></div>'
+        : "";
+      return '<div class="adm'+(b.ref===highlight?' hl':'')+'">' +
+        '<div class="admTop"><strong>'+b.ref+'</strong><span class="'+statusClass(b.status)+'">'+b.status+'</span></div>' +
+        '<div class="admLine admWho">'+who+'</div>' +
+        (b.phone ? '<div class="admLine admPhone">'+b.phone+'</div>' : '') +
+        '<div class="admLine">'+b.pickup+' → '+b.dropoff+'</div>' +
+        '<div class="admLine">'+b.when+' · '+b.vehicle+' · '+money(b.fare)+'</div>' +
+        '<div class="admLine admPay">'+b.payment+'</div>' +
+        acts +
+      '</div>';
+    }).join("");
+  }
+
+  function renderAdmin(){
+    if($("admList1")) $("admList1").innerHTML = adminMarkup(st.ref);
+    if($("admList2")) $("admList2").innerHTML = adminMarkup(acct.ref || "");
+  }
+
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var ref=btn.getAttribute("data-ref"), act=btn.getAttribute("data-act");
+    BOOKINGS.forEach(function(b){
+      if(b.ref===ref) b.status = act==="accept" ? "Accepted" : "Declined";
+    });
+    renderAdmin();
+    renderAcctBookings();
+  });
+
+  /* ---------- customer: step 1 ---------- */
+  var chips=document.querySelectorAll("#services .chip");
+  Array.prototype.forEach.call(chips, function(c){
+    c.addEventListener("click", function(){
+      Array.prototype.forEach.call(chips, function(o){ o.setAttribute("aria-pressed","false"); });
+      c.setAttribute("aria-pressed","true");
+      st.service=c.getAttribute("data-svc");
+      if($("svcHint")) $("svcHint").textContent=c.getAttribute("data-sub")||"";
+    });
+  });
+
+  function stepVal(id, val, min, max){
+    var n=Math.max(min, Math.min(max, val));
+    $(id).textContent=n;
+    return n;
+  }
+  $("paxPlus").addEventListener("click", function(){ st.pax=stepVal("paxVal", st.pax+1, 1, 12); });
+  $("paxMinus").addEventListener("click", function(){ st.pax=stepVal("paxVal", st.pax-1, 1, 12); });
+  $("lugPlus").addEventListener("click", function(){ st.luggage=stepVal("lugVal", st.luggage+1, 0, 14); });
+  $("lugMinus").addEventListener("click", function(){ st.luggage=stepVal("lugVal", st.luggage-1, 0, 14); });
+
+  var btn2=$("toStep2");
+  btn2.addEventListener("click", function(){
+    var ok=true;
+    var pu=$("pickup").value.trim(), dof=$("dropoff").value.trim();
+    clearBad("f-pickup","f-dropoff","f-date","f-time");
+    if(!pu){ setBad("f-pickup", true); $("e-pickup").textContent="Add a pickup address."; ok=false; }
+    if(!dof){ setBad("f-dropoff", true); $("e-dropoff").textContent="Add a drop off address."; ok=false; }
+    if(pu && dof && pu.toLowerCase()===dof.toLowerCase()){
+      setBad("f-dropoff", true); $("e-dropoff").textContent="Pickup and drop off are the same address."; ok=false;
+    }
+    if(!$("date").value){ setBad("f-date", true); ok=false; }
+    if(!$("time").value){ setBad("f-time", true); ok=false; }
+    if(!ok) return;
+
+    btn2.disabled=true;
+    btn2.innerHTML='<span class="spin"></span>Checking the route';
+    Promise.all([geocode(pu), geocode(dof)]).then(function(res){
+      var a=res[0], b=res[1];
+      if(!a){ setBad("f-pickup", true); $("e-pickup").textContent="We could not find that address. Add the suburb, or pick one from the list."; }
+      if(!b){ setBad("f-dropoff", true); $("e-dropoff").textContent="We could not find that address. Add the suburb, or pick one from the list."; }
+      btn2.disabled=false; btn2.textContent="See vehicles and fares";
+      if(!a || !b) return;
+      st.pickup=a; st.dropoff=b;
+      st.km=Math.round(haversine([a.lat,a.lon],[b.lat,b.lon])*ROAD_FACTOR*10)/10;
+      if(st.km<1) st.km=1;
+      renderVehicles();
+      showStep(2);
+    });
+  });
+
+  /* ---------- customer: step 2 ---------- */
+  function renderVehicles(){
+    $("routeLine").textContent = st.pickup.label + " to " + st.dropoff.label +
+      " · " + st.km.toFixed(1) + " km · about " + minutesForKm(st.km) + " min";
+    if(st.vehicle && (st.pax>st.vehicle.pax || st.luggage>(st.vehicle.suit+st.vehicle.hand))) st.vehicle=null;
+    vehicleCards($("vehicles"), st.km, st.pax, st.luggage, st.vehicle, function(v){
+      st.vehicle=v;
+      $("toStep3").disabled=false;
+      $("toStep3").textContent="Continue with the "+v.name;
+    });
+    $("toStep3").disabled = !st.vehicle;
+    $("toStep3").textContent = st.vehicle ? "Continue with the "+st.vehicle.name : "Select a vehicle to continue";
+  }
+
+  $("back1").addEventListener("click", function(){ showStep(1); });
+  $("toStep3").addEventListener("click", function(){ renderSummary(); showStep(3); });
+
+  /* ---------- customer: step 3 ---------- */
+  function renderSummary(){
+    var rows=[
+      ["Service", st.service],
+      ["Pickup", st.pickup.label],
+      ["Drop off", st.dropoff.label],
+      ["When", tripWhen("date","time")],
+      ["Distance", st.km.toFixed(1)+" km · about "+minutesForKm(st.km)+" min"],
+      ["Vehicle", st.vehicle.name],
+      ["Passengers", String(st.pax)],
+      ["Suit cases", String(st.luggage)]
+    ];
+    $("tripSum").innerHTML = rows.map(function(r){
+      return '<li><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></li>';
+    }).join("");
+    $("totalAmt").textContent = money(fareForKm(st.km, st.vehicle));
+    var isAirport = /airport/i.test(st.pickup.label) || /airport/i.test(st.dropoff.label);
+    $("f-flight").hidden = !(isAirport || st.service==="Airport Transfer");
+  }
+
+  $("back2").addEventListener("click", function(){ showStep(2); });
+
+  $("toStep4").addEventListener("click", function(){
+    var ok=true;
+    clearBad("f-name","f-phone");
+    if($("name").value.trim().length<2){ setBad("f-name", true); ok=false; }
+    if($("phone").value.replace(/[^0-9]/g,"").length<8){ setBad("f-phone", true); ok=false; }
+    if(!ok) return;
+    st.customer={
+      name:$("name").value.trim(),
+      phone:$("phone").value.trim(),
+      flight:$("flight").value.trim().toUpperCase(),
+      notes:$("notes").value.trim()
+    };
+    renderPay();
+    showStep(4);
+  });
+
+  /* ---------- customer: step 4, payment ---------- */
+  function payAmount(){ return fareForKm(st.km, st.vehicle); }
+
+  function renderPay(){
+    $("payAmt").textContent = money(payAmount());
+    $("payNow").textContent = "Pay " + money(payAmount());
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".paytab"), function(t){
+    t.addEventListener("click", function(){
+      var m=t.getAttribute("data-pay");
+      st.pay.method=m;
+      Array.prototype.forEach.call(document.querySelectorAll(".paytab"), function(o){
+        o.setAttribute("aria-pressed", o===t ? "true" : "false");
+      });
+      $("payCard").hidden = m!=="card";
+      $("payInvoice").hidden = m!=="invoice";
+    });
+  });
+
+  $("cardnum").addEventListener("input", function(){
+    var d=this.value.replace(/\D/g,"").slice(0,16);
+    this.value=d.replace(/(.{4})/g,"$1 ").trim();
+  });
+  $("exp").addEventListener("input", function(){
+    var d=this.value.replace(/\D/g,"").slice(0,4);
+    this.value = d.length>2 ? d.slice(0,2)+"/"+d.slice(2) : d;
+  });
+  $("cvc").addEventListener("input", function(){
+    this.value=this.value.replace(/\D/g,"").slice(0,4);
+  });
+
+  $("back3").addEventListener("click", function(){ showStep(3); });
+
+  $("payNow").addEventListener("click", function(){
+    var ok=true;
+    clearBad("f-cardnum","f-exp","f-cvc","f-cardname");
+    var num=$("cardnum").value.replace(/\D/g,"");
+    if(num.length!==16){ setBad("f-cardnum", true); ok=false; }
+    var exp=$("exp").value.match(/^(\d{2})\/(\d{2})$/);
+    var expOk=false;
+    if(exp){
+      var mm=parseInt(exp[1],10), yy=parseInt(exp[2],10);
+      var now=new Date();
+      var curYY=now.getFullYear()%100, curMM=now.getMonth()+1;
+      expOk = mm>=1 && mm<=12 && (yy>curYY || (yy===curYY && mm>=curMM));
+    }
+    if(!expOk){ setBad("f-exp", true); ok=false; }
+    if($("cvc").value.replace(/\D/g,"").length<3){ setBad("f-cvc", true); ok=false; }
+    if($("cardname").value.trim().length<2){ setBad("f-cardname", true); ok=false; }
+    if(!ok) return;
+
+    var btn=$("payNow");
+    btn.disabled=true;
+    btn.innerHTML='<span class="spin"></span>Taking payment';
+    setTimeout(function(){
+      var last4=num.slice(-4);
+      st.pay.label = "Card ending "+last4+" · demo, no charge";
+      st.ref = makeRef();
+      BOOKINGS.unshift({
+        ref:st.ref, account:"", guest:st.customer.name,
+        pickup:st.pickup.label, dropoff:st.dropoff.label,
+        when:tripWhen("date","time"), vehicle:st.vehicle.name,
+        fare:payAmount(), phone:st.customer.phone, status:"New",
+        payment:"Card ending "+last4
+      });
+      btn.disabled=false;
+      btn.innerHTML='Pay '+money(payAmount());
+      renderDone();
+    }, 900);
+  });
+
+  $("invoiceBtn").addEventListener("click", function(){
+    clearBad("f-invemail");
+    var email=$("invemail").value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      setBad("f-invemail", true);
+      $("e-invemail").textContent="Add the email the invoice should go to.";
+      return;
+    }
+    var btn=$("invoiceBtn");
+    btn.disabled=true;
+    btn.innerHTML='<span class="spin"></span>Sending the invoice';
+    setTimeout(function(){
+      st.pay.label = "Invoice to "+email+" · demo, nothing billed";
+      st.ref = makeRef();
+      BOOKINGS.unshift({
+        ref:st.ref, account:"", guest:st.customer.name,
+        pickup:st.pickup.label, dropoff:st.dropoff.label,
+        when:tripWhen("date","time"), vehicle:st.vehicle.name,
+        fare:payAmount(), phone:st.customer.phone, status:"New",
+        payment:"Invoice to "+email
+      });
+      btn.disabled=false;
+      btn.innerHTML='Request the invoice';
+      renderDone();
+    }, 900);
+  });
+
+  /* ---------- customer: done ---------- */
+  function renderDone(){
+    var fare=money(payAmount());
+    $("refOut").textContent=st.ref;
+
+    var cust=[
+      ["Reference", st.ref],
+      ["Service", st.service],
+      ["Pickup", st.pickup.label],
+      ["Drop off", st.dropoff.label],
+      ["When", tripWhen("date","time")],
+      ["Vehicle", st.vehicle.name],
+      ["Passengers", String(st.pax)],
+      ["Suit cases", String(st.luggage)],
+      ["Booked by", st.customer.name+" · "+st.customer.phone]
+    ];
+    $("doneSum").innerHTML = cust.map(function(r){
+      return '<li><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></li>';
+    }).join("");
+    $("doneAmt").textContent=fare;
+    $("donePay").textContent=st.pay.label;
+
+    renderAdmin();
+
+    document.querySelector(".hero").classList.add("compact");
+    $("pane1").hidden=true; $("pane2").hidden=true; $("pane3").hidden=true; $("pane4").hidden=true;
+    $("steps").hidden=true;
+    $("done").hidden=false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("restart").addEventListener("click", function(){
+    st.vehicle=null; st.pickup=null; st.dropoff=null; st.km=0; st.customer={}; st.ref="";
+    st.pay={method:"card", label:""};
+    $("pickup").value=""; $("dropoff").value="";
+    $("name").value=""; $("phone").value=""; $("flight").value=""; $("notes").value="";
+    $("cardnum").value=""; $("exp").value=""; $("cvc").value=""; $("cardname").value=""; $("invemail").value="";
+    $("payCard").hidden=false; $("payInvoice").hidden=true;
+    Array.prototype.forEach.call(document.querySelectorAll(".paytab"), function(o){
+      o.setAttribute("aria-pressed", o.getAttribute("data-pay")==="card" ? "true" : "false");
+    });
+    showStep(1);
+  });
+
+  /* ---------- account: sign in ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fill]"), function(c){
+    c.addEventListener("click", function(){
+      var k=c.getAttribute("data-fill");
+      $("acctEmail").value = k==="hotel" ? "concierge@harbourgrand.example" : "travel@northgate.example";
+      $("acctPass").value = "demo1234";
+      clearBad("f-acctemail","f-acctpass");
+    });
+  });
+
+  $("signInBtn").addEventListener("click", function(){
+    var em=$("acctEmail").value.trim().toLowerCase();
+    var pw=$("acctPass").value;
+    clearBad("f-acctemail","f-acctpass");
+    var rec=ACCOUNTS[em];
+    if(!rec){
+      setBad("f-acctemail", true);
+      $("e-acctemail").textContent="No account with that email. Use one of the demo accounts below.";
+      return;
+    }
+    if(pw.length<4){ setBad("f-acctpass", true); return; }
+    acct.signedIn=true;
+    acct.name=rec.name;
+    acct.kind=rec.kind;
+    $("acctSignin").hidden=true;
+    $("acctHome").hidden=false;
+    $("acctDone").hidden=true;
+    $("acctKind").textContent=rec.kind;
+    $("acctName").textContent=rec.name;
+    renderAcctBookings();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  $("signOut").addEventListener("click", function(){
+    acct.signedIn=false; acct.name=""; acct.kind=""; acct.vehicle=null; acct.pickup=null; acct.dropoff=null; acct.km=0;
+    $("acctEmail").value=""; $("acctPass").value="";
+    $("acctHome").hidden=true; $("acctDone").hidden=true; $("acctSignin").hidden=false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* ---------- account: book for a guest ---------- */
+  $("apaxPlus").addEventListener("click", function(){ acct.pax=stepVal("apaxVal", acct.pax+1, 1, 12); });
+  $("apaxMinus").addEventListener("click", function(){ acct.pax=stepVal("apaxVal", acct.pax-1, 1, 12); });
+  $("alugPlus").addEventListener("click", function(){ acct.luggage=stepVal("alugVal", acct.luggage+1, 0, 14); });
+  $("alugMinus").addEventListener("click", function(){ acct.luggage=stepVal("alugVal", acct.luggage-1, 0, 14); });
+
+  $("acctRoute").addEventListener("click", function(){
+    var ok=true;
+    clearBad("f-apickup","f-adropoff","f-adate","f-atime");
+    var pu=$("apickup").value.trim(), dof=$("adropoff").value.trim();
+    if(!pu){ setBad("f-apickup", true); ok=false; }
+    if(!dof){ setBad("f-adropoff", true); ok=false; }
+    if(pu && dof && pu.toLowerCase()===dof.toLowerCase()){
+      setBad("f-adropoff", true); $("e-adropoff").textContent="Pickup and drop off are the same address."; ok=false;
+    }
+    if(!$("adate").value){ setBad("f-adate", true); ok=false; }
+    if(!$("atime").value){ setBad("f-atime", true); ok=false; }
+    if(!ok) return;
+
+    var btn=$("acctRoute");
+    btn.disabled=true;
+    btn.innerHTML='<span class="spin"></span>Checking the route';
+    Promise.all([geocode(pu), geocode(dof)]).then(function(res){
+      var a=res[0], b=res[1];
+      if(!a){ setBad("f-apickup", true); $("e-apickup").textContent="We could not find that address. Add the suburb, or pick one from the list."; }
+      if(!b){ setBad("f-adropoff", true); $("e-adropoff").textContent="We could not find that address. Add the suburb, or pick one from the list."; }
+      btn.disabled=false; btn.textContent="See fares for this trip";
+      if(!a || !b) return;
+      acct.pickup=a; acct.dropoff=b;
+      acct.km=Math.round(haversine([a.lat,a.lon],[b.lat,b.lon])*ROAD_FACTOR*10)/10;
+      if(acct.km<1) acct.km=1;
+      acct.vehicle=null;
+      $("acctVehicles").hidden=false;
+      $("acctConfirm").hidden=false;
+      vehicleCards($("acctVehicles"), acct.km, acct.pax, acct.luggage, acct.vehicle, function(v){
+        acct.vehicle=v;
+        $("acctConfirm").disabled=false;
+        $("acctConfirm").textContent="Confirm booking for "+money(fareForKm(acct.km,v));
+      });
+      $("acctConfirm").disabled=true;
+      $("acctConfirm").textContent="Select a vehicle to continue";
+    });
+  });
+
+  $("acctConfirm").addEventListener("click", function(){
+    clearBad("f-guest","f-gphone");
+    var guest=$("guest").value.trim();
+    var gphone=$("gphone").value.trim();
+    if(guest.length<2){ setBad("f-guest", true); $("e-guest").textContent="Add the guest's name."; return; }
+    if(gphone.replace(/[^0-9]/g,"").length<8){ setBad("f-gphone", true); $("e-gphone").textContent="Add a mobile number for the guest."; return; }
+    if(!acct.vehicle) return;
+    acct.guest=guest; acct.gphone=gphone;
+    acct.ref=makeRef();
+    BOOKINGS.unshift({
+      ref:acct.ref, account:acct.name, guest:guest,
+      pickup:acct.pickup.label, dropoff:acct.dropoff.label,
+      when:tripWhen("adate","atime"), vehicle:acct.vehicle.name,
+      fare:fareForKm(acct.km, acct.vehicle), phone:gphone, status:"New",
+      payment:"On account"
+    });
+    renderAcctDone();
+  });
+
+  function renderAcctDone(){
+    $("acctRefOut").textContent=acct.ref;
+    var rows=[
+      ["Reference", acct.ref],
+      ["Account", acct.name],
+      ["Guest", acct.guest],
+      ["Guest mobile", acct.gphone],
+      ["Pickup", acct.pickup.label],
+      ["Drop off", acct.dropoff.label],
+      ["When", tripWhen("adate","atime")],
+      ["Vehicle", acct.vehicle.name],
+      ["Passengers", String(acct.pax)],
+      ["Suit cases", String(acct.luggage)]
+    ];
+    $("acctDoneSum").innerHTML = rows.map(function(r){
+      return '<li><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></li>';
+    }).join("");
+    $("acctDoneAmt").textContent=money(fareForKm(acct.km, acct.vehicle));
+    $("acctDonePay").textContent="Charged to "+acct.name+", invoiced to the account.";
+    renderAdmin();
+    $("acctHome").hidden=true;
+    $("acctDone").hidden=false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("acctAnother").addEventListener("click", function(){
+    $("guest").value=""; $("gphone").value=""; $("apickup").value=""; $("adropoff").value="";
+    acct.guest=""; acct.gphone=""; acct.pickup=null; acct.dropoff=null; acct.km=0; acct.vehicle=null; acct.ref="";
+    $("acctVehicles").hidden=true;
+    $("acctConfirm").hidden=true;
+    $("acctConfirm").disabled=true;
+    $("acctConfirm").textContent="Select a vehicle to continue";
+    $("acctDone").hidden=true;
+    $("acctHome").hidden=false;
+    renderAcctBookings();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  $("acctBack").addEventListener("click", function(){
+    $("acctDone").hidden=true;
+    $("acctHome").hidden=false;
+    renderAcctBookings();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* ---------- account: bookings list ---------- */
+  function renderAcctBookings(){
+    var box=$("acctBookings");
+    if(!box) return;
+    var rows=BOOKINGS.filter(function(b){ return b.account===acct.name; });
+    if(!rows.length){
+      box.innerHTML='<p class="fine">No bookings on this account yet.</p>';
+      return;
+    }
+    box.innerHTML = rows.map(function(b){
+      return '<div class="adm">' +
+        '<div class="admTop"><strong>'+b.ref+'</strong><span class="'+statusClass(b.status)+'">'+b.status+'</span></div>' +
+        '<div class="admLine admWho">Guest '+b.guest+'</div>' +
+        '<div class="admLine">'+b.pickup+' → '+b.dropoff+'</div>' +
+        '<div class="admLine">'+b.when+' · '+b.vehicle+' · '+money(b.fare)+'</div>' +
+        '<div class="admLine admPay">'+b.payment+'</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  /* ---------- init ---------- */
+  var dl=$("places");
+  PLACES.forEach(function(p){
+    var o=document.createElement("option");
+    o.value=p[0];
+    dl.appendChild(o);
+  });
+
+  setDefaults("date","time");
+  setDefaults("adate","atime");
+
+  Array.prototype.forEach.call(document.querySelectorAll(".mode"), function(b){
+    b.addEventListener("click", function(){ showMode(b.getAttribute("data-mode")); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".field"), function(f){
+    var inp=f.querySelector("input,textarea,select");
+    if(!inp) return;
+    inp.addEventListener("input", function(){ f.classList.remove("bad"); });
+    inp.addEventListener("change", function(){ f.classList.remove("bad"); });
+  });
+
+  showStep(1);
+  renderAcctBookings();
+})();
+
+</script>
+</body>
+</html>
