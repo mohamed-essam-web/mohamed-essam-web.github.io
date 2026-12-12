@@ -7,15 +7,15 @@
 <title>المقر — مهام الفريق</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <div id="app">
   <div class="loading">لحظة…</div>
 </div>
-<script src="config.js"></script>
-<script src="api.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=4"></script>
+<script src="api.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
