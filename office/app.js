@@ -113,15 +113,20 @@
     const started = S.tasks.filter(t => t.status === 'started').length;
     const done = S.tasks.filter(t => t.status === 'done').length;
     return '<div class="stats">' +
-      '<div class="stat wait"><b>' + wait + '</b><span>مستني ردك</span></div>' +
+      '<div class="stat wait"><b>' + wait + '</b><span>' + (isManager() ? 'مستني ردك' : 'مستني رد المدير') + '</span></div>' +
       '<div class="stat late"><b>' + late + '</b><span>متأخر</span></div>' +
       '<div class="stat"><b>' + started + '</b><span>شغال</span></div>' +
       '<div class="stat done"><b>' + done + '</b><span>خلص</span></div>' +
       '</div>';
   }
 
+  function dueFor(t) {
+    if (t.status === 'done' && t.due_date) return { label: 'كان ميعادها ' + dateLabel(t.due_date + 'T00:00:00'), cls: '' };
+    return dueInfo(t.due_date);
+  }
+
   function taskCard(t) {
-    const d = dueInfo(t.due_date);
+    const d = dueFor(t);
     const who = t.assignee_profile ? t.assignee_profile.full_name : 'من غير مسؤول';
     const badge = t.needs_attention && t.status !== 'done'
       ? '<span class="badge wait">سؤال</span>'
@@ -192,7 +197,7 @@
       '<button class="' + (S.tab === 'tasks' ? 'on' : '') + '" data-act="tab" data-t="tasks"><span class="ic">📋</span>المهام</button>' +
       (isManager()
         ? '<button class="' + (S.tab === 'team' ? 'on' : '') + '" data-act="tab" data-t="team"><span class="ic">👥</span>الفريق</button>'
-        : '<button class="' + (S.tab === 'done' ? 'on' : '') + '" data-act="filter" data-f="done"><span class="ic">✅</span>خلصت</button>') +
+        : '<button class="' + (S.filter === 'done' ? 'on' : '') + '" data-act="filter" data-f="done"><span class="ic">✅</span>خلصت</button>') +
       '</div>';
   }
 
@@ -231,7 +236,7 @@
   function renderTask() {
     const t = S.tasks.find(x => x.id === S.taskId);
     if (!t) { S.taskId = null; return render(); }
-    const d = dueInfo(t.due_date);
+    const d = dueFor(t);
     const who = t.assignee_profile ? t.assignee_profile.full_name : 'من غير مسؤول';
     let actions = '';
     if (isManager()) {

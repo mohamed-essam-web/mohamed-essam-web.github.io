@@ -1,5 +1,5 @@
 /* خدمة المقر: كاش بسيط للتطبيق عشان يفتح بسرعة ويشتغل على نت ضعيف */
-const CACHE = 'maqarr-v3';
+const CACHE = 'maqarr-v4';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'api.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
