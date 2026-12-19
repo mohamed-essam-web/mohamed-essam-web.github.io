@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden cucina del sud · Ristorante a Terlizzi (BA)</title>
+<meta name="description" content="Eden cucina del sud, ristorante in Piazza Cavour 37 a Terlizzi (BA). Cucina del sud a pranzo e a cena, asporto e consegna a domicilio. Telefono e WhatsApp +39 352 007 1139.">
+<meta property="og:title" content="Eden cucina del sud · Terlizzi">
+<meta property="og:description" content="Cucina del sud nel cuore di Terlizzi. A pranzo e a cena, in Piazza Cavour.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80">
+<meta name="theme-color" content="#221a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a8402a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fbf7f0' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#221a14;
+    --ink-soft:#5d5349;
+    --cream:#fbf7f0;
+    --cream-2:#f3ebdf;
+    --line:#e0d4c3;
+    --terra:#a8402a;
+    --terra-dark:#8a3220;
+    --olive:#4e5b33;
+    --gold:#c08a2e;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+  h2{font-size:clamp(1.7rem,6vw,2.6rem);letter-spacing:-.01em}
+  h3{font-size:1.15rem}
+  p{margin:0 0 1em}
+  .eyebrow{
+    font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 14px;font-weight:600;
+  }
+  .lead{font-size:1.08rem;color:var(--ink-soft)}
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:absolute;top:0;left:0;right:0;z-index:20;
+    padding:18px 0;
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{text-decoration:none;color:#fff;line-height:1.05}
+  .brand b{font-family:var(--serif);font-size:1.35rem;font-weight:400;letter-spacing:.16em;display:block}
+  .brand span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+  .top nav{display:none;gap:26px}
+  .top nav a{
+    color:#fff;text-decoration:none;font-size:.86rem;letter-spacing:.08em;
+    text-transform:uppercase;opacity:.88;border-bottom:1px solid transparent;padding-bottom:3px;
+  }
+  .top nav a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
+  @media(min-width:820px){.top nav{display:flex}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:88svh;display:flex;align-items:flex-end;
+    color:#fff;isolation:isolate;padding:120px 0 40px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:#2b211a url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(24,17,12,.62) 0%,rgba(24,17,12,.25) 38%,rgba(24,17,12,.86) 100%);
+  }
+  .hero h1{
+    font-size:clamp(2.5rem,11vw,4.6rem);letter-spacing:-.02em;margin:0 0 6px;
+  }
+  .hero .sub{
+    font-size:clamp(1rem,3.6vw,1.25rem);max-width:34ch;margin:0 0 26px;color:rgba(255,255,255,.92);
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:9px;font-size:.76rem;letter-spacing:.18em;
+    text-transform:uppercase;color:#fff;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.22);border-radius:100px;padding:7px 14px;margin-bottom:18px;
+    backdrop-filter:blur(6px);
+  }
+  .hero .kicker i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 24px;border-radius:100px;text-decoration:none;font-weight:600;
+    font-size:.97rem;border:1px solid transparent;transition:transform .15s ease,background .15s ease;
+    min-height:52px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--terra);color:#fff;box-shadow:0 10px 26px rgba(120,40,25,.28)}
+  .btn-primary:hover{background:var(--terra-dark)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.42);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;color:rgba(255,255,255,.86);
+    border-top:1px solid rgba(255,255,255,.18);padding-top:18px;
+  }
+  .hero-facts span{display:inline-flex;align-items:center;gap:8px}
+  .hero-facts b{font-weight:600;color:#fff}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  @media(min-width:820px){section{padding:88px 0}}
+  .sec-head{max-width:44ch;margin-bottom:34px}
+  .sec-head p{margin-top:14px;color:var(--ink-soft)}
+
+  .cards{display:grid;gap:16px}
+  @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;
+  }
+  .card h3{margin-bottom:8px}
+  .card p{margin:0;font-size:.95rem;color:var(--ink-soft)}
+  .card .dot{
+    width:34px;height:34px;border-radius:50%;background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+    color:var(--olive);font-size:1rem;
+  }
+
+  .split{display:grid;gap:34px;align-items:center}
+  @media(min-width:820px){.split{grid-template-columns:1.05fr .95fr;gap:56px}}
+  .figure{
+    border-radius:20px;overflow:hidden;box-shadow:0 22px 50px rgba(60,40,25,.16);
+    aspect-ratio:4/3;background:var(--cream-2);
+  }
+  .figure img{width:100%;height:100%;object-fit:cover}
+  .note{font-size:.86rem;color:var(--ink-soft);margin-top:14px}
+
+  /* ---------- hours ---------- */
+  .hours-band{background:var(--ink);color:#fff}
+  .hours-band .eyebrow{color:var(--gold)}
+  .hours-band .lead{color:rgba(255,255,255,.75)}
+  .hours-grid{display:grid;gap:30px}
+  @media(min-width:820px){.hours-grid{grid-template-columns:1fr 1fr;gap:60px}}
+  table.hours{width:100%;border-collapse:collapse;font-size:1rem}
+  table.hours th,table.hours td{
+    text-align:left;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-weight:400;
+  }
+  table.hours th{color:rgba(255,255,255,.7);font-size:.9rem;letter-spacing:.04em;width:42%}
+  table.hours tr:last-child th,table.hours tr:last-child td{border-bottom:0}
+  table.hours .closed{color:#e9a08c}
+  .info-list{list-style:none;margin:0;padding:0}
+  .info-list li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;gap:14px}
+  .info-list li:last-child{border-bottom:0}
+  .info-list .k{color:rgba(255,255,255,.6);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;min-width:92px}
+  .info-list a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--cream-2)}
+  .contact-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;
+    display:grid;gap:24px;
+  }
+  @media(min-width:820px){.contact-card{grid-template-columns:1fr auto;align-items:center;padding:40px}}
+  .contact-card h2{margin-bottom:10px}
+  .contact-card p{margin:0;color:var(--ink-soft)}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  footer{padding:40px 0 120px;font-size:.85rem;color:var(--ink-soft)}
+  @media(min-width:820px){footer{padding-bottom:40px}}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+  footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+  /* ---------- mobile call bar ---------- */
+  .callbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(251,247,240,.94);border-top:1px solid var(--line);
+    backdrop-filter:blur(12px);
+  }
+  .callbar a{
+    flex:1;min-height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    text-decoration:none;font-weight:600;font-size:.95rem;
+  }
+  .callbar .call{background:var(--ink);color:#fff}
+  .callbar .wa{background:var(--terra);color:#fff}
+  @media(min-width:820px){.callbar{display:none}}
+
+  .preview-flag{
+    display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);border:1px solid var(--line);border-radius:100px;padding:5px 12px;
+  }
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>EDEN</b><span>cucina del sud</span></a>
+    <nav>
+      <a href="#cucina">Cucina</a>
+      <a href="#orari">Orari</a>
+      <a href="#dove">Dove siamo</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker"><i></i>Ristorante · Terlizzi (BA)</span>
+    <h1>Eden cucina del sud</h1>
+    <p class="sub">Cucina del sud nel cuore di Terlizzi. A pranzo e a cena, in Piazza Cavour.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:+393520071139">Chiama ora</a>
+      <a class="btn btn-ghost" href="https://wa.me/393520071139">Scrivici su WhatsApp</a>
+    </div>
+    <div class="hero-facts">
+      <span><b>5,0</b> su Google · 18 recensioni</span>
+      <span>In sala, asporto e consegna a domicilio</span>
+    </div>
+  </div>
+</div>
+
+<section id="cucina">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">La cucina</p>
+        <h2>Piatti del Sud, fatti come si deve</h2>
+        <p class="lead" style="margin-top:16px">
+          Nel nostro nome c'è già tutto: cucina del sud. Piatti della tradizione pugliese,
+          materie prime scelte con cura e una cucina che segue le stagioni.
+        </p>
+        <p class="lead">
+          Chi ci ha lasciato una recensione parla spesso delle pappardelle al ragù di cavallo,
+          dei piatti con la zucca e della qualità degli ingredienti.
+        </p>
+        <p class="note">Le fotografie di questa pagina sono provvisorie.</p>
+      </div>
+      <div class="figure">
+        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1200&q=80" alt="Pasta fresca con ragù di carne in padella" loading="lazy">
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:52px">
+      <div class="card">
+        <div class="dot">◆</div>
+        <h3>Pranzo e cena</h3>
+        <p>Aperti a mezzogiorno e la sera, dal martedì al sabato. La domenica solo a pranzo.</p>
+      </div>
+      <div class="card">
+        <div class="dot">◆</div>
+        <h3>Anche a casa</h3>
+        <p>Oltre alla sala, asporto e consegna a domicilio: si ordina per telefono o su WhatsApp.</p>
+      </div>
+      <div class="card">
+        <div class="dot">◆</div>
+        <h3>In centro a Terlizzi</h3>
+        <p>In Piazza Cavour, a due passi dal centro storico. Facile da raggiungere a piedi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="orari" class="hours-band">
+  <div class="wrap">
+    <div class="hours-grid">
+      <div>
+        <p class="eyebrow">Orari</p>
+        <h2>Quando siamo aperti</h2>
+        <p class="lead" style="margin-top:16px">
+          Cucina aperta a pranzo e a cena, martedì–sabato. Lunedì chiuso.
+          Per gruppi e occasioni speciali, una telefonata è la via più veloce.
+        </p>
+      </div>
+      <div>
+        <table class="hours">
+          <tr><th>Lunedì</th><td class="closed">Chiuso</td></tr>
+          <tr><th>Martedì – Sabato</th><td>11:30 – 14:30<br>19:00 – 24:00</td></tr>
+          <tr><th>Domenica</th><td>11:00 – 14:30</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dove">
+  <div class="wrap">
+    <div class="hours-grid" style="gap:34px">
+      <div>
+        <p class="eyebrow">Dove siamo</p>
+        <h2>Piazza Cavour, 37</h2>
+        <p class="lead" style="margin-top:16px">
+          70038 Terlizzi (BA) — nel centro del paese.
+        </p>
+        <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Eden+cucina+del+sud+Piazza+Cavour+37+Terlizzi" target="_blank" rel="noopener">Apri la mappa</a>
+      </div>
+      <div>
+        <ul class="info-list" style="color:var(--ink)">
+          <li><span class="k" style="color:var(--ink-soft)">Indirizzo</span><span>Piazza Cavour, 37 — 70038 Terlizzi (BA)</span></li>
+          <li><span class="k" style="color:var(--ink-soft)">Telefono</span><a href="tel:+393520071139" style="color:var(--ink);border-bottom-color:var(--line)">+39 352 007 1139</a></li>
+          <li><span class="k" style="color:var(--ink-soft)">Servizi</span><span>Sala, asporto, consegna a domicilio</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" class="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <p class="eyebrow">Contatti</p>
+        <h2>Un tavolo, un'ordinazione, una domanda</h2>
+        <p>Chiamaci o scrivici su WhatsApp: rispondiamo in giornata.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="tel:+393520071139">+39 352 007 1139</a>
+        <a class="btn btn-outline" href="https://wa.me/393520071139">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Eden cucina del sud · Piazza Cavour 37, Terlizzi (BA) · +39 352 007 1139</span>
+    <span class="preview-flag">Anteprima del sito</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="call" href="tel:+393520071139">Chiama</a>
+  <a class="wa" href="https://wa.me/393520071139">WhatsApp</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Eden cucina del sud",
+  "servesCuisine":["Cucina del sud","Cucina pugliese"],
+  "telephone":"+393520071139",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"Piazza Cavour, 37",
+    "postalCode":"70038",
+    "addressLocality":"Terlizzi",
+    "addressRegion":"BA",
+    "addressCountry":"IT"
+  },
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:30","closes":"14:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"19:00","closes":"00:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"14:30"}
+  ]
+}
+</script>
+</body>
+</html>
